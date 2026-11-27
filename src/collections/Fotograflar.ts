@@ -3,7 +3,7 @@ import type { CollectionConfig, PayloadRequest } from 'payload'
 import { adminRead, adminWrite } from '@/lib/access'
 import { revalidateHooks } from '@/lib/cache/revalidate'
 
-import { slugAlani, tarihAlani, yayindaAlani } from './ortak'
+import { slugAlani, tarihAlani, yayindaAlani, trZorunlu } from './ortak'
 
 const hooks = revalidateHooks('fotograflar')
 
@@ -24,16 +24,25 @@ export const Fotograflar: CollectionConfig = {
       // Her fotoğrafın alternatif metni olmalı (erişilebilirlik ve arama motorları).
       validate: async (value: unknown, { req }: { req: PayloadRequest }) => {
         if (!value) return 'Görsel seçin.'
-        const id = typeof value === 'object' && value && 'id' in value ? (value as { id: number }).id : value
+        const id =
+          typeof value === 'object' && value && 'id' in value ? (value as { id: number }).id : value
         try {
-          const m = await req.payload.findByID({ collection: 'media', id: id as number, locale: 'tr', depth: 0, req })
-          return m?.alt?.trim() ? true : 'Seçilen görselin alternatif metni (alt) boş. Önce görselde doldurun.'
+          const m = await req.payload.findByID({
+            collection: 'media',
+            id: id as number,
+            locale: 'tr',
+            depth: 0,
+            req,
+          })
+          return m?.alt?.trim()
+            ? true
+            : 'Seçilen görselin alternatif metni (alt) boş. Önce görselde doldurun.'
         } catch {
           return 'Görsel bulunamadı.'
         }
       },
     },
-    { name: 'baslik', label: 'Başlık', type: 'text', required: true, localized: true },
+    { name: 'baslik', label: 'Başlık', type: 'text', localized: true, validate: trZorunlu },
     slugAlani('fotograflar'),
     {
       name: 'etiketler',

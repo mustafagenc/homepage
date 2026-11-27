@@ -191,7 +191,7 @@ export interface Media {
  */
 export interface Yazilar {
   id: number;
-  baslik: string;
+  baslik?: string | null;
   /**
    * Boş bırakılırsa başlıktan üretilir. İki dilde aynıdır.
    */
@@ -199,7 +199,7 @@ export interface Yazilar {
   /**
    * Liste satırında ve arama motoru açıklamasında görünür.
    */
-  ozet: string;
+  ozet?: string | null;
   govde?: {
     root: {
       type: string;
@@ -246,12 +246,12 @@ export interface Yazilar {
  */
 export interface Projeler {
   id: number;
-  ad: string;
+  ad?: string | null;
   /**
    * Eski adreslerle uyum için GitHub repo adı (ör. nitrokit).
    */
   slug?: string | null;
-  kisaAciklama: string;
+  kisaAciklama?: string | null;
   govde?: {
     root: {
       type: string;
@@ -306,7 +306,7 @@ export interface Projeler {
 export interface Fotograflar {
   id: number;
   gorsel: number | Media;
-  baslik: string;
+  baslik?: string | null;
   /**
    * Boş bırakılırsa başlıktan üretilir. İki dilde aynıdır.
    */
@@ -327,7 +327,7 @@ export interface Fotograflar {
  */
 export interface FotografEtiketleri {
   id: number;
-  ad: string;
+  ad?: string | null;
   slug?: string | null;
   sira?: number | null;
   /**

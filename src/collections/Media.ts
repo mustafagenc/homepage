@@ -23,7 +23,14 @@ export const Media: CollectionConfig = {
   hooks: { afterChange: [hooks.afterChange], afterDelete: [hooks.afterDelete] },
   upload: {
     staticDir,
-    mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif', 'image/svg+xml'],
+    mimeTypes: [
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'image/avif',
+      'image/gif',
+      'image/svg+xml',
+    ],
   },
   fields: [
     {
@@ -31,7 +38,10 @@ export const Media: CollectionConfig = {
       label: 'Alternatif metin',
       type: 'text',
       localized: true,
-      admin: { description: 'Görseli göremeyenler ve arama motorları için kısa açıklama. Fotoğraflarda zorunlu.' },
+      admin: {
+        description:
+          'Görseli göremeyenler ve arama motorları için kısa açıklama. Fotoğraflarda zorunlu.',
+      },
     },
   ],
 }

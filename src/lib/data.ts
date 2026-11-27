@@ -26,6 +26,16 @@ const cached = <A extends unknown[], R>(name: string, tags: Tag[], fn: (...args:
 
 const YAYINDA = { yayinda: { equals: true } } as const
 
+/**
+ * Türkçe yerelde zorunlu metin alanları (başlık, özet…) şemada isteğe bağlıdır (İngilizce boş kalabilsin
+ * diye); fallback'le her zaman doludurlar. Sayfalar için `string`e çevrilir.
+ */
+function metinli<T, K extends keyof T>(doc: T, keys: K[]): Omit<T, K> & { [P in K]: string } {
+  const out = { ...doc } as Record<string, unknown>
+  for (const k of keys) out[k as string] = (doc[k] as string | null | undefined) ?? ''
+  return out as Omit<T, K> & { [P in K]: string }
+}
+
 async function sluglar(payload: Payload, collection: 'yazilar' | 'projeler' | 'fotograflar') {
   const res = await payload.find({
     collection,
@@ -77,7 +87,7 @@ export async function findYazilar(payload: Payload, locale: Locale) {
     select: { govde: false, kapak: false },
     ...opts(locale),
   })
-  return res.docs
+  return res.docs.map((d) => metinli(d, ['baslik', 'ozet']))
 }
 
 export async function findYazi(payload: Payload, slug: string, locale: Locale) {
@@ -88,7 +98,7 @@ export async function findYazi(payload: Payload, slug: string, locale: Locale) {
     pagination: false,
     ...opts(locale),
   })
-  return res.docs[0] ?? null
+  return res.docs[0] ? metinli(res.docs[0], ['baslik', 'ozet']) : null
 }
 
 export const getYazilar = cached('yazilar', ['yazilar'], async (locale: Locale) =>
@@ -120,7 +130,7 @@ export async function findProjeler(payload: Payload, locale: Locale) {
     select: { govde: false, ekranGoruntuleri: false, ilgiliYazilar: false },
     ...opts(locale),
   })
-  return res.docs
+  return res.docs.map((d) => metinli(d, ['ad', 'kisaAciklama']))
 }
 
 export async function findProje(payload: Payload, slug: string, locale: Locale) {
@@ -132,7 +142,7 @@ export async function findProje(payload: Payload, slug: string, locale: Locale) 
     populate: { yazilar: { baslik: true, slug: true, yayinda: true } },
     ...opts(locale),
   })
-  return res.docs[0] ?? null
+  return res.docs[0] ? metinli(res.docs[0], ['ad', 'kisaAciklama']) : null
 }
 
 export const getProjeler = cached('projeler', ['projeler', 'media'], async (locale: Locale) =>
@@ -162,7 +172,7 @@ export async function findFotograflar(payload: Payload, locale: Locale) {
     pagination: false,
     ...opts(locale),
   })
-  return res.docs
+  return res.docs.map((d) => metinli(d, ['baslik']))
 }
 
 export async function findFotografEtiketleri(payload: Payload, locale: Locale) {
@@ -173,7 +183,7 @@ export async function findFotografEtiketleri(payload: Payload, locale: Locale) {
     pagination: false,
     ...opts(locale),
   })
-  return res.docs
+  return res.docs.map((d) => metinli(d, ['ad']))
 }
 
 export const getFotograflar = cached('fotograflar', ['fotograflar', 'media'], async (locale: Locale) =>
@@ -258,3 +268,7 @@ export async function getYerImleri(koleksiyon: number | null | undefined): Promi
   }
 }
 getYerImleri.tags = yerImleriCache.tags
+
+export type YaziOzeti = Awaited<ReturnType<typeof findYazilar>>[number]
+export type ProjeOzeti = Awaited<ReturnType<typeof findProjeler>>[number]
+export type Fotograf = Awaited<ReturnType<typeof findFotograflar>>[number]

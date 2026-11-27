@@ -4,7 +4,15 @@ import { adminRead, adminWrite } from '@/lib/access'
 import { revalidateHooks } from '@/lib/cache/revalidate'
 import { wordCount } from '@/lib/readingTime'
 
-import { govdeEditor, metinDiliAlani, okumaSuresiHook, slugAlani, tarihAlani, yayindaAlani } from './ortak'
+import {
+  govdeEditor,
+  metinDiliAlani,
+  okumaSuresiHook,
+  slugAlani,
+  tarihAlani,
+  yayindaAlani,
+  trZorunlu,
+} from './ortak'
 
 const hooks = revalidateHooks('yazilar')
 
@@ -20,14 +28,14 @@ export const Yazilar: CollectionConfig = {
     afterDelete: [hooks.afterDelete],
   },
   fields: [
-    { name: 'baslik', label: 'Başlık', type: 'text', required: true, localized: true },
+    { name: 'baslik', label: 'Başlık', type: 'text', localized: true, validate: trZorunlu },
     slugAlani('yazilar'),
     {
       name: 'ozet',
       label: 'Özet',
       type: 'textarea',
-      required: true,
       localized: true,
+      validate: trZorunlu,
       admin: { description: 'Liste satırında ve arama motoru açıklamasında görünür.' },
     },
     {
@@ -38,7 +46,11 @@ export const Yazilar: CollectionConfig = {
       editor: govdeEditor,
       validate: (value, { siblingData, req }) => {
         const isDefaultLocale = !req.locale || req.locale === 'tr'
-        if ((siblingData as { yayinda?: boolean } | undefined)?.yayinda && isDefaultLocale && wordCount(value) === 0) {
+        if (
+          (siblingData as { yayinda?: boolean } | undefined)?.yayinda &&
+          isDefaultLocale &&
+          wordCount(value) === 0
+        ) {
           return 'Yayındaki yazının gövdesi boş olamaz.'
         }
         return true
@@ -69,7 +81,11 @@ export const Yazilar: CollectionConfig = {
       label: 'Okuma süresi (dk)',
       type: 'number',
       min: 1,
-      admin: { position: 'sidebar', readOnly: true, description: 'Türkçe gövdeden hesaplanır (dakikada 200 kelime).' },
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description: 'Türkçe gövdeden hesaplanır (dakikada 200 kelime).',
+      },
     },
     metinDiliAlani,
     {
@@ -77,7 +93,10 @@ export const Yazilar: CollectionConfig = {
       label: 'Paylaşım görseli',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'Yalnızca paylaşım önizlemesinde (Open Graph) kullanılır, listede gösterilmez.' },
+      admin: {
+        description:
+          'Yalnızca paylaşım önizlemesinde (Open Graph) kullanılır, listede gösterilmez.',
+      },
     },
     yayindaAlani,
   ],

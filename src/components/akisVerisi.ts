@@ -3,7 +3,8 @@ import { alanAdi, fill, gunAy } from '@/lib/format'
 import { mediaUrl } from '@/lib/media'
 import type { YerImi } from '@/lib/raindrop'
 import type { Ui } from '@/lib/ui'
-import type { FotografEtiketleri, Fotograflar, Media, Projeler, Yazilar } from '@/payload-types'
+import type { Fotograf, ProjeOzeti, YaziOzeti } from '@/lib/data'
+import type { FotografEtiketleri, Media } from '@/payload-types'
 
 /** Akış kartının türü: süzgeç anahtarı da budur. */
 export type AkisTur = 'yazi' | 'proje' | 'fotograf' | 'yerimi'
@@ -39,9 +40,9 @@ const gorselOf = (m: unknown) => {
 export function akisOgeleri(
   ui: Ui,
   locale: Locale,
-  yazilar: Yazilar[],
-  projeler: Projeler[],
-  fotograflar: Fotograflar[],
+  yazilar: YaziOzeti[],
+  projeler: ProjeOzeti[],
+  fotograflar: Fotograf[],
   yerImleri: YerImi[],
 ): AkisOgesi[] {
   const ogeler: AkisOgesi[] = [

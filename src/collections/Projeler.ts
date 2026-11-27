@@ -3,7 +3,14 @@ import type { CollectionConfig } from 'payload'
 import { adminRead, adminWrite } from '@/lib/access'
 import { revalidateHooks } from '@/lib/cache/revalidate'
 
-import { govdeEditor, metinDiliAlani, slugAlani, tarihAlani, yayindaAlani } from './ortak'
+import {
+  govdeEditor,
+  metinDiliAlani,
+  slugAlani,
+  tarihAlani,
+  yayindaAlani,
+  trZorunlu,
+} from './ortak'
 
 const hooks = revalidateHooks('projeler')
 
@@ -11,7 +18,10 @@ const url = (name: string, label: string) => ({
   name,
   label,
   type: 'text' as const,
-  validate: (v: unknown) => !v || (typeof v === 'string' && /^https?:\/\/\S+$/.test(v)) || 'http(s):// ile başlayan bir adres girin',
+  validate: (v: unknown) =>
+    !v ||
+    (typeof v === 'string' && /^https?:\/\/\S+$/.test(v)) ||
+    'http(s):// ile başlayan bir adres girin',
 })
 
 export const Projeler: CollectionConfig = {
@@ -22,17 +32,31 @@ export const Projeler: CollectionConfig = {
   defaultSort: '-tarih',
   hooks: { afterChange: [hooks.afterChange], afterDelete: [hooks.afterDelete] },
   fields: [
-    { name: 'ad', label: 'Ad', type: 'text', required: true, localized: true },
+    { name: 'ad', label: 'Ad', type: 'text', localized: true, validate: trZorunlu },
     {
       ...slugAlani('projeler', 'ad'),
-      admin: { position: 'sidebar', description: 'Eski adreslerle uyum için GitHub repo adı (ör. nitrokit).' },
+      admin: {
+        position: 'sidebar',
+        description: 'Eski adreslerle uyum için GitHub repo adı (ör. nitrokit).',
+      },
     },
-    { name: 'kisaAciklama', label: 'Kısa açıklama', type: 'textarea', required: true, localized: true },
+    {
+      name: 'kisaAciklama',
+      label: 'Kısa açıklama',
+      type: 'textarea',
+      localized: true,
+      validate: trZorunlu,
+    },
     { name: 'govde', label: 'Gövde', type: 'richText', localized: true, editor: govdeEditor },
     {
       type: 'row',
       fields: [
-        { name: 'anaDil', label: 'Ana dil', type: 'text', admin: { description: 'Kartta görünür (ör. Rust, C# · WPF, API).' } },
+        {
+          name: 'anaDil',
+          label: 'Ana dil',
+          type: 'text',
+          admin: { description: 'Kartta görünür (ör. Rust, C# · WPF, API).' },
+        },
         {
           name: 'suzgec',
           label: 'Süzgeç',
@@ -49,7 +73,13 @@ export const Projeler: CollectionConfig = {
       ],
     },
     { name: 'teknolojiler', label: 'Teknolojiler', type: 'text', hasMany: true },
-    { name: 'tur', label: 'Tür', type: 'text', localized: true, admin: { description: 'ör. Açık kaynak · Başlangıç kiti' } },
+    {
+      name: 'tur',
+      label: 'Tür',
+      type: 'text',
+      localized: true,
+      admin: { description: 'ör. Açık kaynak · Başlangıç kiti' },
+    },
     {
       name: 'durum',
       label: 'Durum',
@@ -65,14 +95,29 @@ export const Projeler: CollectionConfig = {
     },
     { type: 'row', fields: [url('siteUrl', 'Site adresi'), url('githubUrl', 'GitHub adresi')] },
     { name: 'kapak', label: 'Kapak', type: 'upload', relationTo: 'media' },
-    { name: 'ekranGoruntuleri', label: 'Ekran görüntüleri', type: 'upload', relationTo: 'media', hasMany: true },
-    { name: 'ilgiliYazilar', label: 'İlgili yazılar', type: 'relationship', relationTo: 'yazilar', hasMany: true },
+    {
+      name: 'ekranGoruntuleri',
+      label: 'Ekran görüntüleri',
+      type: 'upload',
+      relationTo: 'media',
+      hasMany: true,
+    },
+    {
+      name: 'ilgiliYazilar',
+      label: 'İlgili yazılar',
+      type: 'relationship',
+      relationTo: 'yazilar',
+      hasMany: true,
+    },
     {
       name: 'oneCikan',
       label: 'Öne çıkan',
       type: 'checkbox',
       defaultValue: false,
-      admin: { position: 'sidebar', description: 'Listenin en üstünde geniş kart. Birden çoksa en yenisi.' },
+      admin: {
+        position: 'sidebar',
+        description: 'Listenin en üstünde geniş kart. Birden çoksa en yenisi.',
+      },
     },
     tarihAlani,
     metinDiliAlani,

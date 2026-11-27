@@ -14,7 +14,7 @@ export function uzakVeritabaniniReddet(env: NodeJS.ProcessEnv = process.env): st
   if (env.SEED_UZAK_ONAY === 'evet') return null
   return [
     `Seed durduruldu: DATABASE_URL yerel değil (${host || 'okunamadı'}).`,
-    'Seed, paneldeki düzenlemelerin (ana sayfa kitapları, yazılar, eser bilgileri…) üzerine yazar; canlıda çalıştırılmamalı.',
+    'Seed, paneldeki düzenlemelerin (ana sayfa, arayüz metinleri, projeler…) üzerine yazar; canlıda çalıştırılmamalı.',
     'Bilerek uzak ve boş bir veritabanını kuruyorsanız SEED_UZAK_ONAY=evet ile yeniden çalıştırın.',
   ].join('\n')
 }

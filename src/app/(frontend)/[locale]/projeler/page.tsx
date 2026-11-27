@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { ProjeListesi, type ProjeKarti } from '@/components/ProjeListesi'
 import { isLocale, localizedPath, projePath } from '@/i18n/config'
-import { getProjeler, getUi } from '@/lib/data'
+import { getProjeler, getUi, type ProjeOzeti } from '@/lib/data'
 import { alanAdi, fill } from '@/lib/format'
 import { JsonLd, koleksiyon } from '@/lib/jsonld'
 import { mediaUrl } from '@/lib/media'
@@ -37,7 +37,7 @@ export default async function ProjelerPage({ params }: Props) {
   const [uiDoc, projeler] = await Promise.all([getUi(locale), getProjeler(locale)])
   const ui = uiMetinleri(uiDoc)
 
-  const kart = (p: Projeler): ProjeKarti => {
+  const kart = (p: ProjeOzeti): ProjeKarti => {
     const kapak = p.kapak && typeof p.kapak === 'object' ? (p.kapak as Media) : null
     const src = mediaUrl(kapak)
     return {

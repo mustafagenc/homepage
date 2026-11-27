@@ -1,15 +1,16 @@
 import { fotografPath, type Locale } from '@/i18n/config'
 import { uzunTarih } from '@/lib/format'
 import { mediaUrl } from '@/lib/media'
-import type { FotografEtiketleri, Fotograflar, Media } from '@/payload-types'
+import type { Fotograf } from '@/lib/data'
+import type { FotografEtiketleri, Media } from '@/payload-types'
 
 import type { GaleriOgesi } from './Galeri'
 
-export const etiketleriOf = (f: Fotograflar): FotografEtiketleri[] =>
+export const etiketleriOf = (f: Fotograf): FotografEtiketleri[] =>
   (f.etiketler ?? []).filter((e): e is FotografEtiketleri => typeof e === 'object' && e !== null)
 
 /** Galeri ve büyük görünüm için fotoğraf. */
-export function galeriOgesi(f: Fotograflar, locale: Locale): GaleriOgesi | null {
+export function galeriOgesi(f: Fotograf, locale: Locale): GaleriOgesi | null {
   const m = f.gorsel && typeof f.gorsel === 'object' ? (f.gorsel as Media) : null
   const src = mediaUrl(m)
   if (!m || !src || !f.slug) return null
