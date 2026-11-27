@@ -1,8 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
-import { DIL_COOKIE, internalPath, prefersEnglish, resolvePath, samePathIn } from '@/i18n/config'
+import { DIL_COOKIE, internalPath, notFoundLocale, prefersEnglish, resolvePath, samePathIn } from '@/i18n/config'
 
-const NOT_FOUND_PATH = '/_yok'
 
 /**
  * Yol çözümü (öneksiz Türkçe, `/en` İngilizce), `/tr/...` → kanonik 308 ve ilk ziyarette dil tercihi.
@@ -12,9 +11,9 @@ export function proxy(request: NextRequest) {
   const result = resolvePath(request.nextUrl.pathname)
   const url = request.nextUrl.clone()
 
-  // Bilinmeyen yol: hiçbir sayfaya karşılık gelmeyen iç yola yönlendir (kesin 404).
+  // Bilinmeyen yol: yerleşim içindeki 404 sayfasına (dil önekten anlaşılır).
   if (!result) {
-    url.pathname = NOT_FOUND_PATH
+    url.pathname = `/${notFoundLocale(request.nextUrl.pathname)}/bulunamadi`
     return NextResponse.rewrite(url)
   }
 

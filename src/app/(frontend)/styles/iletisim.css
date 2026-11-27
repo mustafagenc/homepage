@@ -1,0 +1,240 @@
+.il-izgara {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 40px;
+  padding-bottom: 80px;
+  align-items: start;
+}
+.form,
+.gorusme {
+  padding: 32px;
+  position: relative;
+  overflow: visible;
+}
+.form-bas {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.form-bas .no {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+.form-bas h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 24px;
+}
+.cift {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.alan {
+  display: block;
+  margin-bottom: 18px;
+  border: 0;
+  min-width: 0;
+}
+.alan > span,
+.alan > legend {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.alan input,
+.alan textarea {
+  width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line-mavi);
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  resize: vertical;
+}
+.alan input::placeholder,
+.alan textarea::placeholder {
+  color: color-mix(in srgb, var(--muted) 60%, transparent);
+}
+.alan input:focus,
+.alan textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.alan [aria-invalid='true'] {
+  border-color: var(--lal);
+}
+.hata {
+  display: block;
+  font-size: 12px;
+  color: #e08a76;
+  margin-top: 6px;
+  font-weight: 400;
+}
+b.hata {
+  display: inline;
+}
+.konular {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.konular input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.konular i {
+  display: inline-block;
+  font-style: normal;
+  font-size: 13px;
+  padding: 7px 14px;
+  border: 1px solid var(--line-mavi);
+  border-radius: 999px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.konular input:checked + i {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+.konular input:focus-visible + i {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.onay {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  margin: 4px 0 24px;
+  position: relative;
+}
+.onay input {
+  position: absolute;
+  opacity: 0;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+}
+.onay i {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  position: relative;
+}
+.onay input:checked + i {
+  border-color: var(--accent);
+}
+.onay input:checked + i::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: var(--accent);
+  transform: rotate(45deg) scale(0.8);
+}
+.onay input:focus-visible + i {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.onay input[aria-invalid='true'] + i {
+  border-color: var(--lal);
+}
+.onay a {
+  color: var(--accent);
+}
+.gonder-satir {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.dugme:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.ipucu {
+  font-size: 13px;
+  color: var(--muted);
+}
+.durum {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #e08a76;
+}
+.bal {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.tamam {
+  position: absolute;
+  inset: 0;
+  background: var(--card);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: left;
+  padding: 32px;
+}
+.tamam b {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 24px;
+}
+.tamam p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.baklava.buyuk {
+  width: 14px;
+  height: 14px;
+}
+.gorusme .aciklama {
+  color: var(--muted);
+  font-size: 14px;
+  margin: -12px 0 20px;
+}
+.takvim {
+  border: 1px solid var(--line-mavi);
+  border-radius: 6px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+@media (max-width: 860px) {
+  .il-izgara,
+  .cift {
+    grid-template-columns: 1fr;
+  }
+  .form,
+  .gorusme {
+    padding: 22px;
+  }
+  .gonder-satir {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,274 @@
+/* ================= Projeler: liste ================= */
+.pr-kapak {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--paper-2);
+}
+.pr-one {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.pr-one:not(:has(.pr-kapak)) {
+  grid-template-columns: 1fr;
+  padding: 32px;
+}
+.pr-one .pr-kapak {
+  border-radius: 6px;
+}
+.pr-one:hover {
+  transform: none !important;
+}
+.pr-bilgi {
+  padding-right: 20px;
+}
+.etiket {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.etiket::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+.pr-bilgi h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 34px;
+  margin-top: 10px;
+}
+.pr-bilgi p {
+  color: var(--muted);
+  margin-top: 10px;
+  font-size: 15px;
+}
+.tekno {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+.tekno span {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 9px;
+  border: 1px solid var(--line-mavi);
+  border-radius: 999px;
+  color: var(--muted);
+}
+.baglar {
+  display: flex;
+  gap: 18px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.pr-izgara {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding-bottom: 72px;
+}
+.pr {
+  display: flex;
+  flex-direction: column;
+}
+.pr-ic {
+  padding: 16px 18px 20px;
+}
+.pr-ic.yalin {
+  padding: 22px 18px;
+}
+.ust-satir {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.pr h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 20px;
+  transition: color 0.2s;
+}
+.pr:hover h3 {
+  color: var(--accent);
+}
+.pr .dil {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.pr p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+/* ================= Proje: detay ================= */
+.dt-bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  padding: 24px 0 28px;
+}
+.dt-bas h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.1;
+}
+.dt-bas .ozet {
+  color: var(--muted);
+  margin-top: 12px;
+  max-width: 620px;
+  font-size: 17px;
+}
+.dt-dugmeler {
+  display: flex;
+  gap: 10px;
+  flex: none;
+}
+.kunye {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line-mavi);
+  border-bottom: 1px solid var(--line-mavi);
+  margin-bottom: 32px;
+}
+.kunye > div {
+  padding: 16px 0;
+}
+.kunye > div + div {
+  padding-left: 24px;
+  border-left: 1px solid var(--line-mavi);
+}
+.kunye dt {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kunye dd {
+  margin-top: 4px;
+  font-size: 14px;
+}
+.durum-nokta {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+.buyuk-ekran {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.dt-govde {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 64px;
+  margin-top: 48px;
+  padding-bottom: 24px;
+}
+.dt-govde.tek {
+  grid-template-columns: minmax(0, 760px);
+}
+.dt-govde .govde {
+  font-size: 16px;
+}
+.dt-govde .govde h2 {
+  font-size: 24px;
+  margin-top: 32px;
+}
+.dt-yan {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.dt-yan .yan-bas {
+  margin-bottom: 12px;
+}
+.kucukler {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.mini {
+  display: block;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  cursor: zoom-in;
+  background: var(--paper-2);
+}
+.mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mini:hover {
+  border-color: var(--accent);
+}
+.yan-link {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.35;
+  display: block;
+}
+.yan-link + .yan-link {
+  margin-top: 10px;
+}
+.yan-link:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .pr-one,
+  .dt-govde {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .pr-izgara {
+    grid-template-columns: 1fr;
+  }
+  .dt-bas {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .dt-bas h1 {
+    font-size: 36px;
+  }
+  .kunye {
+    grid-auto-flow: row;
+  }
+  .kunye > div + div {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line-mavi);
+  }
+}

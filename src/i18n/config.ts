@@ -78,6 +78,12 @@ export function resolvePath(pathname: string): Resolved | null {
   return match(parts, DEFAULT_LOCALE, false)
 }
 
+/** Bilinmeyen bir yolun 404 sayfası hangi dilde çizilsin (önekten). */
+export function notFoundLocale(pathname: string): Locale {
+  const first = pathname.split('/').filter(Boolean)[0]
+  return first && isLocale(first) ? first : DEFAULT_LOCALE
+}
+
 /** Internal (rewrite target) route of a resolved page. */
 export function internalPath(r: { locale: Locale; key: PageKey | DetailKey; slug?: string }): string {
   switch (r.key) {

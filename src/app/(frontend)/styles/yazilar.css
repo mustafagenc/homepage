@@ -1,0 +1,237 @@
+/* ================= Yazılar: liste ================= */
+.yz-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.ara {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line-mavi);
+  border-radius: 999px;
+  padding: 7px 14px;
+  color: var(--muted);
+  width: 260px;
+  transition: border-color 0.2s;
+}
+.ara:focus-within {
+  border-color: var(--accent);
+}
+.ara svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.ara input {
+  background: none;
+  border: 0;
+  outline: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  width: 100%;
+}
+.ara input::-webkit-search-cancel-button {
+  filter: invert(0.7);
+}
+.yz-bos {
+  color: var(--muted);
+  padding: 20px 0 60px;
+}
+.yil {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--accent);
+  margin: 8px 0 4px;
+}
+.yil-ayrac {
+  margin: 16px 0 28px;
+}
+.yz-grup {
+  margin-bottom: 40px;
+}
+.yz {
+  display: grid;
+  grid-template-columns: 80px 1fr 60px;
+  gap: 20px;
+  padding: 20px 0;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line-mavi);
+  transition: padding var(--hareket);
+}
+.yz:last-child {
+  border-bottom: 0;
+}
+.yz:hover {
+  padding-left: 8px;
+}
+.yz .tarih,
+.yz .sure {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.yz .sure {
+  text-align: right;
+}
+.yz h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.3;
+  transition: color 0.2s;
+}
+.yz:hover h3 {
+  color: var(--accent);
+}
+.yz p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* ================= Yazı: detay ================= */
+.yz-bas {
+  max-width: 760px;
+  padding: 28px 0 40px;
+}
+.yz-bas h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.12;
+  margin-top: 16px;
+  letter-spacing: -0.015em;
+}
+.yz-bas .ozet {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 18px;
+}
+.yz-govde {
+  display: grid;
+  grid-template-columns: minmax(0, 700px) 220px;
+  justify-content: space-between;
+  gap: 64px;
+}
+.yz-son {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-mavi);
+}
+.paylas {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--muted);
+  align-items: center;
+}
+.paylas > span {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.paylas a,
+.paylas button {
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 13px;
+}
+.paylas a:hover,
+.paylas button:hover {
+  color: var(--accent);
+}
+.icindekiler {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  font-size: 14px;
+}
+.icindekiler nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.yan-bas {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.icindekiler a {
+  color: var(--muted);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.4;
+}
+.icindekiler a:hover,
+.icindekiler a[aria-current] {
+  color: var(--ink);
+}
+.icindekiler a[aria-current]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+.ilerleme {
+  height: 2px;
+  background: var(--line-mavi);
+  margin-top: 14px;
+  overflow: hidden;
+}
+.ilerleme i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (max-width: 960px) {
+  .yz-govde {
+    grid-template-columns: 1fr;
+  }
+  .icindekiler {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .yz-ust {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ara {
+    width: 100%;
+  }
+  .yz {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .yz .sure {
+    display: none;
+  }
+  .yz-bas h1 {
+    font-size: 32px;
+  }
+}
