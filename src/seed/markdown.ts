@@ -55,10 +55,10 @@ const DIL: Record<string, string> = {
 }
 
 /**
- * GitHub README / Hashnode Markdown'ını sitenin gövde editörüne uygun hâle getirir: HTML blokları, rozetler ve
+ * GitHub README Markdown'ını sitenin gövde editörüne uygun hâle getirir: HTML blokları, rozetler ve
  * göreli görseller atılır, emojiler temizlenir, ilk H1 (sayfa başlığı zaten var) kalkar, H1 → H2, H4+ → H3.
  */
-export function temizMarkdown(md: string, { ilkBasligiAt = true, gorselleriTut = false } = {}): string {
+export function temizMarkdown(md: string, { ilkBasligiAt = true } = {}): string {
   let s = md.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/\r\n/g, '\n')
   // Kod bloklarını koru: içlerine dokunulmasın.
   const kodlar: string[] = []
@@ -72,7 +72,7 @@ export function temizMarkdown(md: string, { ilkBasligiAt = true, gorselleriTut =
     .replace(/<(div|p|picture|table|details|summary|center|h\d)[^>]*>[\s\S]*?<\/\1>/gi, '')
     .replace(/<\/?[a-z][^>]*>/gi, '')
     .replace(/\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)/g, '') // bağlantılı rozet
-  if (!gorselleriTut) s = s.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+  s = s.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
   s = s
     .split('\n')
     .map((line) => {

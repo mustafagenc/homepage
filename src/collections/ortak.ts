@@ -9,7 +9,7 @@ import {
 import type { CollectionBeforeChangeHook, CollectionSlug, Field, TextField } from 'payload'
 
 import { readingTime, wordCount } from '@/lib/readingTime'
-import { uniqueSlug } from '@/lib/slug'
+import { uniqueSlug, yereldenOku } from '@/lib/slug'
 
 import { KodBlogu } from './KodBlogu'
 
@@ -97,13 +97,15 @@ export const okumaSuresiHook =
     const isDefaultLocale = !req.locale || req.locale === 'tr'
     let govde = isDefaultLocale ? (data.govde ?? originalDoc?.govde) : undefined
     if (!isDefaultLocale && originalDoc?.id) {
-      const doc = (await req.payload.findByID({
-        collection,
-        id: originalDoc.id,
-        locale: 'tr',
-        depth: 0,
-        req,
-      })) as {
+      const doc = (await yereldenOku(req, () =>
+        req.payload.findByID({
+          collection,
+          id: originalDoc.id,
+          locale: 'tr',
+          depth: 0,
+          req,
+        }),
+      )) as {
         govde?: unknown
       }
       govde = doc.govde

@@ -36,7 +36,7 @@ export const DETAIL_TAGS: Record<DetailKey, Tag[]> = {
 }
 
 /** Tags whose data `/sitemap.xml` renders. */
-export const SITEMAP_TAGS: Tag[] = ['yazilar', 'projeler', 'fotograflar', 'media']
+export const SITEMAP_TAGS: Tag[] = ['yazilar', 'projeler', 'fotograflar', 'media', 'anasayfa']
 /** Tags whose data the RSS feeds render. */
 export const RSS_TAGS: Tag[] = ['yazilar']
 

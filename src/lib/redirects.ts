@@ -9,7 +9,7 @@ const r = (source: string, destination: string): Yonlendirme => ({ source, desti
 
 export const ESKI_YONLENDIRMELER: Yonlendirme[] = [
   r('/tr', '/'),
-  // Yazılar (Hashnode slug'ları korunur)
+  // Yazılar (eski slug'lar korunur)
   r('/tr/blogs', '/yazilar'),
   r('/en/blogs', '/en/writings'),
   r('/blogs', '/yazilar'),

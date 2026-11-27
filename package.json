@@ -18,7 +18,6 @@
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"tests/**/*.ts\" \"scripts/**/*.mjs\"",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/run.ts",
-    "aktar:hashnode": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/hashnode.ts",
     "sorgu-kontrol": "node scripts/sorgu-kontrol.mjs",
     "test": "pnpm run test:int",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"

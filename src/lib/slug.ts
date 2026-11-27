@@ -1,8 +1,25 @@
-import type { CollectionSlug, FieldHook } from 'payload'
+import type { CollectionSlug, FieldHook, PayloadRequest } from 'payload'
 
 const MAP: Record<string, string> = {
-  ş: 's', Ş: 's', ğ: 'g', Ğ: 'g', ı: 'i', İ: 'i', I: 'i', ö: 'o', Ö: 'o',
-  ü: 'u', Ü: 'u', ç: 'c', Ç: 'c', â: 'a', Â: 'a', î: 'i', Î: 'i', û: 'u', Û: 'u',
+  ş: 's',
+  Ş: 's',
+  ğ: 'g',
+  Ğ: 'g',
+  ı: 'i',
+  İ: 'i',
+  I: 'i',
+  ö: 'o',
+  Ö: 'o',
+  ü: 'u',
+  Ü: 'u',
+  ç: 'c',
+  Ç: 'c',
+  â: 'a',
+  Â: 'a',
+  î: 'i',
+  Î: 'i',
+  û: 'u',
+  Û: 'u',
 }
 
 export function slugify(s: string): string {
@@ -25,6 +42,20 @@ function titleOf(v: unknown): string | undefined {
 }
 
 /**
+ * Aynı istek içinde başka bir yerelden okur ve `req.locale`'i geri yükler: Payload'un yerel API'si verilen
+ * `req`'in yerelini kalıcı olarak değiştirir; geri alınmazsa İngilizce kayıt Türkçe gibi doğrulanır.
+ */
+export async function yereldenOku<T>(req: PayloadRequest, fn: () => Promise<T>): Promise<T> {
+  const { locale, fallbackLocale } = req
+  try {
+    return await fn()
+  } finally {
+    req.locale = locale
+    req.fallbackLocale = fallbackLocale
+  }
+}
+
+/**
  * Fills `slug` from the Turkish title field (`baslik` or `ad`) when empty; appends -2, -3… on collision.
  * The slug is not localized: it is the same in every language.
  */
@@ -36,14 +67,11 @@ export const uniqueSlug =
       let title = titleOf(data?.[titleField])
       const isDefaultLocale = !req.locale || req.locale === 'tr'
       if ((!title || !isDefaultLocale) && originalDoc?.id) {
-        const doc = (await req.payload.findByID({
-          collection,
-          id: originalDoc.id,
-          locale: 'tr',
-          depth: 0,
-          req,
-        })) as unknown as Record<string, unknown>
-        const trTitle = typeof doc[titleField] === 'string' ? (doc[titleField] as string) : undefined
+        const doc = (await yereldenOku(req, () =>
+          req.payload.findByID({ collection, id: originalDoc.id, locale: 'tr', depth: 0, req }),
+        )) as unknown as Record<string, unknown>
+        const trTitle =
+          typeof doc[titleField] === 'string' ? (doc[titleField] as string) : undefined
         title = isDefaultLocale ? (title ?? trTitle) : trTitle
       }
       base = slugify(title ?? '')
