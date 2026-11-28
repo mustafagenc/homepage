@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { put } from '@vercel/blob'
 import type { Payload } from 'payload'
 
 import { LOCALES } from '@/i18n/config'
@@ -11,6 +12,28 @@ import { seedProjeler } from './projeler'
 const ctx = { disableRevalidate: true }
 
 const mediaDir = process.env.MEDIA_DIR || path.resolve(process.cwd(), 'public/media')
+
+/** Eksik dosyayı kaydın adıyla geri koyar: Blob açıksa Blob'a, değilse yerel medya klasörüne. */
+async function dosyayiGeriYukle(
+  doc: { filename?: string | null; prefix?: string | null },
+  dosya: string,
+) {
+  if (!doc.filename) return
+  const data = await fs.readFile(dosya)
+  const token = process.env.BLOB_READ_WRITE_TOKEN
+  if (token) {
+    await put(path.posix.join(doc.prefix || '', doc.filename), data, {
+      access: 'public',
+      token,
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: 'image/webp',
+    })
+  } else {
+    await fs.mkdir(mediaDir, { recursive: true })
+    await fs.writeFile(path.join(mediaDir, doc.filename), data)
+  }
+}
 
 /**
  * Bir görseli `media`'ya yükler; aynı dosya adıyla kayıt varsa (ve dosyası duruyorsa) onu döndürür.
@@ -29,7 +52,11 @@ async function gorsel(
     depth: 0,
   })
   const doc = var_.docs[0]
-  if (doc && (await mediaDosyasiVar(doc, mediaDir))) {
+  if (doc) {
+    // Kayıt var ama dosyası yok (ör. Blob sonradan açıldı): dosya kayda dokunmadan aynı adla yeniden yüklenir.
+    // Kaydı silip yeniden oluşturmak, silme kancasının aynı adlı yeni Blob dosyasını da silmesiyle yarışıyor;
+    // kayda dosyayla güncelleme ise adı "-1" ekiyle değiştiriyor.
+    if (!(await mediaDosyasiVar(doc, mediaDir))) await dosyayiGeriYukle(doc, dosya)
     await payload.update({
       collection: 'media',
       id: doc.id,
@@ -46,7 +73,6 @@ async function gorsel(
     })
     return doc.id
   }
-  if (doc) await payload.delete({ collection: 'media', id: doc.id, context: ctx })
   const data = await fs.readFile(dosya)
   const yeni = await payload.create({
     collection: 'media',
