@@ -132,7 +132,6 @@ const EK: Record<string, Ek> = {
     metinDili: 'tr',
     tur: { tr: 'Web sitesi · Hattat', en: 'Website · Calligrapher' },
     teknolojiler: ['Next.js', 'Payload CMS', 'PostgreSQL', 'Vercel Blob', 'Resend'],
-    oneCikan: true,
     kapak: ekran('sitkicoban-kapak.webp', 'sitkicoban.com ana sayfası', 'sitkicoban.com home page'),
     ekranlar: [
       ekran('sitkicoban-eserler.webp', 'Eserler sayfası', 'Works page'),
@@ -192,6 +191,7 @@ const EK: Record<string, Ek> = {
     kisaAciklama:
       "Türkçe ve Arapça metinleri Rik'a hattıyla vektörel olarak şekillendiren, kamış kalem animasyonu sunan ve baskıya hazır hat levhası üreten web uygulaması.",
     teknolojiler: ['React', 'TypeScript', 'Vite', 'HarfBuzz', 'Tailwind CSS'],
+    oneCikan: true,
     kapak: ekran(
       'rika-kapak.webp',
       "Rik'a Hat Atölyesi: metin girişi, sanal klavye ve levha önizlemesi",

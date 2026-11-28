@@ -61,7 +61,7 @@ describe('içerik modeli (test veritabanı)', () => {
     if (dbName().endsWith('_test') && payload) await wipe()
   }, 60_000)
 
-  it('seed: 8 proje (öne çıkan sitkicoban), 19 fotoğraf, 6 fotoğraf etiketi, 1 yönetici', async () => {
+  it('seed: 8 proje (öne çıkan rika), 19 fotoğraf, 6 fotoğraf etiketi, 1 yönetici', async () => {
     const projeler = await findProjeler(payload, 'tr')
     expect(projeler.map((p) => p.slug).sort()).toEqual([
       'kurlar',
@@ -73,7 +73,7 @@ describe('içerik modeli (test veritabanı)', () => {
       'sureyyaalper',
       'zelzeleharitasi',
     ])
-    expect(projeler.filter((p) => p.oneCikan).map((p) => p.slug)).toEqual(['sitkicoban'])
+    expect(projeler.filter((p) => p.oneCikan).map((p) => p.slug)).toEqual(['rika'])
     expect(projeler.find((p) => p.slug === 'sitkicoban')?.githubUrl).toBeFalsy()
     expect(projeler.find((p) => p.slug === 'sureyyaalper')?.githubUrl).toBeFalsy()
     expect(projeler.find((p) => p.slug === 'rika')?.githubUrl).toBeFalsy()
