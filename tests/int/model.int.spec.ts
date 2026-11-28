@@ -61,12 +61,13 @@ describe('içerik modeli (test veritabanı)', () => {
     if (dbName().endsWith('_test') && payload) await wipe()
   }, 60_000)
 
-  it('seed: 7 proje (öne çıkan sitkicoban), 19 fotoğraf, 6 fotoğraf etiketi, 1 yönetici', async () => {
+  it('seed: 8 proje (öne çıkan sitkicoban), 19 fotoğraf, 6 fotoğraf etiketi, 1 yönetici', async () => {
     const projeler = await findProjeler(payload, 'tr')
     expect(projeler.map((p) => p.slug).sort()).toEqual([
       'kurlar',
       'namazvakti',
       'orbitwake',
+      'rika',
       'sitkicoban',
       'sozlerkosku-web-ui',
       'sureyyaalper',
@@ -78,8 +79,8 @@ describe('içerik modeli (test veritabanı)', () => {
     expect((await payload.count({ collection: 'fotograf-etiketleri' })).totalDocs).toBe(6)
     expect((await payload.count({ collection: 'fotograflar' })).totalDocs).toBe(19)
     expect((await payload.count({ collection: 'users' })).totalDocs).toBe(1)
-    // portre + ENKA logosu + 6 projenin kapak ve ekran görüntüleri (30) + 19 fotoğraf
-    expect((await payload.count({ collection: 'media' })).totalDocs).toBe(51)
+    // portre + ENKA logosu + 7 projenin kapak ve ekran görüntüleri (31) + 19 fotoğraf
+    expect((await payload.count({ collection: 'media' })).totalDocs).toBe(52)
   })
 
   it('mobil uygulamalar çok süzgeçli, GitHub bağlantısız ve geliştiriliyor', async () => {

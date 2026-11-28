@@ -182,6 +182,22 @@ const EK: Record<string, Ek> = {
       ekran('namazvakti-watch.webp', 'Apple Watch vakitleri', 'Apple Watch times'),
     ],
   },
+  rika: {
+    ad: "Rik'a Hat Atölyesi",
+    anaDil: 'TypeScript',
+    suzgec: ['typescript'],
+    durum: 'gelistiriliyor',
+    metinDili: 'tr',
+    tur: { tr: 'Açık kaynak · Hat uygulaması', en: 'Open source · Calligraphy app' },
+    kisaAciklama:
+      "Türkçe ve Arapça metinleri Rik'a hattıyla vektörel olarak şekillendiren, kamış kalem animasyonu sunan ve baskıya hazır hat levhası üreten web uygulaması.",
+    teknolojiler: ['React', 'TypeScript', 'Vite', 'HarfBuzz', 'Tailwind CSS'],
+    kapak: ekran(
+      'rika-kapak.webp',
+      "Rik'a Hat Atölyesi: metin girişi, sanal klavye ve levha önizlemesi",
+      "Rik'a Hat Atölyesi: text input, virtual keyboard and panel preview",
+    ),
+  },
   orbitwake: {
     ad: 'Orbitwake',
     anaDil: 'Swift · Kotlin',
