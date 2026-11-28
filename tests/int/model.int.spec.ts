@@ -73,6 +73,8 @@ describe('içerik modeli (test veritabanı)', () => {
       'zelzeleharitasi',
     ])
     expect(projeler.filter((p) => p.oneCikan).map((p) => p.slug)).toEqual(['sitkicoban'])
+    expect(projeler.find((p) => p.slug === 'sitkicoban')?.githubUrl).toBeFalsy()
+    expect(projeler.find((p) => p.slug === 'sureyyaalper')?.githubUrl).toBeFalsy()
     expect((await payload.count({ collection: 'fotograf-etiketleri' })).totalDocs).toBe(3)
     expect((await payload.count({ collection: 'users' })).totalDocs).toBe(1)
     // portre + ENKA logosu + 4 projenin kapak ve ekran görüntüleri (23)
