@@ -103,16 +103,16 @@ export default async function HomePage({ params }: Props) {
           />
         </div>
         {portreUrl && (
-          <div className="portre">
+          <figure className="portre">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              {...duyarli(portreUrl, '200px', 640)}
+              {...duyarli(portreUrl, '(max-width: 860px) 260px, 330px', 1200)}
               alt={portre?.alt ?? ''}
-              width={200}
-              height={200}
+              width={portre?.width || 912}
+              height={portre?.height || 684}
               fetchPriority="high"
             />
-          </div>
+          </figure>
         )}
       </section>
 
