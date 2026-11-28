@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 
 import { Footer } from '@/components/Footer'
+import { GoogleTagManager } from '@/components/GoogleTagManager'
 import { Header } from '@/components/Header'
 import { UiSaglayici } from '@/components/UiSaglayici'
 import { isLocale, LOCALES } from '@/i18n/config'
@@ -91,6 +92,8 @@ export default async function LocaleLayout({
         {/* Vercel Analytics ve Speed Insights: çerezsiz, kişisel veri tutmaz. */}
         <Analytics />
         <SpeedInsights />
+        {/* Google Tag Manager (Google Analytics): yalnızca canlıda; çerez yazar, aydınlatma metninde belirtilir. */}
+        <GoogleTagManager />
       </body>
     </html>
   )

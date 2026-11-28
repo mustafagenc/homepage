@@ -317,9 +317,23 @@ export const ILETISIM: Record<
           "KVKK'nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini ya da silinmesini isteme haklarına sahipsiniz. Bunun için aynı form üzerinden yazabilirsiniz.",
         ),
       ),
+      {
+        type: 'heading',
+        tag: 'h2',
+        version: 1,
+        children: [text('Çerezler ve ziyaret istatistikleri')],
+        direction: 'ltr',
+        format: '',
+        indent: 0,
+      },
       p(
         text(
-          'Bu sitede çerez kullanan bir izleme aracı yoktur. Ziyaret istatistikleri çerezsiz ve kişiyi tanımlamadan tutulur.',
+          "Sitenin nasıl kullanıldığını anlamak için Google Tag Manager üzerinden Google Analytics kullanılır. Google Analytics tarayıcınıza çerez yazar; ziyaret ettiğiniz sayfalar, tarayıcı ve cihaz bilgileri ile kısaltılmış IP adresiniz gibi teknik veriler Google'a (Google Ireland Ltd. ve Google LLC, ABD) iletilir ve yalnızca istatistik amacıyla kullanılır.",
+        ),
+      ),
+      p(
+        text(
+          "Bu çerezleri tarayıcınızın ayarlarından silebilir ya da engelleyebilirsiniz. Google Analytics ölçümünden tamamen çıkmak için Google'ın tarayıcı eklentisini (tools.google.com/dlpage/gaoptout) kullanabilirsiniz. Ayrıca sayfa hızını ölçen Vercel Speed Insights ve Vercel Analytics çerez kullanmaz ve sizi tanımlamaz.",
         ),
       ),
     ),
@@ -421,9 +435,23 @@ export const ILETISIM: Record<
           'You may ask whether your data is processed and request that it be corrected or deleted by writing through the same form.',
         ),
       ),
+      {
+        type: 'heading',
+        tag: 'h2',
+        version: 1,
+        children: [text('Cookies and visit statistics')],
+        direction: 'ltr',
+        format: '',
+        indent: 0,
+      },
       p(
         text(
-          'This site uses no cookie-based tracking. Visit statistics are kept without cookies and without identifying you.',
+          'Google Analytics, loaded through Google Tag Manager, is used to understand how the site is used. Google Analytics sets cookies in your browser; technical data such as the pages you visit, browser and device information and your truncated IP address are sent to Google (Google Ireland Ltd. and Google LLC, USA) and used for statistics only.',
+        ),
+      ),
+      p(
+        text(
+          "You can delete or block these cookies in your browser settings. To opt out of Google Analytics entirely, you can use Google's browser add-on (tools.google.com/dlpage/gaoptout). Vercel Speed Insights and Vercel Analytics, which measure page speed, use no cookies and do not identify you.",
         ),
       ),
     ),

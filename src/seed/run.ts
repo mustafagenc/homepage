@@ -5,7 +5,7 @@ import config from '@/payload.config'
 
 import { seedFotograflar } from './fotograflar'
 import { gorsel, seed, seedAnasayfa, seedFotografEtiketleri } from './index'
-import { UI } from './metinler'
+import { ILETISIM, UI } from './metinler'
 import { seedProjeler } from './projeler'
 import { uzakVeritabaniniReddet } from './uzak-koruma'
 
@@ -32,7 +32,20 @@ const yalnizFotograflar = process.env.SEED_FOTOGRAFLAR?.split(',')
 // SEED_ANASAYFA=evet: yalnızca ana sayfa global'ini (giriş metni, portre, bilgi kartları) günceller.
 const yalnizAnasayfa = process.env.SEED_ANASAYFA === 'evet'
 
-if (yalnizAnasayfa) {
+// SEED_AYDINLATMA=evet: yalnızca iletişim global'indeki aydınlatma metnini (iki dilde) günceller.
+const yalnizAydinlatma = process.env.SEED_AYDINLATMA === 'evet'
+
+if (yalnizAydinlatma) {
+  for (const l of LOCALES) {
+    await payload.updateGlobal({
+      slug: 'iletisim',
+      locale: l,
+      data: { aydinlatmaMetni: ILETISIM[l].aydinlatma as never },
+      context: { disableRevalidate: true },
+    })
+  }
+  console.log('seed tamam (yalnızca aydınlatma metni)')
+} else if (yalnizAnasayfa) {
   await seedAnasayfa(payload)
   console.log('seed tamam (yalnızca ana sayfa)')
 } else if (yalnizProjeler?.length) {
