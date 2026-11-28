@@ -84,7 +84,20 @@ const EK: Record<string, Ek> = {
     durum: 'tamamlandi',
     metinDili: 'tr',
     tur: { tr: 'Açık kaynak · Harita uygulaması', en: 'Open source · Map app' },
-    teknolojiler: ['Next.js', 'TypeScript', 'Leaflet'],
+    teknolojiler: ['Next.js', 'TypeScript', 'Leaflet', 'Tailwind CSS'],
+    kapak: ekran(
+      'zelzeleharitasi-kapak.webp',
+      'Zelzele Haritası: Türkiye son depremler haritası ve listesi',
+      'Zelzele Haritası: recent earthquakes map and list in Türkiye',
+    ),
+    ekranlar: [
+      ekran(
+        'zelzeleharitasi-detay.webp',
+        'Deprem ayrıntısı ve yakın görünüm',
+        'Earthquake detail and zoomed view',
+      ),
+      ekran('zelzeleharitasi-acik.webp', 'Açık tema görünümü', 'Light theme view'),
+    ],
   },
   kurlar: {
     ad: 'Kurlar',
@@ -103,7 +116,13 @@ const EK: Record<string, Ek> = {
     metinDili: 'tr',
     tur: { tr: 'Web sitesi', en: 'Website' },
     kisaAciklama: "Sözler Köşkü İlim ve Kültür Derneği'nin web sitesi.",
-    teknolojiler: ['Next.js', 'TypeScript'],
+    teknolojiler: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    kapak: ekran('sozlerkosku-kapak.webp', 'Sözler Köşkü ana sayfası', 'Sözler Köşkü home page'),
+    ekranlar: [
+      ekran('sozlerkosku-hakkimizda.webp', 'Hakkımızda sayfası', 'About page'),
+      ekran('sozlerkosku-uygulamalar.webp', 'Uygulamalarımız sayfası', 'Applications page'),
+      ekran('sozlerkosku-iletisim.webp', 'İletişim sayfası', 'Contact page'),
+    ],
   },
   sitkicoban: {
     ad: 'Sıtkı Çoban',

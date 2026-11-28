@@ -142,22 +142,7 @@ async function yonetici(payload: Payload) {
   await payload.create({ collection: 'users', data: { email, password } })
 }
 
-export async function seed(payload: Payload) {
-  await yonetici(payload)
-
-  // Arayüz metinleri
-  for (const l of LOCALES) {
-    await payload.updateGlobal({ slug: 'ui-metinleri', data: UI[l], locale: l, context: ctx })
-  }
-
-  // Site ayarları: sosyal bağlantılar ve varsayılanlar (form hedef adresi panelden girilir).
-  await payload.updateGlobal({
-    slug: 'site-ayarlari',
-    data: { sosyal: SOSYAL, calLink: 'mustafagenc/15min', raindropKoleksiyon: 53949043 },
-    context: ctx,
-  })
-
-  // Ana sayfa: portre ve ENKA logosu
+export async function seedAnasayfa(payload: Payload) {
   const img = (f: string) => path.resolve(process.cwd(), 'public/images', f)
   const portre = await gorsel(payload, img('mustafa-genc.webp'), {
     tr: 'Mustafa Genç',
@@ -193,6 +178,24 @@ export async function seed(payload: Payload) {
     })
     kartIdleri = (sonuc.bilgiKartlari ?? []).map((k) => k.id)
   }
+}
+
+export async function seed(payload: Payload) {
+  await yonetici(payload)
+
+  // Arayüz metinleri
+  for (const l of LOCALES) {
+    await payload.updateGlobal({ slug: 'ui-metinleri', data: UI[l], locale: l, context: ctx })
+  }
+
+  // Site ayarları: sosyal bağlantılar ve varsayılanlar (form hedef adresi panelden girilir).
+  await payload.updateGlobal({
+    slug: 'site-ayarlari',
+    data: { sosyal: SOSYAL, calLink: 'mustafagenc/15min', raindropKoleksiyon: 53949043 },
+    context: ctx,
+  })
+
+  await seedAnasayfa(payload)
 
   // İletişim
   let konuIdleri: (string | null | undefined)[] = []

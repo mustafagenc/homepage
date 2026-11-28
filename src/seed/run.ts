@@ -4,7 +4,7 @@ import { LOCALES } from '@/i18n/config'
 import config from '@/payload.config'
 
 import { seedFotograflar } from './fotograflar'
-import { gorsel, seed, seedFotografEtiketleri } from './index'
+import { gorsel, seed, seedAnasayfa, seedFotografEtiketleri } from './index'
 import { UI } from './metinler'
 import { seedProjeler } from './projeler'
 import { uzakVeritabaniniReddet } from './uzak-koruma'
@@ -29,7 +29,13 @@ const yalnizFotograflar = process.env.SEED_FOTOGRAFLAR?.split(',')
   .map((s) => s.trim())
   .filter(Boolean)
 
-if (yalnizProjeler?.length) {
+// SEED_ANASAYFA=evet: yalnızca ana sayfa global'ini (giriş metni, portre, bilgi kartları) günceller.
+const yalnizAnasayfa = process.env.SEED_ANASAYFA === 'evet'
+
+if (yalnizAnasayfa) {
+  await seedAnasayfa(payload)
+  console.log('seed tamam (yalnızca ana sayfa)')
+} else if (yalnizProjeler?.length) {
   const n = await seedProjeler(payload, yukle, yalnizProjeler)
   console.log(`seed tamam (yalnızca projeler): ${n}/${yalnizProjeler.length} proje`)
 } else if (yalnizFotograflar?.length) {
