@@ -52,6 +52,8 @@ body {
 }
 body > main {
   flex: 1;
+  /* Güvenlik: içerikteki bir öğe taşsa bile sayfa yatay kaymasın (clip, kaydırma kabı oluşturmaz). */
+  overflow-x: clip;
 }
 a {
   color: inherit;
@@ -198,25 +200,74 @@ button {
   transform: rotate(45deg) scale(1);
 }
 
-/* Dar ekran: menü ikinci satırda, yatay kaydırılır (taslakta tasarlanmadı; en sade karşılık). */
+/* Dar ekran düğmesi: geniş ekranda gizli. */
+.menu-dugme {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 10px 0 10px 12px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Dar ekran: tek satır (logo + "Menü"); dokununca tam ekran liste. */
 @media (max-width: 1000px) {
-  .bar {
-    flex-wrap: wrap;
-    height: auto;
-    padding-top: 16px;
-    padding-bottom: 0;
-    row-gap: 0;
+  /* backdrop-filter sabit konumlu listeyi başlığın içine hapseder: dar ekranda düz zemin. */
+  .ust {
+    background: var(--paper);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .menu-dugme {
+    display: block;
+    position: relative;
+    z-index: 2;
   }
   .menu {
-    order: 2;
-    width: calc(100% + 48px);
-    margin: 0 -24px;
-    padding: 14px 24px 14px 40px;
-    gap: 34px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    position: fixed;
+    inset: 68px 0 0;
+    z-index: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin: 0;
+    padding: 24px 24px 40px 48px;
+    background: var(--paper);
+    border-top: 1px solid var(--line-mavi);
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition:
+      opacity 0.2s,
+      transform 0.2s,
+      visibility 0.2s;
   }
-  .menu::-webkit-scrollbar {
+  .menu.acik {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .menu a {
+    width: 100%;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line-mavi);
+  }
+  .menu a::before {
+    left: -22px;
+  }
+  .menu-acik {
+    overflow: hidden;
+  }
+}
+/* Çok dar ekranda logonun eki ("— Yazılım · Hat") sığmaz. */
+@media (max-width: 480px) {
+  .logo span {
     display: none;
   }
 }
@@ -643,7 +694,8 @@ a.kart:hover,
 
 /* ================= 404 ================= */
 .bulunamadi {
-  padding: 120px 0 80px;
+  padding-top: 120px;
+  padding-bottom: 80px;
   text-align: center;
 }
 .bulunamadi h1 {
@@ -754,8 +806,13 @@ a.kart:hover,
   right: 20px;
 }
 @media (max-width: 860px) {
+  /* Alttaki ← → düğmelerine yer: başlık ve sayaç onların altında kalmasın. */
   .lb {
-    padding: 16px;
+    padding: 72px 16px 88px;
+  }
+  .lb-sahne img {
+    max-height: calc(100vh - 220px);
+    max-height: calc(100dvh - 220px);
   }
   .lb-ok {
     position: absolute;

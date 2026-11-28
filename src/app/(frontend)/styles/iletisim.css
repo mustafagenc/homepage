@@ -225,6 +225,11 @@ b.hata {
 }
 
 @media (max-width: 860px) {
+  /* iOS, 16px'ten küçük yazılı alana dokununca sayfayı yakınlaştırır. */
+  .alan input,
+  .alan textarea {
+    font-size: 16px;
+  }
   .il-izgara,
   .cift {
     grid-template-columns: 1fr;

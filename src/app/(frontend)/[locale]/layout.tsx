@@ -64,6 +64,7 @@ export default async function LocaleLayout({
           m={{
             logoEk: ui.logoEk,
             anaMenu: ui.anaMenu,
+            kapat: ui.kapat,
             navYazilar: ui.navYazilar,
             navProjeler: ui.navProjeler,
             navFotograflar: ui.navFotograflar,

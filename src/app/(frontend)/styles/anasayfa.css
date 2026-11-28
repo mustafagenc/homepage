@@ -270,7 +270,13 @@
     grid-auto-rows: auto;
     row-gap: 20px;
   }
+  /* Dar ekranda bilgi kartı ekranın altına sabitlenir: bağlantının yanından taşıp sayfayı genişletmez. */
   .bilgi-kart {
-    width: min(320px, calc(100vw - 48px));
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: 16px;
+    width: auto;
   }
 }

@@ -16,7 +16,7 @@ const LABELS = {
   navProjeler: 'Menü: Projeler',
   navFotograflar: 'Menü: Fotoğraflar',
   navIletisim: 'Menü: İletişim',
-  anaMenu: 'Menü: erişilebilirlik adı',
+  anaMenu: 'Menü: dar ekrandaki Menü düğmesi ve erişilebilirlik adı',
   telif: 'Alt bilgi: telif ({yil} yıl yerine geçer)',
   hepsi: 'Süzgeç: Hepsi',
   suzYazilar: 'Süzgeç: Yazılar',
