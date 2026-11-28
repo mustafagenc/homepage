@@ -287,7 +287,7 @@
   }
   .portre {
     order: -1;
-    justify-self: start;
+    justify-self: center;
     max-width: 268px;
     padding: 0 8px 8px 0;
   }
