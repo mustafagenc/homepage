@@ -76,6 +76,7 @@ describe('içerik modeli (test veritabanı)', () => {
     expect(projeler.filter((p) => p.oneCikan).map((p) => p.slug)).toEqual(['sitkicoban'])
     expect(projeler.find((p) => p.slug === 'sitkicoban')?.githubUrl).toBeFalsy()
     expect(projeler.find((p) => p.slug === 'sureyyaalper')?.githubUrl).toBeFalsy()
+    expect(projeler.find((p) => p.slug === 'rika')?.githubUrl).toBeFalsy()
     expect((await payload.count({ collection: 'fotograf-etiketleri' })).totalDocs).toBe(6)
     expect((await payload.count({ collection: 'fotograflar' })).totalDocs).toBe(19)
     expect((await payload.count({ collection: 'users' })).totalDocs).toBe(1)
