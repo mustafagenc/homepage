@@ -85,7 +85,7 @@ function linkHref(fields: LinkFields, locale: Locale): string {
 /** Bağlantı düğümü: dış bağlantılar `noopener`; `#kart-*` adresleri bilgi kartına bağlanır (bkz. Anasayfa). */
 export const linkConverter =
   (locale: Locale, kart?: (anahtar: string, children: ReactNode) => ReactNode): JSXConverter =>
-  ({ node, nodesToJSX }) => {
+  function Baglanti({ node, nodesToJSX }) {
     const fields = (node as unknown as { fields: LinkFields }).fields
     const href = linkHref(fields, locale)
     const children = nodesToJSX({ nodes: (node as Node).children as never })

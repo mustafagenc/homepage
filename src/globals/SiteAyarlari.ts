@@ -11,17 +11,20 @@ export const SiteAyarlari: GlobalConfig = {
   access: { read: adminRead.read, update: adminWrite.update },
   hooks: {
     // "Yer imlerini şimdi yenile" bir kez çalışır: kutu kaydedilirken kendiliğinden kalkar.
+    // Başka hiçbir alan değişmediyse yalnızca yer imleri yenilenir: bütün sayfalar (ayarlar etiketi) eskimez.
     beforeChange: [
-      ({ data, context }) => {
+      ({ data, originalDoc, context }) => {
         if (data.yerImleriniYenile) {
           context.yerImleriniYenile = true
           data.yerImleriniYenile = false
+          const ayni = (k: string) => JSON.stringify(data[k] ?? null) === JSON.stringify(originalDoc?.[k] ?? null)
+          context.yalnizcaYerImleri = ['sosyal', 'formHedefEposta', 'calLink', 'raindropKoleksiyon'].every(ayni)
         }
         return data
       },
     ],
     afterChange: [
-      hooks.afterChange,
+      (args) => (args.context.yalnizcaYerImleri ? args.doc : hooks.afterChange(args)),
       ({ doc, context }) => {
         if (context.yerImleriniYenile) yerImleriniYenile()
         return doc

@@ -26,14 +26,16 @@ export function digerDilYolu(segments: string[], l: Locale): string {
   return localizedPath('home', l)
 }
 
+/** Dil tercihini bir yıllığına hatırlar (proxy okur). */
+function dilYaz(l: Locale) {
+  document.cookie = `${DIL_COOKIE}=${l}; Max-Age=31536000; Path=/; SameSite=Lax`
+}
+
 export type Sosyal = { github?: string | null; linkedin?: string | null; instagram?: string | null }
 
 /** Alt bilgi: lal gül, Ruq'a imza, telif, dil seçimi (çerez yazar) ve sosyal ikonlar. */
 export function Footer({ locale, telif, sosyal }: { locale: Locale; telif: string; sosyal: Sosyal }) {
   const segments = useSelectedLayoutSegments()
-  const dilYaz = (l: Locale) => {
-    document.cookie = `${DIL_COOKIE}=${l}; Max-Age=31536000; Path=/; SameSite=Lax`
-  }
   return (
     <footer className="alt-bilgi">
       <div className="wrap">
