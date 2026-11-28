@@ -55,7 +55,7 @@ export const UI: Record<Locale, Record<UiKey, string>> = {
     ekranGoruntuleri: 'Ekran görüntüleri',
     ilgiliYazilar: 'İlgili yazılar',
     fotograflarBaslik: 'Fotoğraflar',
-    fotograflarAciklama: 'Hat derslerimden çalışmalar ve meşk sayfaları.',
+    fotograflarAciklama: 'Yoldan, doğadan ve gündelik hayattan gözüme takılan kareler.',
     fotografSayaci: '{n} fotoğraf',
     geriFotograflar: '← Fotoğraflar',
     kapat: 'Kapat',
@@ -112,7 +112,7 @@ export const UI: Record<Locale, Record<UiKey, string>> = {
     ekranGoruntuleri: 'Screenshots',
     ilgiliYazilar: 'Related writings',
     fotograflarBaslik: 'Photos',
-    fotograflarAciklama: 'Work from my calligraphy lessons and practice sheets.',
+    fotograflarAciklama: 'Frames that caught my eye from the road, nature and everyday life.',
     fotografSayaci: '{n} photos',
     geriFotograflar: '← Photos',
     kapat: 'Close',
@@ -430,9 +430,12 @@ export const ILETISIM: Record<
   },
 }
 
-/** Fotoğraf etiketleri (seed): hepsi hat etiketi. */
+/** Fotoğraf etiketleri (seed): hat etiketlerinde `hatMi: true` (akışta "Fotoğraf · Hat" yazar). */
 export const FOTOGRAF_ETIKETLERI = [
-  { slug: 'rika', sira: 1, ad: { tr: "Rik'a", en: 'Riq’a' } },
-  { slug: 'sulus', sira: 2, ad: { tr: 'Sülüs', en: 'Thuluth' } },
-  { slug: 'mesk', sira: 3, ad: { tr: 'Meşk', en: 'Practice' } },
+  { slug: 'rika', sira: 1, hatMi: true, ad: { tr: "Rik'a", en: 'Riq’a' } },
+  { slug: 'sulus', sira: 2, hatMi: true, ad: { tr: 'Sülüs', en: 'Thuluth' } },
+  { slug: 'mesk', sira: 3, hatMi: true, ad: { tr: 'Meşk', en: 'Practice' } },
+  { slug: 'sehir', sira: 4, hatMi: false, ad: { tr: 'Şehir', en: 'City' } },
+  { slug: 'doga', sira: 5, hatMi: false, ad: { tr: 'Doğa', en: 'Nature' } },
+  { slug: 'yol', sira: 6, hatMi: false, ad: { tr: 'Yol', en: 'Road' } },
 ]

@@ -5,6 +5,7 @@ import type { Payload } from 'payload'
 
 import { LOCALES } from '@/i18n/config'
 
+import { seedFotograflar } from './fotograflar'
 import { mediaDosyasiVar } from './media-var'
 import { ANASAYFA, FOTOGRAF_ETIKETLERI, ILETISIM, KART_URL, SOSYAL, UI } from './metinler'
 import { seedProjeler } from './projeler'
@@ -88,7 +89,44 @@ export async function gorsel(
     locale: 'en',
     context: ctx,
   })
+  if (!(await mediaDosyasiVar(yeni, mediaDir))) await dosyayiGeriYukle(yeni, dosya)
   return yeni.id
+}
+
+export async function seedFotografEtiketleri(payload: Payload): Promise<Record<string, number>> {
+  const idleri: Record<string, number> = {}
+  for (const e of FOTOGRAF_ETIKETLERI) {
+    const var_ = await payload.find({
+      collection: 'fotograf-etiketleri',
+      where: { slug: { equals: e.slug } },
+      limit: 1,
+      depth: 0,
+    })
+    const data = { ad: e.ad.tr, slug: e.slug, sira: e.sira, hatMi: e.hatMi }
+    const doc = var_.docs[0]
+      ? await payload.update({
+          collection: 'fotograf-etiketleri',
+          id: var_.docs[0].id,
+          data,
+          locale: 'tr',
+          context: ctx,
+        })
+      : await payload.create({
+          collection: 'fotograf-etiketleri',
+          data,
+          locale: 'tr',
+          context: ctx,
+        })
+    await payload.update({
+      collection: 'fotograf-etiketleri',
+      id: doc.id,
+      data: { ad: e.ad.en },
+      locale: 'en',
+      context: ctx,
+    })
+    idleri[e.slug] = doc.id
+  }
+  return idleri
 }
 
 async function yonetici(payload: Payload) {
@@ -179,38 +217,9 @@ export async function seed(payload: Payload) {
     konuIdleri = (sonuc.konular ?? []).map((k) => k.id)
   }
 
-  // Fotoğraf etiketleri (fotoğraf seed edilmez: gerçek fotoğrafları panelden yüklenir).
-  for (const e of FOTOGRAF_ETIKETLERI) {
-    const var_ = await payload.find({
-      collection: 'fotograf-etiketleri',
-      where: { slug: { equals: e.slug } },
-      limit: 1,
-      depth: 0,
-    })
-    const data = { ad: e.ad.tr, slug: e.slug, sira: e.sira, hatMi: true }
-    const doc = var_.docs[0]
-      ? await payload.update({
-          collection: 'fotograf-etiketleri',
-          id: var_.docs[0].id,
-          data,
-          locale: 'tr',
-          context: ctx,
-        })
-      : await payload.create({
-          collection: 'fotograf-etiketleri',
-          data,
-          locale: 'tr',
-          context: ctx,
-        })
-    await payload.update({
-      collection: 'fotograf-etiketleri',
-      id: doc.id,
-      data: { ad: e.ad.en },
-      locale: 'en',
-      context: ctx,
-    })
-  }
-
-  const projeler = await seedProjeler(payload, (dosya, alt) => gorsel(payload, dosya, alt))
-  return { projeler }
+  const etiketIdleri = await seedFotografEtiketleri(payload)
+  const yukle = (dosya: string, alt: { tr: string; en: string }) => gorsel(payload, dosya, alt)
+  const projeler = await seedProjeler(payload, yukle)
+  const fotograflar = await seedFotograflar(payload, yukle, etiketIdleri)
+  return { projeler, fotograflar }
 }

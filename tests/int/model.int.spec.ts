@@ -61,7 +61,7 @@ describe('içerik modeli (test veritabanı)', () => {
     if (dbName().endsWith('_test') && payload) await wipe()
   }, 60_000)
 
-  it('seed: 7 proje (öne çıkan sitkicoban), 3 fotoğraf etiketi, 1 yönetici', async () => {
+  it('seed: 7 proje (öne çıkan sitkicoban), 19 fotoğraf, 6 fotoğraf etiketi, 1 yönetici', async () => {
     const projeler = await findProjeler(payload, 'tr')
     expect(projeler.map((p) => p.slug).sort()).toEqual([
       'kurlar',
@@ -75,10 +75,11 @@ describe('içerik modeli (test veritabanı)', () => {
     expect(projeler.filter((p) => p.oneCikan).map((p) => p.slug)).toEqual(['sitkicoban'])
     expect(projeler.find((p) => p.slug === 'sitkicoban')?.githubUrl).toBeFalsy()
     expect(projeler.find((p) => p.slug === 'sureyyaalper')?.githubUrl).toBeFalsy()
-    expect((await payload.count({ collection: 'fotograf-etiketleri' })).totalDocs).toBe(3)
+    expect((await payload.count({ collection: 'fotograf-etiketleri' })).totalDocs).toBe(6)
+    expect((await payload.count({ collection: 'fotograflar' })).totalDocs).toBe(19)
     expect((await payload.count({ collection: 'users' })).totalDocs).toBe(1)
-    // portre + ENKA logosu + 4 projenin kapak ve ekran görüntüleri (23)
-    expect((await payload.count({ collection: 'media' })).totalDocs).toBe(25)
+    // portre + ENKA logosu + 4 projenin kapak ve ekran görüntüleri (23) + 19 fotoğraf
+    expect((await payload.count({ collection: 'media' })).totalDocs).toBe(44)
   })
 
   it('mobil uygulamalar çok süzgeçli, GitHub bağlantısız ve geliştiriliyor', async () => {
