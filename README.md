@@ -47,7 +47,7 @@ Site Vercel'de yayındadır (`main` dalı → www.mustafagenc.info; `develop` ot
 (Postgres), görseller Vercel Blob, e-posta Resend.
 
 **Vercel ortam değişkenleri** (Production ve Preview; `pnpm build` veritabanını sorguladığı için derlemede de gerekir):
-`DATABASE_URL` (Neon **pooled** adres), `PAYLOAD_SECRET`, `BLOB_READ_WRITE_TOKEN`, `RESEND_API_KEY`, `RESEND_FROM`,
+`DATABASE_URL` (Neon **pooled** adres), `PAYLOAD_SECRET`, `MG_BLOB_READ_WRITE_TOKEN`, `RESEND_API_KEY`, `RESEND_FROM`,
 `RAINDROP_TOKEN`; `SITE_URL` isteğe bağlı. Eski sitenin `NEXT_PUBLIC_*`, Hashnode ve Resend audience değişkenleri silinebilir.
 
 - **İlk kurulum (boş Neon veritabanı):** Neon'un **doğrudan** (adında `-pooler` olmayan) adresiyle

@@ -10,7 +10,7 @@ const dirname = path.dirname(__filename)
 
 /** Vercel Blob mağaza adresi: kanonik /media/* isteklerini kendi alan adımızdan sunmak için. */
 function blobHedefi(): string | null {
-  const m = /^vercel_blob_rw_([a-z0-9]+)_/i.exec(process.env.BLOB_READ_WRITE_TOKEN ?? '')
+  const m = /^vercel_blob_rw_([a-z0-9]+)_/i.exec(process.env.MG_BLOB_READ_WRITE_TOKEN ?? '')
   return m ? `https://${m[1].toLowerCase()}.public.blob.vercel-storage.com` : null
 }
 

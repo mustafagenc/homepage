@@ -9,7 +9,7 @@ import { revalidateHooks } from '@/lib/cache/revalidate'
  * Yerel dosyaların klasörü. Blob açıkken dosyalar yerelde tutulmaz; Payload yine de aynı adda yerel dosya
  * varsa adı `-1`, `-2`… diye değiştirir. Blob açıkken hiç dosya yazılmayan boş bir klasör gösterilir.
  */
-const staticDir = process.env.BLOB_READ_WRITE_TOKEN
+const staticDir = process.env.MG_BLOB_READ_WRITE_TOKEN
   ? path.join(os.tmpdir(), 'mustafagenc-blob-yerel-yok')
   : process.env.MEDIA_DIR || 'public/media'
 

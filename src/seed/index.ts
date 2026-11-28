@@ -20,7 +20,7 @@ async function dosyayiGeriYukle(
 ) {
   if (!doc.filename) return
   const data = await fs.readFile(dosya)
-  const token = process.env.BLOB_READ_WRITE_TOKEN
+  const token = process.env.MG_BLOB_READ_WRITE_TOKEN
   if (token) {
     await put(path.posix.join(doc.prefix || '', doc.filename), data, {
       access: 'public',

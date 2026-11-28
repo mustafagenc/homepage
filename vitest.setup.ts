@@ -15,7 +15,7 @@ if (!dbName.endsWith('_test')) {
 process.env.DATABASE_URL = testUrl
 
 // Testler gerçek Blob deposuna asla yazmaz.
-delete process.env.BLOB_READ_WRITE_TOKEN
+delete process.env.MG_BLOB_READ_WRITE_TOKEN
 
 // Tests never write into the dev public/media folder.
 process.env.MEDIA_DIR ||= path.join(os.tmpdir(), 'mustafagenc-test-media')
