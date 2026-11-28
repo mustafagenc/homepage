@@ -132,7 +132,7 @@ const link = (url: string, t: string, newTab = false) => ({
   children: [text(t)],
 })
 
-/** Ana sayfa: §8.3'teki metin. Bağlantılar: LinkedIn, ENKA/EGEM bilgi kartları (#kart-*), sitkicoban.com. */
+/** Ana sayfa: §8.3'teki metin. Bağlantılar: LinkedIn, ENKA bilgi kartı (#kart-enka), sitkicoban.com. */
 export const ANASAYFA = {
   tr: {
     selam: 'Merhaba, ben Mustafa.',
@@ -145,9 +145,7 @@ export const ANASAYFA = {
         link('https://www.linkedin.com/in/mustafagenc', 'çeşitli projelerde', true) as never,
         text(' görev aldım. Şu anda '),
         link('#kart-enka', 'ENKA İnşaat ve Sanayi A.Ş.') as never,
-        text(' bünyesinde Kıdemli Yazılım Geliştirici olarak çalışıyor ve '),
-        link('#kart-egem', 'EGEM') as never,
-        text(' projesinin geliştirilmesinden sorumluyum.'),
+        text(' bünyesinde Kıdemli Yazılım Geliştirici olarak çalışıyorum.'),
       ),
       p(
         text('Yazılımın dışında hat sanatıyla uğraşıyorum. Hattat '),
@@ -167,12 +165,6 @@ export const ANASAYFA = {
           "ENKA, 1957'de kurulan, uluslararası inşaat ve sanayi devidir. Enerji, gayrimenkul ve üretim alanlarında da faaliyet gösterir. Türkiye ve dünyada büyük projelere imza atmıştır.",
         tarihMetni: "Mart 2019'da dahil oldum",
       },
-      egem: {
-        baslik: 'EGEM',
-        aciklama:
-          'EGEM, inşaat sektöründe makine ve ekipman parklarının yönetimini dijitalleştiren kapsamlı bir platformdur. Ekipman takibi, bakım planlaması, arıza yönetimi, yakıt tüketimi izleme, maliyet analizi ve raporlama gibi kritik süreçleri tek bir çatı altında toplar.',
-        tarihMetni: "Haziran 2019'da dahil oldum",
-      },
     },
   },
   en: {
@@ -186,9 +178,7 @@ export const ANASAYFA = {
         link('https://www.linkedin.com/in/mustafagenc', 'various projects', true) as never,
         text(' across different industries. I currently work as a Senior Software Developer at '),
         link('#kart-enka', 'ENKA İnşaat ve Sanayi A.Ş.') as never,
-        text(', where I am responsible for developing the '),
-        link('#kart-egem', 'EGEM') as never,
-        text(' project.'),
+        text('.'),
       ),
       p(
         text(
@@ -210,19 +200,12 @@ export const ANASAYFA = {
           'Founded in 1957, ENKA is an international construction and industrial giant, also active in energy, real estate and manufacturing, with major projects in Türkiye and around the world.',
         tarihMetni: 'Joined in March 2019',
       },
-      egem: {
-        baslik: 'EGEM',
-        aciklama:
-          'EGEM is a comprehensive platform that digitises the management of machinery and equipment fleets in construction: equipment tracking, maintenance planning, failure management, fuel monitoring, cost analysis and reporting under one roof.',
-        tarihMetni: 'Joined in June 2019',
-      },
     },
   },
 }
 
 export const KART_URL = {
   enka: 'https://www.enka.com/',
-  egem: 'https://www.enkasystems.com/solutions/egem-global-equipment-management-system/',
 } as const
 
 export const SOSYAL = {

@@ -75,8 +75,8 @@ describe('içerik modeli (test veritabanı)', () => {
     expect(projeler.filter((p) => p.oneCikan).map((p) => p.slug)).toEqual(['sitkicoban'])
     expect((await payload.count({ collection: 'fotograf-etiketleri' })).totalDocs).toBe(3)
     expect((await payload.count({ collection: 'users' })).totalDocs).toBe(1)
-    // portre + 2 logo + 4 projenin kapak ve ekran görüntüleri (23)
-    expect((await payload.count({ collection: 'media' })).totalDocs).toBe(26)
+    // portre + ENKA logosu + 4 projenin kapak ve ekran görüntüleri (23)
+    expect((await payload.count({ collection: 'media' })).totalDocs).toBe(25)
   })
 
   it('mobil uygulamalar çok süzgeçli, GitHub bağlantısız ve geliştiriliyor', async () => {

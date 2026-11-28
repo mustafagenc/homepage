@@ -56,7 +56,7 @@
   border-radius: 50%;
 }
 
-/* Bilgi kartı (ENKA, EGEM): bağlantının üzerine gelince */
+/* Bilgi kartı (ör. ENKA): bağlantının üzerine gelince */
 .kart-bag {
   position: relative;
 }

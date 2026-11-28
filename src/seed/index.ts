@@ -119,15 +119,14 @@ export async function seed(payload: Payload) {
     context: ctx,
   })
 
-  // Ana sayfa: portre ve ENKA/EGEM logoları
+  // Ana sayfa: portre ve ENKA logosu
   const img = (f: string) => path.resolve(process.cwd(), 'public/images', f)
   const portre = await gorsel(payload, img('mustafa-genc.webp'), {
     tr: 'Mustafa Genç',
     en: 'Mustafa Genç',
   })
   const enka = await gorsel(payload, img('enka.webp'), { tr: 'ENKA logosu', en: 'ENKA logo' })
-  const egem = await gorsel(payload, img('egem.webp'), { tr: 'EGEM logosu', en: 'EGEM logo' })
-  const logolar = { enka, egem }
+  const logolar = { enka }
 
   // Dizi satırları dile göre ayrı yazılmaz: yerelleştirilmiş alt alanlar aynı satır kimlikleriyle güncellenir.
   let kartIdleri: (string | null | undefined)[] = []
@@ -143,7 +142,7 @@ export async function seed(payload: Payload) {
         giris: a.giris as never,
         portre,
         meta: { baslik: a.meta.baslik || null, aciklama: a.meta.aciklama },
-        bilgiKartlari: (['enka', 'egem'] as const).map((k, i) => ({
+        bilgiKartlari: (['enka'] as const).map((k, i) => ({
           ...(kartIdleri[i] ? { id: kartIdleri[i] } : {}),
           anahtar: k,
           baslik: a.kartlar[k].baslik,
