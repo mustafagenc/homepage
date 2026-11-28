@@ -49,17 +49,28 @@ function frontmatter(md: string): Frontmatter {
   }
 }
 
+type Alt = { tr: string; en: string }
+
 type Ek = {
   ad: string
   anaDil: string
   suzgec: Projeler['suzgec']
   durum: Projeler['durum']
   metinDili: 'tr' | 'en'
-  tur: { tr: string; en: string }
+  tur: Alt
   kisaAciklama?: string
   teknolojiler?: string[]
   siteUrl?: string
+  oneCikan?: boolean
+  /** `src/seed/projeler/gorseller/` altındaki webp dosyaları. */
+  kapak?: { dosya: string; alt: Alt }
+  ekranlar?: { dosya: string; alt: Alt }[]
 }
+
+/** Bir görseli media'ya yükleyip kimliğini döndürür (seed/index.ts'teki `gorsel`). */
+export type GorselYukle = (dosya: string, alt: Alt) => Promise<number>
+
+const ekran = (dosya: string, tr: string, en: string) => ({ dosya, alt: { tr, en } })
 
 /**
  * Projelerin sitede görünen bilgileri (taslaktaki adlar, ana dil etiketleri). Açıklamalar README'nin
@@ -69,7 +80,7 @@ const EK: Record<string, Ek> = {
   zelzeleharitasi: {
     ad: 'Zelzele Haritası',
     anaDil: 'TypeScript',
-    suzgec: 'typescript',
+    suzgec: ['typescript'],
     durum: 'tamamlandi',
     metinDili: 'tr',
     tur: { tr: 'Açık kaynak · Harita uygulaması', en: 'Open source · Map app' },
@@ -78,7 +89,7 @@ const EK: Record<string, Ek> = {
   kurlar: {
     ad: 'Kurlar',
     anaDil: 'TypeScript',
-    suzgec: 'typescript',
+    suzgec: ['typescript'],
     durum: 'tamamlandi',
     metinDili: 'tr',
     tur: { tr: 'Açık kaynak · Kütüphane', en: 'Open source · Library' },
@@ -87,23 +98,111 @@ const EK: Record<string, Ek> = {
   'sozlerkosku-web-ui': {
     ad: 'Sözler Köşkü',
     anaDil: 'TypeScript',
-    suzgec: 'typescript',
+    suzgec: ['typescript'],
     durum: 'tamamlandi',
     metinDili: 'tr',
     tur: { tr: 'Web sitesi', en: 'Website' },
     kisaAciklama: "Sözler Köşkü İlim ve Kültür Derneği'nin web sitesi.",
     teknolojiler: ['Next.js', 'TypeScript'],
   },
+  sitkicoban: {
+    ad: 'Sıtkı Çoban',
+    anaDil: 'TypeScript',
+    suzgec: ['typescript'],
+    durum: 'tamamlandi',
+    metinDili: 'tr',
+    tur: { tr: 'Web sitesi · Hattat', en: 'Website · Calligrapher' },
+    teknolojiler: ['Next.js', 'Payload CMS', 'PostgreSQL', 'Vercel Blob', 'Resend'],
+    oneCikan: true,
+    kapak: ekran('sitkicoban-kapak.webp', 'sitkicoban.com ana sayfası', 'sitkicoban.com home page'),
+    ekranlar: [
+      ekran('sitkicoban-eserler.webp', 'Eserler sayfası', 'Works page'),
+      ekran('sitkicoban-kitaplar.webp', 'Kitaplar sayfası', 'Books page'),
+      ekran('sitkicoban-hayati.webp', 'Hayatı sayfası', 'Biography page'),
+    ],
+  },
+  sureyyaalper: {
+    ad: 'Süreyya Alper',
+    anaDil: 'TypeScript',
+    suzgec: ['typescript'],
+    durum: 'tamamlandi',
+    metinDili: 'tr',
+    tur: { tr: 'Web sitesi · Müzehhibe', en: 'Website · Illuminator' },
+    teknolojiler: ['Next.js', 'Payload CMS', 'PostgreSQL', 'Vercel Blob'],
+    kapak: ekran(
+      'sureyyaalper-kapak.webp',
+      'sureyyaalper.com ana sayfası',
+      'sureyyaalper.com home page',
+    ),
+    ekranlar: [
+      ekran('sureyyaalper-eserler.webp', 'Eserler sayfası', 'Works page'),
+      ekran('sureyyaalper-hayati.webp', 'Hakkında sayfası', 'About page'),
+    ],
+  },
+  namazvakti: {
+    ad: 'Namaz Vakti',
+    anaDil: 'Swift · Kotlin',
+    suzgec: ['swift', 'kotlin'],
+    durum: 'gelistiriliyor',
+    metinDili: 'tr',
+    tur: { tr: 'Orbitus · Mobil uygulama', en: 'Orbitus · Mobile app' },
+    teknolojiler: ['SwiftUI', 'WidgetKit', 'watchOS', 'Jetpack Compose', 'Wear OS', 'Next.js'],
+    kapak: ekran(
+      'namazvakti-kapak.webp',
+      'Namaz Vakti: vakitler, tesbih ve kıble ekranları',
+      'Namaz Vakti: prayer times, tasbih and qibla screens',
+    ),
+    ekranlar: [
+      ekran('namazvakti-iphone-1.webp', 'Sıradaki vakit', 'Next prayer'),
+      ekran('namazvakti-iphone-2.webp', 'Dijital tesbih', 'Digital tasbih'),
+      ekran('namazvakti-iphone-3.webp', 'Kıble pusulası', 'Qibla compass'),
+      ekran('namazvakti-iphone-4.webp', 'Apple Watch', 'Apple Watch'),
+      ekran('namazvakti-iphone-5.webp', 'Ayarlar', 'Settings'),
+      ekran('namazvakti-ipad.webp', 'iPad', 'iPad'),
+      ekran('namazvakti-mac.webp', 'Mac menü çubuğu', 'Mac menu bar'),
+      ekran('namazvakti-watch.webp', 'Apple Watch vakitleri', 'Apple Watch times'),
+    ],
+  },
+  orbitwake: {
+    ad: 'Orbitwake',
+    anaDil: 'Swift · Kotlin',
+    suzgec: ['swift', 'kotlin'],
+    durum: 'gelistiriliyor',
+    metinDili: 'tr',
+    tur: { tr: 'Orbitus · Mobil uygulama', en: 'Orbitus · Mobile app' },
+    teknolojiler: ['SwiftUI', 'WidgetKit', 'watchOS', 'StoreKit', 'Kotlin'],
+    kapak: ekran(
+      'orbitwake-kapak.webp',
+      'Orbitwake: akıllı çift vardiya ve görevli alarm',
+      'Orbitwake: smart shift and task alarm',
+    ),
+    ekranlar: [
+      ekran('orbitwake-alarmlar.webp', 'Vardiya alarmları', 'Shift alarms'),
+      ekran('orbitwake-tekrar.webp', 'Tekrar modları', 'Repeat modes'),
+      ekran('orbitwake-matematik.webp', 'Matematik görevi', 'Math task'),
+      ekran('orbitwake-salla.webp', 'Telefonu salla görevi', 'Shake task'),
+      ekran('orbitwake-takvim.webp', 'Aylık vardiya takvimi', 'Monthly shift calendar'),
+      ekran('orbitwake-watch.webp', 'Apple Watch alarmı', 'Apple Watch alarm'),
+    ],
+  },
 }
 
 const KLASOR = path.resolve(process.cwd(), 'src/seed/projeler')
 
-/** Projeleri README'lerden kurar; slug (repo adı) ile eşleşen kayıt varsa günceller (çift kayıt yok). */
-export async function seedProjeler(payload: Payload): Promise<number> {
+/**
+ * Projeleri README'lerden kurar; slug (repo adı) ile eşleşen kayıt varsa günceller (çift kayıt yok).
+ * `yalniz` verilirse yalnızca o slug'lar işlenir (canlıya tek tek proje eklemek için).
+ */
+export async function seedProjeler(
+  payload: Payload,
+  gorsel: GorselYukle,
+  yalniz?: string[],
+): Promise<number> {
   const dosyalar = (await fs.readdir(KLASOR)).filter((f) => f.endsWith('_README.mdx'))
   let n = 0
   for (const dosya of dosyalar) {
     const slug = dosya.replace(/_README\.mdx$/, '')
+    if (yalniz && !yalniz.includes(slug)) continue
     const md = await fs.readFile(path.join(KLASOR, dosya), 'utf8')
     const fm = frontmatter(md)
     const ek = EK[slug]
@@ -113,6 +212,10 @@ export async function seedProjeler(payload: Payload): Promise<number> {
     }
     const govde = markdowndanLexical(payload, 'projeler', temizMarkdown(md))
     const github = fm.clone_url.replace(/\.git$/, '')
+    const g = (d: string, alt: Alt) => gorsel(path.join(KLASOR, 'gorseller', d), alt)
+    const kapak = ek.kapak ? await g(ek.kapak.dosya, ek.kapak.alt) : null
+    const ekranGoruntuleri: number[] = []
+    for (const e of ek.ekranlar ?? []) ekranGoruntuleri.push(await g(e.dosya, e.alt))
     const veri = {
       ad: ek.ad,
       slug,
@@ -127,6 +230,10 @@ export async function seedProjeler(payload: Payload): Promise<number> {
       githubUrl: github || null,
       tarih: fm.created_at || new Date().toISOString(),
       metinDili: ek.metinDili,
+      oneCikan: ek.oneCikan ?? false,
+      // Görseli tanımlanmamış projede panelden eklenen kapak/ekranlar korunur.
+      ...(kapak ? { kapak } : {}),
+      ...(ekranGoruntuleri.length ? { ekranGoruntuleri } : {}),
       yayinda: true,
     }
     const var_ = await payload.find({

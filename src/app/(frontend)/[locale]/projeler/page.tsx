@@ -17,10 +17,15 @@ import '../../styles/projeler.css'
 type Props = { params: Promise<{ locale: string }> }
 
 /** Süzgeç değerlerinin etiketleri; "Diğer" yalnızca başka değer varken anlamlı. */
-const SUZGEC_ADI: Record<Projeler['suzgec'], string> = {
+type SuzgecDegeri = Projeler['suzgec'][number]
+const SUZGEC_ADI: Record<SuzgecDegeri, string> = {
   typescript: 'TypeScript',
   csharp: 'C# · .NET',
   rust: 'Rust',
+  swift: 'Swift',
+  kotlin: 'Kotlin',
+  'react-native': 'React Native',
+  flutter: 'Flutter',
   diger: '',
 }
 
@@ -51,7 +56,7 @@ export default async function ProjelerPage({ params }: Props) {
       ad: p.ad,
       aciklama: p.kisaAciklama,
       anaDil: p.anaDil ?? '',
-      suzgec: p.suzgec,
+      suzgec: p.suzgec ?? [],
       lang: p.metinDili && p.metinDili !== locale ? p.metinDili : undefined,
       kapak: src
         ? { src, alt: kapak?.alt ?? '', width: kapak?.width, height: kapak?.height }
@@ -68,10 +73,10 @@ export default async function ProjelerPage({ params }: Props) {
   const digerleri = projeler.filter((p) => p !== one).map(kart)
 
   // Düğmeler yalnızca en az bir projesi olan değerler için.
-  const kullanilan = new Set(projeler.map((p) => p.suzgec))
+  const kullanilan = new Set(projeler.flatMap((p) => p.suzgec ?? []))
   const suzgecler = [
     { key: 'hepsi', label: ui.hepsi },
-    ...(Object.keys(SUZGEC_ADI) as Projeler['suzgec'][])
+    ...(Object.keys(SUZGEC_ADI) as SuzgecDegeri[])
       .filter((k) => kullanilan.has(k) && SUZGEC_ADI[k])
       .map((k) => ({ key: k, label: SUZGEC_ADI[k] })),
   ]

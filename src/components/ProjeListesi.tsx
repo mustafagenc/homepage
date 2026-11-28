@@ -11,7 +11,7 @@ export type ProjeKarti = {
   ad: string
   aciklama: string
   anaDil: string
-  suzgec: string
+  suzgec: string[]
   lang?: string
   kapak?: { src: string; alt: string; width?: number | null; height?: number | null } | null
   teknolojiler: string[]
@@ -35,7 +35,7 @@ export function ProjeListesi({
   oneCikanEtiket: string
 }) {
   const [secili, setSecili] = useState('hepsi')
-  const uyar = (p: ProjeKarti) => secili === 'hepsi' || p.suzgec === secili
+  const uyar = (p: ProjeKarti) => secili === 'hepsi' || p.suzgec.includes(secili)
 
   return (
     <>

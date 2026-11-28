@@ -271,7 +271,10 @@ export interface Projeler {
    * Kartta görünür (ör. Rust, C# · WPF, API).
    */
   anaDil?: string | null;
-  suzgec: 'typescript' | 'csharp' | 'rust' | 'diger';
+  /**
+   * Birden çok seçilebilir (ör. Swift + Kotlin).
+   */
+  suzgec: ('typescript' | 'csharp' | 'rust' | 'swift' | 'kotlin' | 'react-native' | 'flutter' | 'diger')[];
   teknolojiler?: string[] | null;
   /**
    * ör. Açık kaynak · Başlangıç kiti

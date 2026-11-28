@@ -39,7 +39,7 @@ async function dosyayiGeriYukle(
  * Bir görseli `media`'ya yükler; aynı dosya adıyla kayıt varsa (ve dosyası duruyorsa) onu döndürür.
  * `alt` iki dilde yazılır.
  */
-async function gorsel(
+export async function gorsel(
   payload: Payload,
   dosya: string,
   alt: { tr: string; en: string },
@@ -212,6 +212,6 @@ export async function seed(payload: Payload) {
     })
   }
 
-  const projeler = await seedProjeler(payload)
+  const projeler = await seedProjeler(payload, (dosya, alt) => gorsel(payload, dosya, alt))
   return { projeler }
 }

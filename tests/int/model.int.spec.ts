@@ -61,17 +61,31 @@ describe('içerik modeli (test veritabanı)', () => {
     if (dbName().endsWith('_test') && payload) await wipe()
   }, 60_000)
 
-  it('seed: 3 proje (öne çıkan yok), 3 fotoğraf etiketi, 1 yönetici', async () => {
+  it('seed: 7 proje (öne çıkan sitkicoban), 3 fotoğraf etiketi, 1 yönetici', async () => {
     const projeler = await findProjeler(payload, 'tr')
     expect(projeler.map((p) => p.slug).sort()).toEqual([
       'kurlar',
+      'namazvakti',
+      'orbitwake',
+      'sitkicoban',
       'sozlerkosku-web-ui',
+      'sureyyaalper',
       'zelzeleharitasi',
     ])
-    expect(projeler.filter((p) => p.oneCikan)).toHaveLength(0)
+    expect(projeler.filter((p) => p.oneCikan).map((p) => p.slug)).toEqual(['sitkicoban'])
     expect((await payload.count({ collection: 'fotograf-etiketleri' })).totalDocs).toBe(3)
     expect((await payload.count({ collection: 'users' })).totalDocs).toBe(1)
-    expect((await payload.count({ collection: 'media' })).totalDocs).toBe(3)
+    // portre + 2 logo + 4 projenin kapak ve ekran görüntüleri (23)
+    expect((await payload.count({ collection: 'media' })).totalDocs).toBe(26)
+  })
+
+  it('mobil uygulamalar çok süzgeçli, GitHub bağlantısız ve geliştiriliyor', async () => {
+    const nv = await findProje(payload, 'namazvakti', 'tr')
+    expect(nv?.suzgec).toEqual(['swift', 'kotlin'])
+    expect(nv?.githubUrl).toBeFalsy()
+    expect(nv?.durum).toBe('gelistiriliyor')
+    expect(nv?.ekranGoruntuleri).toHaveLength(8)
+    expect(nv?.kapak).toBeTruthy()
   })
 
   it('İngilizce çevirisi olmayan proje Türkçe yereldeki metne düşer', async () => {
