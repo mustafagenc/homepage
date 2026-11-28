@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#0f1724"/><rect x="10" y="10" width="12" height="12" fill="#c9a45c" transform="rotate(45 16 16)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#0f1724" rx="6"/><rect width="12" height="12" x="10" y="10" fill="#c9a45c" transform="rotate(45 16 16)"/></svg>
