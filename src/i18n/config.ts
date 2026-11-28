@@ -15,7 +15,11 @@ export const ROUTES: Record<PageKey, Record<Locale, string>> = {
 }
 
 /** Detay sayfasının bağlı olduğu liste sayfası. */
-const DETAIL_PARENT: Record<DetailKey, PageKey> = { yazi: 'yazilar', proje: 'projeler', fotograf: 'fotograflar' }
+const DETAIL_PARENT: Record<DetailKey, PageKey> = {
+  yazi: 'yazilar',
+  proje: 'projeler',
+  fotograf: 'fotograflar',
+}
 
 const SLUG_RE = /^[a-z0-9-]+$/
 
@@ -50,7 +54,11 @@ export type Resolved =
 
 function detailKeyFor(segments: string[], l: Locale): DetailKey | null {
   if (segments.length !== 2 || !SLUG_RE.test(segments[1])) return null
-  return (Object.keys(DETAIL_PARENT) as DetailKey[]).find((k) => ROUTES[DETAIL_PARENT[k]][l] === segments[0]) ?? null
+  return (
+    (Object.keys(DETAIL_PARENT) as DetailKey[]).find(
+      (k) => ROUTES[DETAIL_PARENT[k]][l] === segments[0],
+    ) ?? null
+  )
 }
 
 /**
@@ -85,7 +93,11 @@ export function notFoundLocale(pathname: string): Locale {
 }
 
 /** Internal (rewrite target) route of a resolved page. */
-export function internalPath(r: { locale: Locale; key: PageKey | DetailKey; slug?: string }): string {
+export function internalPath(r: {
+  locale: Locale
+  key: PageKey | DetailKey
+  slug?: string
+}): string {
   switch (r.key) {
     case 'home':
       return `/${r.locale}`
@@ -104,7 +116,8 @@ export function internalPath(r: { locale: Locale; key: PageKey | DetailKey; slug
 
 /** Aynı sayfanın başka dildeki adresi (alt bilgideki dil bağlantısı). */
 export function samePathIn(r: { key: PageKey | DetailKey; slug?: string }, l: Locale): string {
-  if (r.key === 'yazi' || r.key === 'proje' || r.key === 'fotograf') return detailPath(r.key, r.slug!, l)
+  if (r.key === 'yazi' || r.key === 'proje' || r.key === 'fotograf')
+    return detailPath(r.key, r.slug!, l)
   return localizedPath(r.key, l)
 }
 

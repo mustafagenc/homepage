@@ -6,7 +6,13 @@ import { useEffect, useRef, useState } from 'react'
  * Yapışkan "Bu yazıda" listesi ve okuma ilerleme çubuğu. Aktif başlık kaydırmayla güncellenir.
  * 960px altında CSS ile gizlenir.
  */
-export function Icindekiler({ baslik, basliklar }: { baslik: string; basliklar: { id: string; text: string }[] }) {
+export function Icindekiler({
+  baslik,
+  basliklar,
+}: {
+  baslik: string
+  basliklar: { id: string; text: string }[]
+}) {
   const [aktif, setAktif] = useState(basliklar[0]?.id ?? '')
   const cubuk = useRef<HTMLElement>(null)
 

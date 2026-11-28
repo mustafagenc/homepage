@@ -38,7 +38,8 @@ export function YaziListesi({
   const [secili, setSecili] = useState<Suzgec['key']>('hepsi')
   const [q, setQ] = useState('')
   const aranan = kucuk(q.trim())
-  const uyar = (s: YaziSatiri) => (secili === 'hepsi' || s.kategori === secili) && (!aranan || s.aranan.includes(aranan))
+  const uyar = (s: YaziSatiri) =>
+    (secili === 'hepsi' || s.kategori === secili) && (!aranan || s.aranan.includes(aranan))
   const gorunen = satirlar.filter(uyar)
   const yillar = [...new Set(gorunen.map((s) => s.yil))]
 
@@ -48,7 +49,12 @@ export function YaziListesi({
         {suzgecler.length > 2 ? (
           <div className="suzgec">
             {suzgecler.map((s) => (
-              <button key={s.key} type="button" aria-pressed={secili === s.key} onClick={() => setSecili(s.key)}>
+              <button
+                key={s.key}
+                type="button"
+                aria-pressed={secili === s.key}
+                onClick={() => setSecili(s.key)}
+              >
                 {s.label}
               </button>
             ))}
@@ -59,7 +65,12 @@ export function YaziListesi({
         <label className="ara">
           <Ara />
           <span className="sr">{araYer}</span>
-          <input type="search" placeholder={araYer} value={q} onChange={(e) => setQ(e.target.value)} />
+          <input
+            type="search"
+            placeholder={araYer}
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
         </label>
       </div>
 

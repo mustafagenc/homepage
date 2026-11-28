@@ -94,18 +94,40 @@ export function BuyukGorunum({
 
   if (!oge) return null
   return (
-    <div className="lb" role="dialog" aria-modal="true" aria-label={oge.baslik || oge.alt} onClick={(e) => e.target === e.currentTarget && kapat()}>
-      <button ref={kapatDugme} type="button" className="lb-kapat" onClick={kapat} aria-label={kapatEtiket}>
+    <div
+      className="lb"
+      role="dialog"
+      aria-modal="true"
+      aria-label={oge.baslik || oge.alt}
+      onClick={(e) => e.target === e.currentTarget && kapat()}
+    >
+      <button
+        ref={kapatDugme}
+        type="button"
+        className="lb-kapat"
+        onClick={kapat}
+        aria-label={kapatEtiket}
+      >
         ✕
       </button>
       {ogeler.length > 1 && (
-        <button type="button" className="lb-ok sol" onClick={() => git(-1)} aria-label={oncekiEtiket}>
+        <button
+          type="button"
+          className="lb-ok sol"
+          onClick={() => git(-1)}
+          aria-label={oncekiEtiket}
+        >
           ←
         </button>
       )}
       <figure className="lb-sahne">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={oge.src} alt={oge.alt} width={oge.width ?? undefined} height={oge.height ?? undefined} />
+        <img
+          src={oge.src}
+          alt={oge.alt}
+          width={oge.width ?? undefined}
+          height={oge.height ?? undefined}
+        />
         <figcaption className="lb-bilgi">
           <div>
             {oge.baslik && <div className="lb-baslik">{oge.baslik}</div>}
@@ -119,7 +141,12 @@ export function BuyukGorunum({
         </figcaption>
       </figure>
       {ogeler.length > 1 && (
-        <button type="button" className="lb-ok sag" onClick={() => git(1)} aria-label={sonrakiEtiket}>
+        <button
+          type="button"
+          className="lb-ok sag"
+          onClick={() => git(1)}
+          aria-label={sonrakiEtiket}
+        >
           →
         </button>
       )}

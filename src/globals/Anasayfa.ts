@@ -9,9 +9,7 @@ const hooks = revalidateHooks('anasayfa')
 /** Giriş metni: yalnızca paragraf, kalın/italik ve bağlantı. */
 const girisEditor = lexicalEditor({
   features: ({ defaultFeatures }) => [
-    ...defaultFeatures.filter((f) =>
-      ['paragraph', 'bold', 'italic', 'inlineCode'].includes(f.key),
-    ),
+    ...defaultFeatures.filter((f) => ['paragraph', 'bold', 'italic', 'inlineCode'].includes(f.key)),
     LinkFeature({ enabledCollections: [] }),
   ],
 })
@@ -41,7 +39,13 @@ export const Anasayfa: GlobalConfig = {
       label: 'Bilgi kartları',
       type: 'array',
       fields: [
-        { name: 'anahtar', label: 'Anahtar', type: 'text', required: true, admin: { description: 'ör. enka, egem' } },
+        {
+          name: 'anahtar',
+          label: 'Anahtar',
+          type: 'text',
+          required: true,
+          admin: { description: 'ör. enka, egem' },
+        },
         { name: 'baslik', label: 'Başlık', type: 'text', required: true, localized: true },
         { name: 'aciklama', label: 'Açıklama', type: 'textarea', localized: true },
         { name: 'tarihMetni', label: 'Tarih metni', type: 'text', localized: true },

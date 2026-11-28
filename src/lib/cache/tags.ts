@@ -3,6 +3,7 @@ export type Tag =
   | 'projeler'
   | 'fotograflar'
   | 'fotografVarlik'
+  | 'yaziVarlik'
   | 'media'
   | 'anasayfa'
   | 'iletisim'
@@ -11,7 +12,7 @@ export type Tag =
   | 'yerimleri'
 
 /**
- * Which cache tags a content source (collection/global slug) invalidates. `fotografVarlik` (is there any
+ * Which cache tags a content source (collection/global slug) invalidates. `fotografVarlik` / `yaziVarlik` (is there any
  * published photo? — menu item on every page) is not here: the photo hooks invalidate it only when the
  * answer may flip (see `revalidate.ts`), so a routine photo save does not touch every page.
  */

@@ -9,7 +9,8 @@ export type YerImi = {
   tarih: string
 }
 
-const apiUrl = () => (process.env.RAINDROP_API_URL || 'https://api.raindrop.io/rest/v1').replace(/\/$/, '')
+const apiUrl = () =>
+  (process.env.RAINDROP_API_URL || 'https://api.raindrop.io/rest/v1').replace(/\/$/, '')
 
 const alanAdi = (url: string): string => {
   try {

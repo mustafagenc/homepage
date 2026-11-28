@@ -9,7 +9,8 @@ export const EPOSTA_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export type ContactData = { ad: string; eposta: string; konu: string; mesaj: string }
 
-export type ContactResult = { ok: true; data: ContactData } | { ok: false; reason: 'spam' | 'invalid' }
+export type ContactResult =
+  { ok: true; data: ContactData } | { ok: false; reason: 'spam' | 'invalid' }
 
 function field(input: FormData | Record<string, string>, name: string): string {
   const v = input instanceof FormData ? input.get(name) : input[name]
@@ -21,7 +22,10 @@ function field(input: FormData | Record<string, string>, name: string): string {
  * yeniyse spam (sessizce "gönderildi" denir). `t` yoksa ya da pozitif değilse form JS yüklenmeden
  * gönderilmiştir: ziyaretçi görünür bir hata alsın diye "invalid". Diğer her kusur da "invalid".
  */
-export function validateContact(input: FormData | Record<string, string>, now: number): ContactResult {
+export function validateContact(
+  input: FormData | Record<string, string>,
+  now: number,
+): ContactResult {
   if (field(input, 'website') !== '') return { ok: false, reason: 'spam' }
   const t = Number(field(input, 't'))
   if (!Number.isFinite(t) || t <= 0) return { ok: false, reason: 'invalid' }

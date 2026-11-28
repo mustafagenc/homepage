@@ -24,9 +24,21 @@ describe('resolvePath', () => {
   })
 
   it('detay sayfalarını slug ile çözer', () => {
-    expect(resolvePath('/yazilar/bir-yazi')).toEqual({ locale: 'tr', key: 'yazi', slug: 'bir-yazi' })
-    expect(resolvePath('/en/projects/nitrokit')).toEqual({ locale: 'en', key: 'proje', slug: 'nitrokit' })
-    expect(resolvePath('/fotograflar/besmele')).toEqual({ locale: 'tr', key: 'fotograf', slug: 'besmele' })
+    expect(resolvePath('/yazilar/bir-yazi')).toEqual({
+      locale: 'tr',
+      key: 'yazi',
+      slug: 'bir-yazi',
+    })
+    expect(resolvePath('/en/projects/nitrokit')).toEqual({
+      locale: 'en',
+      key: 'proje',
+      slug: 'nitrokit',
+    })
+    expect(resolvePath('/fotograflar/besmele')).toEqual({
+      locale: 'tr',
+      key: 'fotograf',
+      slug: 'besmele',
+    })
   })
 
   it('/tr önekini kanonik öneksiz adrese yönlendirir', () => {

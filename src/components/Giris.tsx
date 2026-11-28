@@ -12,14 +12,27 @@ type Kart = NonNullable<Anasayfa['bilgiKartlari']>[number]
  * Ana sayfa giriş metni. Adresi `#kart-<anahtar>` olan bağlantı, üzerine gelince (ya da odakta) ilgili
  * bilgi kartını gösterir; tıklanınca kartın adresine gider. Yalnızca CSS, istemciye JS gitmez.
  */
-export function GirisMetni({ data, kartlar, locale }: { data: Anasayfa['giris']; kartlar: Kart[]; locale: Locale }) {
+export function GirisMetni({
+  data,
+  kartlar,
+  locale,
+}: {
+  data: Anasayfa['giris']
+  kartlar: Kart[]
+  locale: Locale
+}) {
   if (!data?.root) return null
   const kart = (anahtar: string, children: React.ReactNode) => {
     const k = kartlar.find((x) => x.anahtar === anahtar)
     if (!k) return <>{children}</>
     const logo = mediaUrl(k.logo && typeof k.logo === 'object' ? (k.logo as Media) : null)
     return (
-      <a href={k.url || '#'} className="kart-bag" target={k.url ? '_blank' : undefined} rel="noopener noreferrer">
+      <a
+        href={k.url || '#'}
+        className="kart-bag"
+        target={k.url ? '_blank' : undefined}
+        rel="noopener noreferrer"
+      >
         {children}
         <span className="bilgi-kart" role="tooltip">
           {logo && (
@@ -42,7 +55,9 @@ export function GirisMetni({ data, kartlar, locale }: { data: Anasayfa['giris'];
       disableContainer
       converters={({ defaultConverters }) => ({
         ...defaultConverters,
-        paragraph: ({ node, nodesToJSX }) => <p className="metin">{nodesToJSX({ nodes: node.children })}</p>,
+        paragraph: ({ node, nodesToJSX }) => (
+          <p className="metin">{nodesToJSX({ nodes: node.children })}</p>
+        ),
         link,
         autolink: link,
       })}

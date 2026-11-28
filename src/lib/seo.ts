@@ -29,20 +29,41 @@ type Secenek = {
   /** Sayfa adı; site adı başlık şablonuyla eklenir. Boşsa yalnızca site adı. */
   baslik?: string | null
   aciklama?: string | null
-  gorsel?: { url: string; width?: number | null; height?: number | null; alt?: string | null } | null
+  gorsel?: {
+    url: string
+    width?: number | null
+    height?: number | null
+    alt?: string | null
+  } | null
   makale?: { yayin?: string | null; guncelleme?: string | null }
 }
 
 /** Bir sayfanın arama ve paylaşım bilgileri: kanonik adres, hreflang, Open Graph ve X kartı. */
-export function sayfaMeta({ locale, yol, cevrilmis = true, baslik, aciklama, gorsel, makale }: Secenek): Metadata {
+export function sayfaMeta({
+  locale,
+  yol,
+  cevrilmis = true,
+  baslik,
+  aciklama,
+  gorsel,
+  makale,
+}: Secenek): Metadata {
   const base = siteUrl()
   const kanonik = base + yol(cevrilmis ? locale : DEFAULT_LOCALE)
   const languages: Record<string, string> = cevrilmis
-    ? { ...Object.fromEntries(LOCALES.map((l) => [l, base + yol(l)])), 'x-default': base + yol(DEFAULT_LOCALE) }
+    ? {
+        ...Object.fromEntries(LOCALES.map((l) => [l, base + yol(l)])),
+        'x-default': base + yol(DEFAULT_LOCALE),
+      }
     : {}
   const tamBaslik = baslik ? `${baslik} · ${SITE_NAME}` : SITE_NAME
   const g = gorsel
-    ? { url: mutlak(gorsel.url), width: gorsel.width ?? undefined, height: gorsel.height ?? undefined, alt: gorsel.alt || tamBaslik }
+    ? {
+        url: mutlak(gorsel.url),
+        width: gorsel.width ?? undefined,
+        height: gorsel.height ?? undefined,
+        alt: gorsel.alt || tamBaslik,
+      }
     : { ...OG_DEFAULT, url: mutlak(OG_DEFAULT.url), alt: tamBaslik }
   return {
     // Boş başlık/açıklama anahtarı hiç verilmez: verilirse yerleşimdeki varsayılanı siler.
@@ -51,7 +72,9 @@ export function sayfaMeta({ locale, yol, cevrilmis = true, baslik, aciklama, gor
     alternates: {
       canonical: kanonik,
       ...(cevrilmis ? { languages } : {}),
-      types: { 'application/rss+xml': [{ url: base + rssPath(locale), title: `${SITE_NAME} — RSS` }] },
+      types: {
+        'application/rss+xml': [{ url: base + rssPath(locale), title: `${SITE_NAME} — RSS` }],
+      },
     },
     robots: { 'max-image-preview': 'large' },
     openGraph: {
@@ -71,6 +94,11 @@ export function sayfaMeta({ locale, yol, cevrilmis = true, baslik, aciklama, gor
           }
         : { type: 'website' as const }),
     },
-    twitter: { card: 'summary_large_image', title: tamBaslik, description: aciklama || undefined, images: [g] },
+    twitter: {
+      card: 'summary_large_image',
+      title: tamBaslik,
+      description: aciklama || undefined,
+      images: [g],
+    },
   }
 }

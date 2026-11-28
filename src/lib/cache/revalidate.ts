@@ -8,18 +8,33 @@ import type {
   PayloadRequest,
 } from 'payload'
 
-import { LOCALES, detailPath, localizedPath, rssPath, type DetailKey, type PageKey } from '@/i18n/config'
+import {
+  LOCALES,
+  detailPath,
+  localizedPath,
+  rssPath,
+  type DetailKey,
+  type PageKey,
+} from '@/i18n/config'
 import { siteUrl } from '@/lib/site'
 
 import { TAGS_BY_SOURCE, type Tag } from './tags'
 
-export const ALL_PAGES: PageKey[] = ['home', 'yazilar', 'projeler', 'fotograflar', 'iletisim', 'aydinlatma']
+export const ALL_PAGES: PageKey[] = [
+  'home',
+  'yazilar',
+  'projeler',
+  'fotograflar',
+  'iletisim',
+  'aydinlatma',
+]
 
 export const PAGES_BY_TAG: Record<Tag, PageKey[]> = {
   yazilar: ['yazilar', 'home'],
   projeler: ['projeler', 'home'],
   fotograflar: ['fotograflar', 'home'],
   fotografVarlik: ALL_PAGES, // menüdeki "Fotoğraflar" her sayfada
+  yaziVarlik: ALL_PAGES, // menüdeki "Yazılar" her sayfada
   media: ALL_PAGES,
   anasayfa: ['home'],
   iletisim: ['iletisim', 'aydinlatma'],
@@ -30,9 +45,9 @@ export const PAGES_BY_TAG: Record<Tag, PageKey[]> = {
 
 /** Tags whose data each kind of detail page renders. */
 export const DETAIL_TAGS: Record<DetailKey, Tag[]> = {
-  yazi: ['ayarlar', 'ui', 'media', 'yazilar', 'fotografVarlik'],
-  proje: ['ayarlar', 'ui', 'media', 'projeler', 'yazilar', 'fotografVarlik'], // ilgili yazılar
-  fotograf: ['ayarlar', 'ui', 'media', 'fotograflar', 'fotografVarlik'],
+  yazi: ['ayarlar', 'ui', 'media', 'yazilar', 'fotografVarlik', 'yaziVarlik'],
+  proje: ['ayarlar', 'ui', 'media', 'projeler', 'yazilar', 'fotografVarlik', 'yaziVarlik'], // ilgili yazılar
+  fotograf: ['ayarlar', 'ui', 'media', 'fotograflar', 'fotografVarlik', 'yaziVarlik'],
 }
 
 /** Tags whose data `/sitemap.xml` renders. */
@@ -41,14 +56,19 @@ export const SITEMAP_TAGS: Tag[] = ['yazilar', 'projeler', 'fotograflar', 'media
 export const RSS_TAGS: Tag[] = ['yazilar']
 
 /** The collection whose documents are a detail kind's pages. */
-const DETAIL_SOURCE: Record<DetailKey, CollectionSlug> = { yazi: 'yazilar', proje: 'projeler', fotograf: 'fotograflar' }
+const DETAIL_SOURCE: Record<DetailKey, CollectionSlug> = {
+  yazi: 'yazilar',
+  proje: 'projeler',
+  fotograf: 'fotograflar',
+}
 const DETAIL_KEYS = Object.keys(DETAIL_SOURCE) as DetailKey[]
 
 /** Public paths of the listed pages for the given tags (deduplicated). */
 export function pathsForTags(tags: Tag[]): string[] {
   const paths = new Set<string>()
   for (const tag of tags) {
-    for (const page of PAGES_BY_TAG[tag]) for (const locale of LOCALES) paths.add(localizedPath(page, locale))
+    for (const page of PAGES_BY_TAG[tag])
+      for (const locale of LOCALES) paths.add(localizedPath(page, locale))
   }
   return [...paths]
 }
@@ -64,14 +84,16 @@ export function pathsForChange(tags: Tag[], details: Slugs = {}): string[] {
   if (tags.some((t) => SITEMAP_TAGS.includes(t))) paths.add('/sitemap.xml')
   if (tags.some((t) => RSS_TAGS.includes(t))) for (const l of LOCALES) paths.add(rssPath(l))
   for (const key of DETAIL_KEYS) {
-    for (const slug of new Set(details[key] ?? [])) for (const l of LOCALES) paths.add(detailPath(key, slug, l))
+    for (const slug of new Set(details[key] ?? []))
+      for (const l of LOCALES) paths.add(detailPath(key, slug, l))
   }
   return [...paths]
 }
 
 type SlugDoc = { slug?: unknown; tarih?: unknown; yayinda?: unknown } | null | undefined
 
-const slugOf = (d: SlugDoc): string | null => (typeof d?.slug === 'string' && d.slug ? d.slug : null)
+const slugOf = (d: SlugDoc): string | null =>
+  typeof d?.slug === 'string' && d.slug ? d.slug : null
 
 /**
  * The detail slugs a save affects, given each kind's published slugs in display order (newest first).
@@ -102,7 +124,10 @@ export function detailSlugsForChange(
         continue
       }
       const i = list.findIndex((s) => s === slugOf(doc))
-      out[key] = [...own, ...(i >= 0 ? [list[i - 1], list[i + 1]].filter((s): s is string => Boolean(s)) : [])]
+      out[key] = [
+        ...own,
+        ...(i >= 0 ? [list[i - 1], list[i + 1]].filter((s): s is string => Boolean(s)) : []),
+      ]
       continue
     }
     if (tags.some((t) => DETAIL_TAGS[key].includes(t))) out[key] = [...list]
@@ -111,7 +136,10 @@ export function detailSlugsForChange(
 }
 
 /** Published slugs of a collection, newest first, read inside the save's own request (never fails a save). */
-async function orderedSlugs(req: PayloadRequest | undefined, collection: CollectionSlug): Promise<string[]> {
+async function orderedSlugs(
+  req: PayloadRequest | undefined,
+  collection: CollectionSlug,
+): Promise<string[]> {
   if (!req?.payload?.collections?.[collection]) return []
   try {
     const res = await req.payload.find({
@@ -185,14 +213,27 @@ export function warmUp(paths: string[]): void {
   }
 }
 
+/** Menüde varlığı içeriğe bağlı bölümler: kaynak koleksiyon → "en az bir yayında kayıt var mı?" etiketi. */
+const VARLIK: Partial<Record<string, { collection: 'yazilar' | 'fotograflar'; tag: Tag }>> = {
+  yazilar: { collection: 'yazilar', tag: 'yaziVarlik' },
+  fotograflar: { collection: 'fotograflar', tag: 'fotografVarlik' },
+}
+
 /**
- * Whether "is there any published photo?" may have flipped with this save: only when at most one photo
+ * Whether "is there any published writing/photo?" may have flipped with this save: only when at most one
  * is published now (0 → 1 or 1 → 0). Counted inside the save's request.
  */
-async function fotografVarlikDegisebilir(req: PayloadRequest | undefined): Promise<boolean> {
-  if (!req?.payload?.collections?.fotograflar) return false
+async function varlikDegisebilir(
+  req: PayloadRequest | undefined,
+  collection: 'yazilar' | 'fotograflar',
+): Promise<boolean> {
+  if (!req?.payload?.collections?.[collection]) return false
   try {
-    const { totalDocs } = await req.payload.count({ collection: 'fotograflar', where: { yayinda: { equals: true } }, req })
+    const { totalDocs } = await req.payload.count({
+      collection,
+      where: { yayinda: { equals: true } },
+      req,
+    })
     return totalDocs <= 1
   } catch {
     return true
@@ -203,11 +244,13 @@ export function revalidateHooks(source: string): {
   afterChange: CollectionAfterChangeHook & GlobalAfterChangeHook
   afterDelete: CollectionAfterDeleteHook
 } {
+  const varlik = VARLIK[source]
   const extra = async (req: PayloadRequest | undefined): Promise<Tag[]> =>
-    source === 'fotograflar' && (await fotografVarlikDegisebilir(req)) ? ['fotografVarlik'] : []
+    varlik && (await varlikDegisebilir(req, varlik.collection)) ? [varlik.tag] : []
   return {
     afterChange: async ({ doc, previousDoc, context, req }) => {
-      if (!context?.disableRevalidate) await invalidate(source, req, doc, previousDoc, await extra(req))
+      if (!context?.disableRevalidate)
+        await invalidate(source, req, doc, previousDoc, await extra(req))
       return doc
     },
     afterDelete: async ({ doc, context, req }) => {

@@ -5,7 +5,15 @@ import { Akis } from '@/components/Akis'
 import { akisOgeleri, type AkisTur } from '@/components/akisVerisi'
 import { GirisMetni } from '@/components/Giris'
 import { isLocale, localizedPath } from '@/i18n/config'
-import { getAnasayfa, getFotograflar, getProjeler, getSiteAyarlari, getUi, getYazilar, getYerImleri } from '@/lib/data'
+import {
+  getAnasayfa,
+  getFotograflar,
+  getProjeler,
+  getSiteAyarlari,
+  getUi,
+  getYazilar,
+  getYerImleri,
+} from '@/lib/data'
 import { duyarli } from '@/lib/img'
 import { JsonLd, kisi, webSitesi } from '@/lib/jsonld'
 import { mediaUrl } from '@/lib/media'
@@ -45,7 +53,8 @@ export default async function HomePage({ params }: Props) {
   ])
   const yerImleri = await getYerImleri(ayarlar.raindropKoleksiyon)
   const ui = uiMetinleri(uiDoc)
-  const portre = anasayfa.portre && typeof anasayfa.portre === 'object' ? (anasayfa.portre as Media) : null
+  const portre =
+    anasayfa.portre && typeof anasayfa.portre === 'object' ? (anasayfa.portre as Media) : null
   const portreUrl = mediaUrl(portre)
   const ogeler = akisOgeleri(ui, locale, yazilar, projeler, fotograflar, yerImleri)
 
@@ -64,23 +73,45 @@ export default async function HomePage({ params }: Props) {
       .filter(([k]) => turler.has(k))
       .map(([key, label]) => ({ key, label })),
   ]
-  const sosyal = [ayarlar.sosyal?.github, ayarlar.sosyal?.linkedin, ayarlar.sosyal?.instagram].filter((x): x is string => Boolean(x))
+  const sosyal = [
+    ayarlar.sosyal?.github,
+    ayarlar.sosyal?.linkedin,
+    ayarlar.sosyal?.instagram,
+  ].filter((x): x is string => Boolean(x))
 
   return (
     <div className="wrap">
-      <JsonLd data={kisi({ locale, sosyal, unvan: anasayfa.unvan, aciklama: anasayfa.meta?.aciklama, portre: portreUrl })} />
+      <JsonLd
+        data={kisi({
+          locale,
+          sosyal,
+          unvan: anasayfa.unvan,
+          aciklama: anasayfa.meta?.aciklama,
+          portre: portreUrl,
+        })}
+      />
       <JsonLd data={webSitesi(locale)} />
 
       <section className="giris">
         <div>
           <h1>{anasayfa.selam}</h1>
           {anasayfa.unvan && <div className="alt-baslik">{anasayfa.unvan}</div>}
-          <GirisMetni data={anasayfa.giris} kartlar={anasayfa.bilgiKartlari ?? []} locale={locale} />
+          <GirisMetni
+            data={anasayfa.giris}
+            kartlar={anasayfa.bilgiKartlari ?? []}
+            locale={locale}
+          />
         </div>
         {portreUrl && (
           <div className="portre">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img {...duyarli(portreUrl, '200px', 640)} alt={portre?.alt ?? ''} width={200} height={200} fetchPriority="high" />
+            <img
+              {...duyarli(portreUrl, '200px', 640)}
+              alt={portre?.alt ?? ''}
+              width={200}
+              height={200}
+              fetchPriority="high"
+            />
           </div>
         )}
       </section>
@@ -88,7 +119,12 @@ export default async function HomePage({ params }: Props) {
       <div className="gul-ayrac" aria-hidden="true" />
 
       {ogeler.length > 0 && (
-        <Akis ogeler={ogeler} suzgecler={suzgecler} baslik={ui.sonPaylasimlar} dahaFazla={ui.dahaFazla} />
+        <Akis
+          ogeler={ogeler}
+          suzgecler={suzgecler}
+          baslik={ui.sonPaylasimlar}
+          dahaFazla={ui.dahaFazla}
+        />
       )}
     </div>
   )

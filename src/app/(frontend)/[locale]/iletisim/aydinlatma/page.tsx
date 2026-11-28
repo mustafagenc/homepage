@@ -13,7 +13,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const iletisim = await getIletisim(locale)
-  return sayfaMeta({ locale, yol: (l) => localizedPath('aydinlatma', l), baslik: iletisim.metinler?.aydinlatmaBaslik })
+  return sayfaMeta({
+    locale,
+    yol: (l) => localizedPath('aydinlatma', l),
+    baslik: iletisim.metinler?.aydinlatmaBaslik,
+  })
 }
 
 /** Aydınlatma metni: yazı detayının gövde stilleriyle. */

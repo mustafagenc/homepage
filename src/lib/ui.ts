@@ -6,7 +6,9 @@ export type Ui = Record<UiKey, string>
 
 /** Panelden gelen arayüz metinleri; boş alanlar '' olur (kodda sabit metin yok). */
 export function uiMetinleri(doc: Partial<UiMetinleri> | null | undefined): Ui {
-  return Object.fromEntries(UI_KEYS.map((k) => [k, (doc?.[k] as string | null | undefined) ?? ''])) as Ui
+  return Object.fromEntries(
+    UI_KEYS.map((k) => [k, (doc?.[k] as string | null | undefined) ?? '']),
+  ) as Ui
 }
 
 export type FormMetinleri = Record<IletisimMetinKey, string>

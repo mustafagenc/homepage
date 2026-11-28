@@ -17,12 +17,22 @@ export type MenuMetinleri = {
 /**
  * Üst menü. Seçili öğe yerleşimin altındaki ilk iç yol bölümünden okunur (iç yollar her dilde Türkçe
  * klasör adlarıdır: yazilar, projeler…); sunucu ve tarayıcı aynı ağacı gördüğü için uyumsuzluk olmaz.
- * "Fotoğraflar", yayında fotoğraf yokken çizilmez. Ana sayfa menüde yok: logodan dönülür.
+ * "Yazılar" ve "Fotoğraflar", yayında içerik yokken çizilmez. Ana sayfa menüde yok: logodan dönülür.
  */
-export function Header({ locale, m, fotografVar }: { locale: Locale; m: MenuMetinleri; fotografVar: boolean }) {
+export function Header({
+  locale,
+  m,
+  fotografVar,
+  yaziVar,
+}: {
+  locale: Locale
+  m: MenuMetinleri
+  fotografVar: boolean
+  yaziVar: boolean
+}) {
   const segment = useSelectedLayoutSegment()
   const ogeler: { key: PageKey; label: string }[] = [
-    { key: 'yazilar', label: m.navYazilar },
+    ...(yaziVar ? [{ key: 'yazilar' as const, label: m.navYazilar }] : []),
     { key: 'projeler', label: m.navProjeler },
     ...(fotografVar ? [{ key: 'fotograflar' as const, label: m.navFotograflar }] : []),
     { key: 'iletisim', label: m.navIletisim },
@@ -35,7 +45,11 @@ export function Header({ locale, m, fotografVar }: { locale: Locale; m: MenuMeti
         </Link>
         <nav className="menu" aria-label={m.anaMenu}>
           {ogeler.map((o) => (
-            <Link key={o.key} href={localizedPath(o.key, locale)} aria-current={segment === o.key ? 'page' : undefined}>
+            <Link
+              key={o.key}
+              href={localizedPath(o.key, locale)}
+              aria-current={segment === o.key ? 'page' : undefined}
+            >
               {o.label}
             </Link>
           ))}

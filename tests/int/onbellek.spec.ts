@@ -43,7 +43,9 @@ const getters = data as unknown as Record<string, Tagged | unknown>
 function etiketler(...dosyalar: string[]): { tag: Tag; getter: string }[] {
   const src = dosyalar.map((f) => readFileSync(path.join(ROOT, f), 'utf8')).join('\n')
   const adlar = [...new Set(src.match(/\bget[A-Z]\w*(?=\()/g) ?? [])].filter((n) => n in getters)
-  return adlar.flatMap((getter) => ((getters[getter] as Tagged).tags ?? []).map((tag) => ({ tag, getter })))
+  return adlar.flatMap((getter) =>
+    ((getters[getter] as Tagged).tags ?? []).map((tag) => ({ tag, getter })),
+  )
 }
 
 describe('sayfaların okuduğu her etiket yenileme haritasında', () => {
@@ -53,22 +55,31 @@ describe('sayfaların okuduğu her etiket yenileme haritasında', () => {
       expect(pairs.length).toBeGreaterThan(0)
       for (const { tag, getter } of pairs) {
         const kapsar =
-          sayfa in DETAIL_TAGS ? DETAIL_TAGS[sayfa as DetailKey].includes(tag) : PAGES_BY_TAG[tag].includes(sayfa as PageKey)
-        expect(kapsar, `${sayfa} "${tag}" etiketini ${getter}() ile okuyor ama bu etiket ${sayfa} sayfasını ısıtmıyor`).toBe(true)
+          sayfa in DETAIL_TAGS
+            ? DETAIL_TAGS[sayfa as DetailKey].includes(tag)
+            : PAGES_BY_TAG[tag].includes(sayfa as PageKey)
+        expect(
+          kapsar,
+          `${sayfa} "${tag}" etiketini ${getter}() ile okuyor ama bu etiket ${sayfa} sayfasını ısıtmıyor`,
+        ).toBe(true)
       }
     })
   }
 
   it('sitemap ve RSS', () => {
     for (const { tag, getter } of etiketler('sitemap.ts'))
-      expect(SITEMAP_TAGS.includes(tag) || PAGES_BY_TAG[tag] === ALL_PAGES, `sitemap: ${tag} (${getter})`).toBe(true)
+      expect(
+        SITEMAP_TAGS.includes(tag) || PAGES_BY_TAG[tag] === ALL_PAGES,
+        `sitemap: ${tag} (${getter})`,
+      ).toBe(true)
     const rss = readFileSync(path.join(process.cwd(), 'src/lib/rss.ts'), 'utf8')
     for (const g of rss.match(/\bget[A-Z]\w*(?=\()/g) ?? [])
       for (const tag of (getters[g] as Tagged).tags) expect(RSS_TAGS).toContain(tag)
   })
 
   it('her kaynak bilinen etiketleri geçersiz kılar', () => {
-    for (const tags of Object.values(TAGS_BY_SOURCE)) for (const t of tags) expect(PAGES_BY_TAG[t]).toBeDefined()
+    for (const tags of Object.values(TAGS_BY_SOURCE))
+      for (const t of tags) expect(PAGES_BY_TAG[t]).toBeDefined()
   })
 })
 
@@ -89,8 +100,17 @@ describe('pathsForChange', () => {
     const yollar = pathsForChange(['projeler'], slugs)
     expect(new Set(yollar)).toEqual(
       new Set([
-        '/projeler', '/en/projects', '/', '/en', '/sitemap.xml',
-        '/projeler/b', '/en/projects/b', '/projeler/a', '/en/projects/a', '/projeler/c', '/en/projects/c',
+        '/projeler',
+        '/en/projects',
+        '/',
+        '/en',
+        '/sitemap.xml',
+        '/projeler/b',
+        '/en/projects/b',
+        '/projeler/a',
+        '/en/projects/a',
+        '/projeler/c',
+        '/en/projects/c',
       ]),
     )
     expect(yollar).not.toContain('/yazilar')
@@ -98,32 +118,93 @@ describe('pathsForChange', () => {
   })
 
   it('projenin tarihi ya da yayını değişince bütün proje detayları', () => {
-    const s = detailSlugsForChange('projeler', ['projeler'], { proje: ['a', 'b', 'c'] }, { slug: 'b', tarih: '2026' }, { slug: 'b', tarih: '2025' })
+    const s = detailSlugsForChange(
+      'projeler',
+      ['projeler'],
+      { proje: ['a', 'b', 'c'] },
+      { slug: 'b', tarih: '2026' },
+      { slug: 'b', tarih: '2025' },
+    )
     expect(new Set(s.proje)).toEqual(new Set(['a', 'b', 'c']))
   })
 
   it('yazı kaydı: yazılar, ana sayfa, RSS, sitemap, bütün yazı ve proje detayları (ilgili yazılar)', () => {
-    const s = detailSlugsForChange('yazilar', ['yazilar'], { yazi: ['y1', 'y2'], proje: ['p1'], fotograf: ['f1'] }, { slug: 'y1' }, { slug: 'y1' })
+    const s = detailSlugsForChange(
+      'yazilar',
+      ['yazilar'],
+      { yazi: ['y1', 'y2'], proje: ['p1'], fotograf: ['f1'] },
+      { slug: 'y1' },
+      { slug: 'y1' },
+    )
     expect(s.proje).toEqual(['p1'])
     expect(s.fotograf).toBeUndefined()
     const yollar = pathsForChange(['yazilar'], s)
-    expect(yollar).toEqual(expect.arrayContaining(['/yazilar', '/en/writings', '/rss.xml', '/en/rss.xml', '/sitemap.xml', '/yazilar/y2', '/projeler/p1']))
+    expect(yollar).toEqual(
+      expect.arrayContaining([
+        '/yazilar',
+        '/en/writings',
+        '/rss.xml',
+        '/en/rss.xml',
+        '/sitemap.xml',
+        '/yazilar/y2',
+        '/projeler/p1',
+      ]),
+    )
     expect(yollar).not.toContain('/fotograflar/f1')
   })
 
   it('fotoğraf kaydı: fotoğraflar, ana sayfa, fotoğraf ve komşuları, sitemap', () => {
-    const s = detailSlugsForChange('fotograflar', ['fotograflar'], { fotograf: ['f1', 'f2', 'f3'] }, { slug: 'f3', tarih: 'x', yayinda: true }, { slug: 'f3', tarih: 'x', yayinda: true })
+    const s = detailSlugsForChange(
+      'fotograflar',
+      ['fotograflar'],
+      { fotograf: ['f1', 'f2', 'f3'] },
+      { slug: 'f3', tarih: 'x', yayinda: true },
+      { slug: 'f3', tarih: 'x', yayinda: true },
+    )
     expect(new Set(s.fotograf)).toEqual(new Set(['f3', 'f2']))
     expect(new Set(pathsForChange(['fotograflar'], s))).toEqual(
-      new Set(['/fotograflar', '/en/photos', '/', '/en', '/sitemap.xml', '/fotograflar/f3', '/en/photos/f3', '/fotograflar/f2', '/en/photos/f2']),
+      new Set([
+        '/fotograflar',
+        '/en/photos',
+        '/',
+        '/en',
+        '/sitemap.xml',
+        '/fotograflar/f3',
+        '/en/photos/f3',
+        '/fotograflar/f2',
+        '/en/photos/f2',
+      ]),
     )
   })
 
   it('ilk fotoğraf yayınlanınca (fotografVarlik) bütün sayfalar ve detaylar', () => {
     const tags: Tag[] = ['fotograflar', 'fotografVarlik']
-    const s = detailSlugsForChange('fotograflar', tags, { yazi: ['y'], proje: ['p'], fotograf: ['f'] }, { slug: 'f' }, null)
+    const s = detailSlugsForChange(
+      'fotograflar',
+      tags,
+      { yazi: ['y'], proje: ['p'], fotograf: ['f'] },
+      { slug: 'f' },
+      null,
+    )
     expect(s).toEqual({ yazi: ['y'], proje: ['p'], fotograf: ['f', 'f'] })
-    expect(pathsForChange(tags, s)).toEqual(expect.arrayContaining(['/iletisim', '/en/contact/privacy', '/yazilar/y', '/en/projects/p']))
+    expect(pathsForChange(tags, s)).toEqual(
+      expect.arrayContaining(['/iletisim', '/en/contact/privacy', '/yazilar/y', '/en/projects/p']),
+    )
+  })
+
+  it('ilk yazı yayınlanınca (yaziVarlik) menüdeki "Yazılar" için bütün sayfalar ve detaylar', () => {
+    const tags: Tag[] = ['yazilar', 'yaziVarlik']
+    const s = detailSlugsForChange(
+      'yazilar',
+      tags,
+      { yazi: ['y'], proje: ['p'], fotograf: ['f'] },
+      { slug: 'y' },
+      null,
+    )
+    expect(s.fotograf).toEqual(['f'])
+    expect(pathsForChange(tags, s)).toEqual(
+      expect.arrayContaining(['/iletisim', '/fotograflar/f', '/en/projects/p', '/yazilar']),
+    )
   })
 
   it('yer imleri yalnızca ana sayfa', () => {

@@ -20,9 +20,16 @@ const plain = <T>(v: T): T => JSON.parse(JSON.stringify(v))
 const SURUM = process.env.VERCEL_GIT_COMMIT_SHA || process.env.VERCEL_DEPLOYMENT_ID || 'yerel'
 
 /** Cached by tags only; no time-based revalidation. */
-const cached = <A extends unknown[], R>(name: string, tags: Tag[], fn: (...args: A) => Promise<R>) =>
+const cached = <A extends unknown[], R>(
+  name: string,
+  tags: Tag[],
+  fn: (...args: A) => Promise<R>,
+) =>
   // `tags` is exposed so tests can check every page's getters are covered by the revalidation map.
-  Object.assign(unstable_cache(async (...args: A) => plain(await fn(...args)), [name, SURUM], { tags }), { tags })
+  Object.assign(
+    unstable_cache(async (...args: A) => plain(await fn(...args)), [name, SURUM], { tags }),
+    { tags },
+  )
 
 const YAYINDA = { yayinda: { equals: true } } as const
 
@@ -149,8 +156,10 @@ export const getProjeler = cached('projeler', ['projeler', 'media'], async (loca
   findProjeler(await getPayload({ config }), locale),
 )
 
-export const getProje = cached('proje', ['projeler', 'yazilar', 'media'], async (slug: string, locale: Locale) =>
-  findProje(await getPayload({ config }), slug, locale),
+export const getProje = cached(
+  'proje',
+  ['projeler', 'yazilar', 'media'],
+  async (slug: string, locale: Locale) => findProje(await getPayload({ config }), slug, locale),
 )
 
 export const getProjeSluglari = cached('proje-sluglari', ['projeler'], async () =>
@@ -186,12 +195,16 @@ export async function findFotografEtiketleri(payload: Payload, locale: Locale) {
   return res.docs.map((d) => metinli(d, ['ad']))
 }
 
-export const getFotograflar = cached('fotograflar', ['fotograflar', 'media'], async (locale: Locale) =>
-  findFotograflar(await getPayload({ config }), locale),
+export const getFotograflar = cached(
+  'fotograflar',
+  ['fotograflar', 'media'],
+  async (locale: Locale) => findFotograflar(await getPayload({ config }), locale),
 )
 
-export const getFotografEtiketleri = cached('fotograf-etiketleri', ['fotograflar'], async (locale: Locale) =>
-  findFotografEtiketleri(await getPayload({ config }), locale),
+export const getFotografEtiketleri = cached(
+  'fotograf-etiketleri',
+  ['fotograflar'],
+  async (locale: Locale) => findFotografEtiketleri(await getPayload({ config }), locale),
 )
 
 export const getFotografSluglari = cached('fotograf-sluglari', ['fotograflar'], async () =>
@@ -210,6 +223,13 @@ export const getCevrilmisFotograflar = cached('fotograf-cevirileri', ['fotografl
 export const getFotografVar = cached('fotograf-var', ['fotografVarlik'], async () => {
   const payload = await getPayload({ config })
   const { totalDocs } = await payload.count({ collection: 'fotograflar', where: YAYINDA })
+  return totalDocs > 0
+})
+
+/** Yayında en az bir yazı var mı? Menüdeki "Yazılar" ve Yazılar sayfası ilk yazı yayınlanana kadar gizli. */
+export const getYaziVar = cached('yazi-var', ['yaziVarlik'], async () => {
+  const payload = await getPayload({ config })
+  const { totalDocs } = await payload.count({ collection: 'yazilar', where: YAYINDA })
   return totalDocs > 0
 })
 

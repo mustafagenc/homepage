@@ -44,7 +44,8 @@ export function Akis({
           kart.style.gridRowEnd = ''
           continue
         }
-        const h = (kart.firstElementChild as HTMLElement | null)?.getBoundingClientRect().height ?? 0
+        const h =
+          (kart.firstElementChild as HTMLElement | null)?.getBoundingClientRect().height ?? 0
         // 1px satır + 20px boşluk: kart yüksekliği kadar satır kaplar.
         kart.style.gridRowEnd = `span ${Math.ceil(h + 20)}`
       }
@@ -106,7 +107,13 @@ function Kart({ o }: { o: AkisOgesi }) {
           {o.gorsel ? (
             // Kapaklar farklı alan adlarından gelir: next/image yerine tembel yüklenen düz <img>.
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={o.gorsel.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+            <img
+              src={o.gorsel.src}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+            />
           ) : (
             <span aria-hidden="true">{o.basHarf}</span>
           )}

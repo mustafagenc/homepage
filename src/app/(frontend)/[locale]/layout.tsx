@@ -8,7 +8,7 @@ import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { UiSaglayici } from '@/components/UiSaglayici'
 import { isLocale, LOCALES } from '@/i18n/config'
-import { getFotografVar, getSiteAyarlari, getUi } from '@/lib/data'
+import { getFotografVar, getSiteAyarlari, getUi, getYaziVar } from '@/lib/data'
 import { fill } from '@/lib/format'
 import { SITE_NAME } from '@/lib/seo'
 import { siteUrl } from '@/lib/site'
@@ -29,15 +29,31 @@ export const metadata: Metadata = {
   // Göreli paylaşım görselleri (/og.png, /media/...) bu adrese göre tam adrese çevrilir.
   metadataBase: new URL(siteUrl()),
   title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
-  icons: { icon: [{ url: '/favicon.ico', sizes: '48x48' }, { url: '/icon.svg', type: 'image/svg+xml' }] },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+  },
 }
 
 export const viewport: Viewport = { themeColor: '#0f1724', colorScheme: 'dark' }
 
-export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: ReactNode
+  params: Promise<{ locale: string }>
+}) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
-  const [uiDoc, ayarlar, fotografVar] = await Promise.all([getUi(locale), getSiteAyarlari(), getFotografVar()])
+  const [uiDoc, ayarlar, fotografVar, yaziVar] = await Promise.all([
+    getUi(locale),
+    getSiteAyarlari(),
+    getFotografVar(),
+    getYaziVar(),
+  ])
   const ui = uiMetinleri(uiDoc)
 
   return (
@@ -54,6 +70,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             navIletisim: ui.navIletisim,
           }}
           fotografVar={fotografVar}
+          yaziVar={yaziVar}
         />
         <UiSaglayici
           value={{
@@ -65,7 +82,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         >
           <main id="icerik">{children}</main>
         </UiSaglayici>
-        <Footer locale={locale} telif={fill(ui.telif, { yil: new Date().getFullYear() })} sosyal={ayarlar.sosyal ?? {}} />
+        <Footer
+          locale={locale}
+          telif={fill(ui.telif, { yil: new Date().getFullYear() })}
+          sosyal={ayarlar.sosyal ?? {}}
+        />
         {/* Vercel Analytics ve Speed Insights: çerezsiz, kişisel veri tutmaz. */}
         <Analytics />
         <SpeedInsights />

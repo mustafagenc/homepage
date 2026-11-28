@@ -1,7 +1,13 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
-import { DIL_COOKIE, internalPath, notFoundLocale, prefersEnglish, resolvePath, samePathIn } from '@/i18n/config'
-
+import {
+  DIL_COOKIE,
+  internalPath,
+  notFoundLocale,
+  prefersEnglish,
+  resolvePath,
+  samePathIn,
+} from '@/i18n/config'
 
 /**
  * Yol çözümü (öneksiz Türkçe, `/en` İngilizce), `/tr/...` → kanonik 308 ve ilk ziyarette dil tercihi.

@@ -28,7 +28,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const ui = uiMetinleri(await getUi(locale))
-  return sayfaMeta({ locale, yol: (l) => localizedPath('projeler', l), baslik: ui.projelerBaslik, aciklama: ui.projelerAciklama })
+  return sayfaMeta({
+    locale,
+    yol: (l) => localizedPath('projeler', l),
+    baslik: ui.projelerBaslik,
+    aciklama: ui.projelerAciklama,
+  })
 }
 
 export default async function ProjelerPage({ params }: Props) {
@@ -48,9 +53,13 @@ export default async function ProjelerPage({ params }: Props) {
       anaDil: p.anaDil ?? '',
       suzgec: p.suzgec,
       lang: p.metinDili && p.metinDili !== locale ? p.metinDili : undefined,
-      kapak: src ? { src, alt: kapak?.alt ?? '', width: kapak?.width, height: kapak?.height } : null,
+      kapak: src
+        ? { src, alt: kapak?.alt ?? '', width: kapak?.width, height: kapak?.height }
+        : null,
       teknolojiler: p.teknolojiler ?? [],
-      baglar: [p.siteUrl ? `↗ ${alanAdi(p.siteUrl)}` : '', p.githubUrl ? 'GitHub' : ''].filter(Boolean),
+      baglar: [p.siteUrl ? `↗ ${alanAdi(p.siteUrl)}` : '', p.githubUrl ? 'GitHub' : ''].filter(
+        Boolean,
+      ),
     }
   }
   // Öne çıkan: işaretlilerden en yenisi (liste zaten yeniden eskiye).
@@ -74,7 +83,10 @@ export default async function ProjelerPage({ params }: Props) {
           url: siteUrl() + localizedPath('projeler', locale),
           ad: ui.projelerBaslik,
           aciklama: ui.projelerAciklama,
-          ogeler: projeler.map((p) => ({ url: siteUrl() + projePath(p.slug ?? '', locale), ad: p.ad })),
+          ogeler: projeler.map((p) => ({
+            url: siteUrl() + projePath(p.slug ?? '', locale),
+            ad: p.ad,
+          })),
         })}
       />
       <div className="sayfa-bas">

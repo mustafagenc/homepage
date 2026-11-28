@@ -18,7 +18,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   if (!isLocale(locale) || !(await getFotografVar())) return {}
   const ui = uiMetinleri(await getUi(locale))
-  return sayfaMeta({ locale, yol: (l) => localizedPath('fotograflar', l), baslik: ui.fotograflarBaslik, aciklama: ui.fotograflarAciklama })
+  return sayfaMeta({
+    locale,
+    yol: (l) => localizedPath('fotograflar', l),
+    baslik: ui.fotograflarBaslik,
+    aciklama: ui.fotograflarAciklama,
+  })
 }
 
 export default async function FotograflarPage({ params }: Props) {
@@ -26,7 +31,11 @@ export default async function FotograflarPage({ params }: Props) {
   if (!isLocale(locale)) notFound()
   // İçerik gelene kadar bölüm gizli: yayında fotoğraf yoksa 404.
   if (!(await getFotografVar())) notFound()
-  const [uiDoc, fotograflar, etiketler] = await Promise.all([getUi(locale), getFotograflar(locale), getFotografEtiketleri(locale)])
+  const [uiDoc, fotograflar, etiketler] = await Promise.all([
+    getUi(locale),
+    getFotograflar(locale),
+    getFotografEtiketleri(locale),
+  ])
   const ui = uiMetinleri(uiDoc)
   const ogeler = fotograflar.map((f) => galeriOgesi(f, locale)).filter((o) => o !== null)
 
@@ -34,7 +43,9 @@ export default async function FotograflarPage({ params }: Props) {
   const kullanilan = new Set(fotograflar.flatMap((f) => etiketleriOf(f).map((e) => e.id)))
   const suzgecler = [
     { key: 'hepsi', label: ui.hepsi },
-    ...etiketler.filter((e) => kullanilan.has(e.id)).map((e) => ({ key: e.slug ?? String(e.id), label: e.ad })),
+    ...etiketler
+      .filter((e) => kullanilan.has(e.id))
+      .map((e) => ({ key: e.slug ?? String(e.id), label: e.ad })),
   ]
 
   return (
@@ -51,7 +62,14 @@ export default async function FotograflarPage({ params }: Props) {
         <h1>{ui.fotograflarBaslik}</h1>
         {ui.fotograflarAciklama && <p>{ui.fotograflarAciklama}</p>}
       </div>
-      <Galeri ogeler={ogeler} suzgecler={suzgecler} sayac={ui.fotografSayaci} kapat={ui.kapat} onceki={ui.onceki} sonraki={ui.sonraki} />
+      <Galeri
+        ogeler={ogeler}
+        suzgecler={suzgecler}
+        sayac={ui.fotografSayaci}
+        kapat={ui.kapat}
+        onceki={ui.onceki}
+        sonraki={ui.sonraki}
+      />
     </div>
   )
 }

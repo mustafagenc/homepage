@@ -1,6 +1,10 @@
 // Server component: Lexical JSON → JSX. No client editor code is shipped to visitors.
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
-import { RichText as LexicalRichText, type JSXConverter, type JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
+import {
+  RichText as LexicalRichText,
+  type JSXConverter,
+  type JSXConvertersFunction,
+} from '@payloadcms/richtext-lexical/react'
 import type { ReactNode } from 'react'
 import { highlight } from 'sugar-high'
 
@@ -57,7 +61,9 @@ function headingIds(data: Data): Map<Node, HeadingInfo> {
 
 /** Table of contents: the h2 headings with the same ids `RichText` renders. */
 export function headings(data: Data): { id: string; text: string }[] {
-  return [...headingIds(data).values()].filter((h) => h.tag === 'h2').map(({ id, text }) => ({ id, text }))
+  return [...headingIds(data).values()]
+    .filter((h) => h.tag === 'h2')
+    .map(({ id, text }) => ({ id, text }))
 }
 
 const isExternal = (url: string) => /^(https?:)?\/\//i.test(url)
@@ -83,8 +89,10 @@ function linkHref(fields: LinkFields, locale: Locale): string {
 }
 
 /** Bağlantı düğümü: dış bağlantılar `noopener`; `#kart-*` adresleri bilgi kartına bağlanır (bkz. Anasayfa). */
-export const linkConverter =
-  (locale: Locale, kart?: (anahtar: string, children: ReactNode) => ReactNode): JSXConverter =>
+export const linkConverter = (
+  locale: Locale,
+  kart?: (anahtar: string, children: ReactNode) => ReactNode,
+): JSXConverter =>
   function Baglanti({ node, nodesToJSX }) {
     const fields = (node as unknown as { fields: LinkFields }).fields
     const href = linkHref(fields, locale)
@@ -94,7 +102,11 @@ export const linkConverter =
     const external = isExternal(href)
     const yeniSekme = fields.newTab || external
     return (
-      <a href={href} rel={yeniSekme ? 'noopener noreferrer' : undefined} target={yeniSekme ? '_blank' : undefined}>
+      <a
+        href={href}
+        rel={yeniSekme ? 'noopener noreferrer' : undefined}
+        target={yeniSekme ? '_blank' : undefined}
+      >
         {children}
       </a>
     )
@@ -120,7 +132,14 @@ function converters(ids: Map<Node, HeadingInfo>, locale: Locale): JSXConvertersF
       return (
         <figure className="govde-gorsel">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img {...duyarli(src, '(max-width: 760px) 100vw, 700px', 1200)} alt={m.alt ?? ''} width={m.width ?? undefined} height={m.height ?? undefined} loading="lazy" decoding="async" />
+          <img
+            {...duyarli(src, '(max-width: 760px) 100vw, 700px', 1200)}
+            alt={m.alt ?? ''}
+            width={m.width ?? undefined}
+            height={m.height ?? undefined}
+            loading="lazy"
+            decoding="async"
+          />
           {aciklama && <figcaption>{aciklama}</figcaption>}
         </figure>
       )
@@ -141,7 +160,15 @@ function converters(ids: Map<Node, HeadingInfo>, locale: Locale): JSXConvertersF
 }
 
 /** Renders a Lexical body: headings with anchor ids, code blocks, captioned images, internal links. */
-export function RichText({ data, locale, className }: { data: Data; locale: Locale; className?: string }): ReactNode {
+export function RichText({
+  data,
+  locale,
+  className,
+}: {
+  data: Data
+  locale: Locale
+  className?: string
+}): ReactNode {
   if (!data?.root) return null
   return (
     <LexicalRichText

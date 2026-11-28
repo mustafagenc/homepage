@@ -9,7 +9,9 @@ const hooks = revalidateHooks('iletisim')
 /** Aydınlatma metni: varsayılan araçlar, h2/h3 başlık ve düz bağlantı. */
 const aydinlatmaEditor = lexicalEditor({
   features: ({ defaultFeatures }) => [
-    ...defaultFeatures.filter((f) => !['relationship', 'upload', 'heading', 'link'].includes(f.key)),
+    ...defaultFeatures.filter(
+      (f) => !['relationship', 'upload', 'heading', 'link'].includes(f.key),
+    ),
     HeadingFeature({ enabledHeadingSizes: ['h2', 'h3'] }),
     LinkFeature({ enabledCollections: [] }),
   ],
@@ -64,14 +66,25 @@ export const Iletisim: GlobalConfig = {
       type: 'array',
       fields: [
         { name: 'ad', label: 'Konu', type: 'text', required: true, localized: true },
-        { name: 'anahtar', label: 'Anahtar', type: 'text', required: true, admin: { description: 'İki dilde aynı (ör. proje, hat).' } },
+        {
+          name: 'anahtar',
+          label: 'Anahtar',
+          type: 'text',
+          required: true,
+          admin: { description: 'İki dilde aynı (ör. proje, hat).' },
+        },
       ],
     },
     {
       name: 'metinler',
       label: 'Arayüz metinleri',
       type: 'group',
-      fields: ILETISIM_METIN_KEYS.map((k) => ({ name: k, label: LABELS[k], type: 'text' as const, localized: true })),
+      fields: ILETISIM_METIN_KEYS.map((k) => ({
+        name: k,
+        label: LABELS[k],
+        type: 'text' as const,
+        localized: true,
+      })),
     },
     {
       name: 'aydinlatmaMetni',

@@ -41,7 +41,12 @@ export function Galeri({
         {suzgecler.length > 2 ? (
           <div className="suzgec">
             {suzgecler.map((s) => (
-              <button key={s.key} type="button" aria-pressed={secili === s.key} onClick={() => setSecili(s.key)}>
+              <button
+                key={s.key}
+                type="button"
+                aria-pressed={secili === s.key}
+                onClick={() => setSecili(s.key)}
+              >
                 {s.label}
               </button>
             ))}
@@ -66,7 +71,14 @@ export function Galeri({
                 }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img {...duyarli(o.src, '(max-width: 860px) 100vw, 340px', 828)} alt={o.alt} width={o.width ?? undefined} height={o.height ?? undefined} loading="lazy" decoding="async" />
+                <img
+                  {...duyarli(o.src, '(max-width: 860px) 100vw, 340px', 828)}
+                  alt={o.alt}
+                  width={o.width ?? undefined}
+                  height={o.height ?? undefined}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <figcaption>
                   <b>{o.baslik}</b>
                   {o.etiketAdi && <span>{o.etiketAdi}</span>}
@@ -77,7 +89,14 @@ export function Galeri({
         })}
       </div>
 
-      <BuyukGorunum ogeler={gorunen.map((o) => ({ ...o, src: optimized(o.src, 1920) }))} index={acik} onIndex={setAcik} kapatEtiket={kapat} oncekiEtiket={onceki} sonrakiEtiket={sonraki} />
+      <BuyukGorunum
+        ogeler={gorunen.map((o) => ({ ...o, src: optimized(o.src, 1920) }))}
+        index={acik}
+        onIndex={setAcik}
+        kapatEtiket={kapat}
+        oncekiEtiket={onceki}
+        sonrakiEtiket={sonraki}
+      />
     </>
   )
 }

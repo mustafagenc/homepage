@@ -16,13 +16,34 @@ const mediaDir = process.env.MEDIA_DIR || path.resolve(process.cwd(), 'public/me
  * Bir görseli `media`'ya yükler; aynı dosya adıyla kayıt varsa (ve dosyası duruyorsa) onu döndürür.
  * `alt` iki dilde yazılır.
  */
-async function gorsel(payload: Payload, dosya: string, alt: { tr: string; en: string }): Promise<number> {
+async function gorsel(
+  payload: Payload,
+  dosya: string,
+  alt: { tr: string; en: string },
+): Promise<number> {
   const ad = path.basename(dosya)
-  const var_ = await payload.find({ collection: 'media', where: { filename: { equals: ad } }, limit: 1, depth: 0 })
+  const var_ = await payload.find({
+    collection: 'media',
+    where: { filename: { equals: ad } },
+    limit: 1,
+    depth: 0,
+  })
   const doc = var_.docs[0]
   if (doc && (await mediaDosyasiVar(doc, mediaDir))) {
-    await payload.update({ collection: 'media', id: doc.id, data: { alt: alt.tr }, locale: 'tr', context: ctx })
-    await payload.update({ collection: 'media', id: doc.id, data: { alt: alt.en }, locale: 'en', context: ctx })
+    await payload.update({
+      collection: 'media',
+      id: doc.id,
+      data: { alt: alt.tr },
+      locale: 'tr',
+      context: ctx,
+    })
+    await payload.update({
+      collection: 'media',
+      id: doc.id,
+      data: { alt: alt.en },
+      locale: 'en',
+      context: ctx,
+    })
     return doc.id
   }
   if (doc) await payload.delete({ collection: 'media', id: doc.id, context: ctx })
@@ -34,7 +55,13 @@ async function gorsel(payload: Payload, dosya: string, alt: { tr: string; en: st
     locale: 'tr',
     context: ctx,
   })
-  await payload.update({ collection: 'media', id: yeni.id, data: { alt: alt.en }, locale: 'en', context: ctx })
+  await payload.update({
+    collection: 'media',
+    id: yeni.id,
+    data: { alt: alt.en },
+    locale: 'en',
+    context: ctx,
+  })
   return yeni.id
 }
 
@@ -42,7 +69,11 @@ async function yonetici(payload: Payload) {
   const email = process.env.SEED_ADMIN_EMAIL
   const password = process.env.SEED_ADMIN_PASSWORD
   if (!email || !password) throw new Error('SEED_ADMIN_EMAIL ve SEED_ADMIN_PASSWORD ayarlı olmalı')
-  const var_ = await payload.find({ collection: 'users', where: { email: { equals: email } }, limit: 1 })
+  const var_ = await payload.find({
+    collection: 'users',
+    where: { email: { equals: email } },
+    limit: 1,
+  })
   if (var_.docs[0]) return
   await payload.create({ collection: 'users', data: { email, password } })
 }
@@ -64,7 +95,10 @@ export async function seed(payload: Payload) {
 
   // Ana sayfa: portre ve ENKA/EGEM logoları
   const img = (f: string) => path.resolve(process.cwd(), 'public/images', f)
-  const portre = await gorsel(payload, img('mustafa-genc.webp'), { tr: 'Mustafa Genç', en: 'Mustafa Genç' })
+  const portre = await gorsel(payload, img('mustafa-genc.webp'), {
+    tr: 'Mustafa Genç',
+    en: 'Mustafa Genç',
+  })
   const enka = await gorsel(payload, img('enka.webp'), { tr: 'ENKA logosu', en: 'ENKA logo' })
   const egem = await gorsel(payload, img('egem.webp'), { tr: 'EGEM logosu', en: 'EGEM logo' })
   const logolar = { enka, egem }
@@ -122,12 +156,34 @@ export async function seed(payload: Payload) {
 
   // Fotoğraf etiketleri (fotoğraf seed edilmez: gerçek fotoğrafları panelden yüklenir).
   for (const e of FOTOGRAF_ETIKETLERI) {
-    const var_ = await payload.find({ collection: 'fotograf-etiketleri', where: { slug: { equals: e.slug } }, limit: 1, depth: 0 })
+    const var_ = await payload.find({
+      collection: 'fotograf-etiketleri',
+      where: { slug: { equals: e.slug } },
+      limit: 1,
+      depth: 0,
+    })
     const data = { ad: e.ad.tr, slug: e.slug, sira: e.sira, hatMi: true }
     const doc = var_.docs[0]
-      ? await payload.update({ collection: 'fotograf-etiketleri', id: var_.docs[0].id, data, locale: 'tr', context: ctx })
-      : await payload.create({ collection: 'fotograf-etiketleri', data, locale: 'tr', context: ctx })
-    await payload.update({ collection: 'fotograf-etiketleri', id: doc.id, data: { ad: e.ad.en }, locale: 'en', context: ctx })
+      ? await payload.update({
+          collection: 'fotograf-etiketleri',
+          id: var_.docs[0].id,
+          data,
+          locale: 'tr',
+          context: ctx,
+        })
+      : await payload.create({
+          collection: 'fotograf-etiketleri',
+          data,
+          locale: 'tr',
+          context: ctx,
+        })
+    await payload.update({
+      collection: 'fotograf-etiketleri',
+      id: doc.id,
+      data: { ad: e.ad.en },
+      locale: 'en',
+      context: ctx,
+    })
   }
 
   const projeler = await seedProjeler(payload)

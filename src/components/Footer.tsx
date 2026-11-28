@@ -3,13 +3,25 @@
 import { useSelectedLayoutSegments } from 'next/navigation'
 import { Fragment } from 'react'
 
-import { DIL_COOKIE, LOCALES, detailPath, localizedPath, type DetailKey, type Locale, type PageKey } from '@/i18n/config'
+import {
+  DIL_COOKIE,
+  LOCALES,
+  detailPath,
+  localizedPath,
+  type DetailKey,
+  type Locale,
+  type PageKey,
+} from '@/i18n/config'
 
 import { GitHub, Gul, Instagram, LinkedIn } from './ikonlar'
 
 const DIL_ADI: Record<Locale, string> = { tr: 'Türkçe', en: 'English' }
 
-const DETAY: Record<string, DetailKey> = { yazilar: 'yazi', projeler: 'proje', fotograflar: 'fotograf' }
+const DETAY: Record<string, DetailKey> = {
+  yazilar: 'yazi',
+  projeler: 'proje',
+  fotograflar: 'fotograf',
+}
 const SAYFA: Record<string, PageKey> = {
   yazilar: 'yazilar',
   projeler: 'projeler',
@@ -34,7 +46,15 @@ function dilYaz(l: Locale) {
 export type Sosyal = { github?: string | null; linkedin?: string | null; instagram?: string | null }
 
 /** Alt bilgi: lal gül, Ruq'a imza, telif, dil seçimi (çerez yazar) ve sosyal ikonlar. */
-export function Footer({ locale, telif, sosyal }: { locale: Locale; telif: string; sosyal: Sosyal }) {
+export function Footer({
+  locale,
+  telif,
+  sosyal,
+}: {
+  locale: Locale
+  telif: string
+  sosyal: Sosyal
+}) {
   const segments = useSelectedLayoutSegments()
   return (
     <footer className="alt-bilgi">
@@ -66,17 +86,35 @@ export function Footer({ locale, telif, sosyal }: { locale: Locale; telif: strin
         {(sosyal.github || sosyal.linkedin || sosyal.instagram) && (
           <div className="sosyal">
             {sosyal.github && (
-              <a href={sosyal.github} target="_blank" rel="noopener noreferrer me" aria-label="GitHub" title="GitHub">
+              <a
+                href={sosyal.github}
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label="GitHub"
+                title="GitHub"
+              >
                 <GitHub />
               </a>
             )}
             {sosyal.linkedin && (
-              <a href={sosyal.linkedin} target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn" title="LinkedIn">
+              <a
+                href={sosyal.linkedin}
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+              >
                 <LinkedIn />
               </a>
             )}
             {sosyal.instagram && (
-              <a href={sosyal.instagram} target="_blank" rel="noopener noreferrer me" aria-label="Instagram" title="Instagram">
+              <a
+                href={sosyal.instagram}
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label="Instagram"
+                title="Instagram"
+              >
                 <Instagram />
               </a>
             )}

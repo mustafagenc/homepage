@@ -1,6 +1,15 @@
 import type { MetadataRoute } from 'next'
 
-import { DEFAULT_LOCALE, LOCALES, fotografPath, localizedPath, projePath, yaziPath, type Locale, type PageKey } from '@/i18n/config'
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  fotografPath,
+  localizedPath,
+  projePath,
+  yaziPath,
+  type Locale,
+  type PageKey,
+} from '@/i18n/config'
 import {
   getAnasayfa,
   getCevrilmisFotograflar,
@@ -8,6 +17,7 @@ import {
   getCevrilmisYazilar,
   getFotograflar,
   getFotografVar,
+  getYaziVar,
   getProjeler,
   getYazilar,
 } from '@/lib/data'
@@ -20,7 +30,9 @@ const gorselAdresi = (m: unknown): string | null => {
   const u = kanonikMediaUrl(m && typeof m === 'object' ? (m as Media) : null)
   return u ? new URL(mutlak(u)).href : null
 }
-const tekil = (liste: (string | null)[]): string[] => [...new Set(liste.filter((x): x is string => Boolean(x)))]
+const tekil = (liste: (string | null)[]): string[] => [
+  ...new Set(liste.filter((x): x is string => Boolean(x))),
+]
 
 /**
  * Sayfalar iki dilde. Detay sayfaları Türkçe adresle; İngilizce adres yalnızca gerçek çevirisi olan
@@ -28,16 +40,18 @@ const tekil = (liste: (string | null)[]): string[] => [...new Set(liste.filter((
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl()
-  const [anasayfa, yazilar, projeler, fotograflar, fotografVar, cYazi, cProje, cFoto] = await Promise.all([
-    getAnasayfa('tr'),
-    getYazilar('tr'),
-    getProjeler('tr'),
-    getFotograflar('tr'),
-    getFotografVar(),
-    getCevrilmisYazilar(),
-    getCevrilmisProjeler(),
-    getCevrilmisFotograflar(),
-  ])
+  const [anasayfa, yazilar, projeler, fotograflar, fotografVar, yaziVar, cYazi, cProje, cFoto] =
+    await Promise.all([
+      getAnasayfa('tr'),
+      getYazilar('tr'),
+      getProjeler('tr'),
+      getFotograflar('tr'),
+      getFotografVar(),
+      getYaziVar(),
+      getCevrilmisYazilar(),
+      getCevrilmisProjeler(),
+      getCevrilmisFotograflar(),
+    ])
 
   const sayfaGorselleri: Partial<Record<PageKey, string[]>> = {
     home: tekil([gorselAdresi(anasayfa.portre)]),
@@ -48,7 +62,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sayfa = (key: PageKey): MetadataRoute.Sitemap =>
     LOCALES.map((l) => ({
       url: base + localizedPath(key, l),
-      alternates: { languages: Object.fromEntries(LOCALES.map((x) => [x, base + localizedPath(key, x)])) },
+      alternates: {
+        languages: Object.fromEntries(LOCALES.map((x) => [x, base + localizedPath(key, x)])),
+      },
       ...(sayfaGorselleri[key]?.length ? { images: sayfaGorselleri[key] } : {}),
     }))
 
@@ -61,21 +77,52 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ): MetadataRoute.Sitemap =>
     (cevrilmis ? LOCALES : [DEFAULT_LOCALE]).map((l) => ({
       url: base + yol(slug, l),
-      ...(cevrilmis ? { alternates: { languages: Object.fromEntries(LOCALES.map((x) => [x, base + yol(slug, x)])) } } : {}),
+      ...(cevrilmis
+        ? {
+            alternates: {
+              languages: Object.fromEntries(LOCALES.map((x) => [x, base + yol(slug, x)])),
+            },
+          }
+        : {}),
       ...(lastModified ? { lastModified } : {}),
       ...(images.length ? { images } : {}),
     }))
 
-  const sayfalar: PageKey[] = ['home', 'yazilar', 'projeler', ...(fotografVar ? (['fotograflar'] as const) : []), 'iletisim', 'aydinlatma']
+  const sayfalar: PageKey[] = [
+    'home',
+    ...(yaziVar ? (['yazilar'] as const) : []),
+    'projeler',
+    ...(fotografVar ? (['fotograflar'] as const) : []),
+    'iletisim',
+    'aydinlatma',
+  ]
 
   return [
     ...sayfalar.flatMap(sayfa),
-    ...yazilar.flatMap((y) => (y.slug ? detay(yaziPath, y.slug, cYazi.includes(y.slug), [], y.updatedAt) : [])),
+    ...yazilar.flatMap((y) =>
+      y.slug ? detay(yaziPath, y.slug, cYazi.includes(y.slug), [], y.updatedAt) : [],
+    ),
     ...projeler.flatMap((p) =>
-      p.slug ? detay(projePath, p.slug, cProje.includes(p.slug), tekil([gorselAdresi(p.kapak)]), p.updatedAt) : [],
+      p.slug
+        ? detay(
+            projePath,
+            p.slug,
+            cProje.includes(p.slug),
+            tekil([gorselAdresi(p.kapak)]),
+            p.updatedAt,
+          )
+        : [],
     ),
     ...fotograflar.flatMap((f) =>
-      f.slug ? detay(fotografPath, f.slug, cFoto.includes(f.slug), tekil([gorselAdresi(f.gorsel)]), f.updatedAt) : [],
+      f.slug
+        ? detay(
+            fotografPath,
+            f.slug,
+            cFoto.includes(f.slug),
+            tekil([gorselAdresi(f.gorsel)]),
+            f.updatedAt,
+          )
+        : [],
     ),
   ]
 }

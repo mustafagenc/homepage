@@ -1,7 +1,15 @@
 /** Seed gövdeleri için Lexical JSON yardımcıları. */
 
 export const BOLD = 1
-export const text = (t: string, format = 0) => ({ type: 'text', version: 1, text: t, format, detail: 0, mode: 'normal', style: '' })
+export const text = (t: string, format = 0) => ({
+  type: 'text',
+  version: 1,
+  text: t,
+  format,
+  detail: 0,
+  mode: 'normal',
+  style: '',
+})
 export const p = (...children: ReturnType<typeof text>[]) => ({
   type: 'paragraph',
   version: 1,
@@ -12,7 +20,15 @@ export const p = (...children: ReturnType<typeof text>[]) => ({
   textFormat: 0,
   textStyle: '',
 })
-export const h2 = (t: string) => ({ type: 'heading', tag: 'h2', version: 1, children: [text(t)], direction: 'ltr', format: '', indent: 0 })
+export const h2 = (t: string) => ({
+  type: 'heading',
+  tag: 'h2',
+  version: 1,
+  children: [text(t)],
+  direction: 'ltr',
+  format: '',
+  indent: 0,
+})
 export const ul = (...items: string[]) => ({
   type: 'list',
   listType: 'bullet',

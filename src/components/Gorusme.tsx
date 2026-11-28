@@ -29,14 +29,23 @@ export function Gorusme({ calLink, ac }: { calLink: string; ac: string }) {
 
   if (!acik) {
     return (
-      <button type="button" className="dugme takvim-ac" onClick={() => setAcik(true)} onPointerEnter={() => import('@calcom/embed-react')}>
+      <button
+        type="button"
+        className="dugme takvim-ac"
+        onClick={() => setAcik(true)}
+        onPointerEnter={() => import('@calcom/embed-react')}
+      >
         {ac}
       </button>
     )
   }
   return (
     <div className="takvim">
-      <Cal calLink={calLink} style={{ width: '100%', minHeight: 520, overflow: 'auto' }} config={{ theme: 'dark', layout: 'month_view' }} />
+      <Cal
+        calLink={calLink}
+        style={{ width: '100%', minHeight: 520, overflow: 'auto' }}
+        config={{ theme: 'dark', layout: 'month_view' }}
+      />
     </div>
   )
 }

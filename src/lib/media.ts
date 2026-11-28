@@ -18,7 +18,9 @@ export function kanonikGorselYolu(src: string): string {
 }
 
 /** Bir medya kaydının kendi alan adımızdaki kanonik yolu (`/media/<dosya>`). */
-export function kanonikMediaUrl(m: Pick<Media, 'filename' | 'url'> | null | undefined): string | null {
+export function kanonikMediaUrl(
+  m: Pick<Media, 'filename' | 'url'> | null | undefined,
+): string | null {
   if (!m) return null
   if (m.filename) return `/media/${encodeURIComponent(m.filename)}`
   const u = mediaUrl(m)

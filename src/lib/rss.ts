@@ -4,7 +4,12 @@ import { SITE_NAME } from '@/lib/seo'
 import { siteUrl } from '@/lib/site'
 
 const kacir = (s: string) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
+  s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;')
 
 const ACIKLAMA: Record<Locale, string> = {
   tr: 'Yazılım, hat ve ikisinin arasında kalan şeyler üzerine notlar.',

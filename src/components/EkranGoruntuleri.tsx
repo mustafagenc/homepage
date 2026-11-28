@@ -23,13 +23,26 @@ export function EkranGoruntuleri({
     <>
       <div className="kucukler">
         {ogeler.map((o, n) => (
-          <button key={o.src} type="button" className="mini" onClick={() => setI(n)} aria-label={o.alt || o.baslik}>
+          <button
+            key={o.src}
+            type="button"
+            className="mini"
+            onClick={() => setI(n)}
+            aria-label={o.alt || o.baslik}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={optimized(o.src, 384)} alt="" loading="lazy" />
           </button>
         ))}
       </div>
-      <BuyukGorunum ogeler={ogeler} index={i} onIndex={setI} kapatEtiket={kapat} oncekiEtiket={onceki} sonrakiEtiket={sonraki} />
+      <BuyukGorunum
+        ogeler={ogeler}
+        index={i}
+        onIndex={setI}
+        kapatEtiket={kapat}
+        oncekiEtiket={onceki}
+        sonrakiEtiket={sonraki}
+      />
     </>
   )
 }

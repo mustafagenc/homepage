@@ -34,7 +34,9 @@ export function ContactForm({
   const [mesaj, setMesaj] = useState('')
   const [onay, setOnay] = useState(false)
   const [errs, setErrs] = useState<Partial<Record<Fields, boolean>>>({})
-  const [state, formAction, pending] = useActionState<ContactState, FormData>(sendContact, { status: 'idle' })
+  const [state, formAction, pending] = useActionState<ContactState, FormData>(sendContact, {
+    status: 'idle',
+  })
 
   const bad = (f: Fields, v: string | boolean): boolean =>
     f === 'eposta'
@@ -69,7 +71,10 @@ export function ContactForm({
         {msg}
       </span>
     ) : null
-  const aria = (f: Fields) => ({ 'aria-invalid': errs[f] || undefined, 'aria-describedby': errs[f] ? `hata-${f}` : undefined })
+  const aria = (f: Fields) => ({
+    'aria-invalid': errs[f] || undefined,
+    'aria-describedby': errs[f] ? `hata-${f}` : undefined,
+  })
 
   return (
     <form className="kart form" action={formAction} onSubmit={onSubmit} noValidate>
@@ -112,7 +117,13 @@ export function ContactForm({
           <div className="konular">
             {konular.map((k) => (
               <label key={k.anahtar}>
-                <input type="radio" name="konu" value={k.ad} checked={konu === k.ad} onChange={() => setKonu(k.ad)} />
+                <input
+                  type="radio"
+                  name="konu"
+                  value={k.ad}
+                  checked={konu === k.ad}
+                  onChange={() => setKonu(k.ad)}
+                />
                 <i>{k.ad}</i>
               </label>
             ))}
@@ -135,9 +146,22 @@ export function ContactForm({
       </label>
       <input type="hidden" name="t" value={t} />
       <input type="hidden" name="locale" value={locale} />
-      <input className="bal" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" defaultValue="" />
+      <input
+        className="bal"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        defaultValue=""
+      />
       <label className="onay">
-        <input type="checkbox" name="onay" checked={onay} onChange={(e) => setOnay(e.target.checked)} {...aria('onay')} />
+        <input
+          type="checkbox"
+          name="onay"
+          checked={onay}
+          onChange={(e) => setOnay(e.target.checked)}
+          {...aria('onay')}
+        />
         <i aria-hidden="true" />
         <span>
           <Link href={aydinlatmaHref}>{m.formOnayBaglanti}</Link> {m.formOnayMetin}

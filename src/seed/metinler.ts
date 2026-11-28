@@ -158,7 +158,7 @@ export const ANASAYFA = {
     meta: {
       baslik: '',
       aciklama:
-        "Mustafa Genç: 20 yılı aşkın deneyimli full-stack yazılım geliştirici ve hat talebesi. Yazılar, açık kaynak projeler ve hat çalışmaları.",
+        'Mustafa Genç: 20 yılı aşkın deneyimli full-stack yazılım geliştirici ve hat talebesi. Yazılar, açık kaynak projeler ve hat çalışmaları.',
     },
     kartlar: {
       enka: {
@@ -191,7 +191,9 @@ export const ANASAYFA = {
         text(' project.'),
       ),
       p(
-        text('Outside of software, I practise the art of calligraphy. I take Riq’a and Thuluth lessons from calligrapher '),
+        text(
+          'Outside of software, I practise the art of calligraphy. I take Riq’a and Thuluth lessons from calligrapher ',
+        ),
         link('https://sitkicoban.com', 'Sıtkı Çoban', true) as never,
         text('.'),
       ),
@@ -231,7 +233,13 @@ export const SOSYAL = {
 
 export const ILETISIM: Record<
   Locale,
-  { baslik: string; aciklama: string; konular: Record<string, string>; metinler: Record<IletisimMetinKey, string>; aydinlatma: unknown }
+  {
+    baslik: string
+    aciklama: string
+    konular: Record<string, string>
+    metinler: Record<IletisimMetinKey, string>
+    aydinlatma: unknown
+  }
 > = {
   tr: {
     baslik: 'İletişim',
@@ -248,7 +256,8 @@ export const ILETISIM: Record<
       formMesaj: 'Mesaj',
       formMesajYer: 'Mesajınız…',
       formOnayBaglanti: 'Aydınlatma metnini',
-      formOnayMetin: 'okudum; mesajıma yanıt verilebilmesi için bilgilerimin kullanılmasını kabul ediyorum.',
+      formOnayMetin:
+        'okudum; mesajıma yanıt verilebilmesi için bilgilerimin kullanılmasını kabul ediyorum.',
       formGonder: 'Gönder',
       formGonderiliyor: 'Gönderiliyor…',
       formIpucu: 'Genellikle birkaç gün içinde dönüyorum.',
@@ -273,33 +282,75 @@ export const ILETISIM: Record<
           'Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında, iletişim formu aracılığıyla paylaştığınız kişisel verilerin nasıl işlendiğini açıklar.',
         ),
       ),
-      { type: 'heading', tag: 'h2', version: 1, children: [text('Hangi veriler işlenir?')], direction: 'ltr', format: '', indent: 0 },
+      {
+        type: 'heading',
+        tag: 'h2',
+        version: 1,
+        children: [text('Hangi veriler işlenir?')],
+        direction: 'ltr',
+        format: '',
+        indent: 0,
+      },
       p(text('Formda yazdığınız ad, e-posta adresi, seçtiğiniz konu ve mesajınız.')),
-      { type: 'heading', tag: 'h2', version: 1, children: [text('Ne amaçla işlenir?')], direction: 'ltr', format: '', indent: 0 },
+      {
+        type: 'heading',
+        tag: 'h2',
+        version: 1,
+        children: [text('Ne amaçla işlenir?')],
+        direction: 'ltr',
+        format: '',
+        indent: 0,
+      },
       p(
         text(
           'Yalnızca mesajınıza yanıt verebilmek için. Mesajınız veritabanına kaydedilmez; e-posta olarak iletilir ve e-posta kutusunda saklanır.',
         ),
       ),
-      { type: 'heading', tag: 'h2', version: 1, children: [text('Kimlerle paylaşılır?')], direction: 'ltr', format: '', indent: 0 },
+      {
+        type: 'heading',
+        tag: 'h2',
+        version: 1,
+        children: [text('Kimlerle paylaşılır?')],
+        direction: 'ltr',
+        format: '',
+        indent: 0,
+      },
       p(
         text(
-          "Mesajın e-posta olarak iletilmesi için e-posta hizmet sağlayıcısı (Resend) kullanılır. Veriler başka hiçbir üçüncü kişiyle paylaşılmaz ve pazarlama amacıyla kullanılmaz.",
+          'Mesajın e-posta olarak iletilmesi için e-posta hizmet sağlayıcısı (Resend) kullanılır. Veriler başka hiçbir üçüncü kişiyle paylaşılmaz ve pazarlama amacıyla kullanılmaz.',
         ),
       ),
-      { type: 'heading', tag: 'h2', version: 1, children: [text('Haklarınız')], direction: 'ltr', format: '', indent: 0 },
+      {
+        type: 'heading',
+        tag: 'h2',
+        version: 1,
+        children: [text('Haklarınız')],
+        direction: 'ltr',
+        format: '',
+        indent: 0,
+      },
       p(
         text(
           "KVKK'nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini ya da silinmesini isteme haklarına sahipsiniz. Bunun için aynı form üzerinden yazabilirsiniz.",
         ),
       ),
-      p(text('Bu sitede çerez kullanan bir izleme aracı yoktur. Ziyaret istatistikleri çerezsiz ve kişiyi tanımlamadan tutulur.')),
+      p(
+        text(
+          'Bu sitede çerez kullanan bir izleme aracı yoktur. Ziyaret istatistikleri çerezsiz ve kişiyi tanımlamadan tutulur.',
+        ),
+      ),
     ),
   },
   en: {
     baslik: 'Contact',
-    aciklama: 'If you would like to talk about a project, a collaboration or calligraphy, you can write to me or schedule a short call.',
-    konular: { proje: 'Project / collaboration', yazilim: 'Software', hat: 'Calligraphy', diger: 'Other' },
+    aciklama:
+      'If you would like to talk about a project, a collaboration or calligraphy, you can write to me or schedule a short call.',
+    konular: {
+      proje: 'Project / collaboration',
+      yazilim: 'Software',
+      hat: 'Calligraphy',
+      diger: 'Other',
+    },
     metinler: {
       formBaslik: 'Send a message',
       formAd: 'Name',
@@ -330,16 +381,68 @@ export const ILETISIM: Record<
       iletisimeDon: '← Contact',
     },
     aydinlatma: root(
-      p(text('This notice explains how the personal data you share through the contact form is processed.')),
-      { type: 'heading', tag: 'h2', version: 1, children: [text('What data is processed?')], direction: 'ltr', format: '', indent: 0 },
+      p(
+        text(
+          'This notice explains how the personal data you share through the contact form is processed.',
+        ),
+      ),
+      {
+        type: 'heading',
+        tag: 'h2',
+        version: 1,
+        children: [text('What data is processed?')],
+        direction: 'ltr',
+        format: '',
+        indent: 0,
+      },
       p(text('The name, email address, topic and message you enter in the form.')),
-      { type: 'heading', tag: 'h2', version: 1, children: [text('Why?')], direction: 'ltr', format: '', indent: 0 },
-      p(text('Only to reply to your message. Your message is not stored in a database; it is delivered and kept as an email.')),
-      { type: 'heading', tag: 'h2', version: 1, children: [text('Who is it shared with?')], direction: 'ltr', format: '', indent: 0 },
-      p(text('An email delivery provider (Resend) is used to deliver the message. Your data is not shared with anyone else or used for marketing.')),
-      { type: 'heading', tag: 'h2', version: 1, children: [text('Your rights')], direction: 'ltr', format: '', indent: 0 },
-      p(text('You may ask whether your data is processed and request that it be corrected or deleted by writing through the same form.')),
-      p(text('This site uses no cookie-based tracking. Visit statistics are kept without cookies and without identifying you.')),
+      {
+        type: 'heading',
+        tag: 'h2',
+        version: 1,
+        children: [text('Why?')],
+        direction: 'ltr',
+        format: '',
+        indent: 0,
+      },
+      p(
+        text(
+          'Only to reply to your message. Your message is not stored in a database; it is delivered and kept as an email.',
+        ),
+      ),
+      {
+        type: 'heading',
+        tag: 'h2',
+        version: 1,
+        children: [text('Who is it shared with?')],
+        direction: 'ltr',
+        format: '',
+        indent: 0,
+      },
+      p(
+        text(
+          'An email delivery provider (Resend) is used to deliver the message. Your data is not shared with anyone else or used for marketing.',
+        ),
+      ),
+      {
+        type: 'heading',
+        tag: 'h2',
+        version: 1,
+        children: [text('Your rights')],
+        direction: 'ltr',
+        format: '',
+        indent: 0,
+      },
+      p(
+        text(
+          'You may ask whether your data is processed and request that it be corrected or deleted by writing through the same form.',
+        ),
+      ),
+      p(
+        text(
+          'This site uses no cookie-based tracking. Visit statistics are kept without cookies and without identifying you.',
+        ),
+      ),
     ),
   },
 }

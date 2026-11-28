@@ -25,14 +25,26 @@ describe('validateContact', () => {
     })
   })
   it('bal küpü ve 3 sn kuralı spam sayılır', () => {
-    expect(validateContact({ ...gecerli, website: 'x' }, NOW)).toEqual({ ok: false, reason: 'spam' })
-    expect(validateContact({ ...gecerli, t: String(NOW - 1000) }, NOW)).toEqual({ ok: false, reason: 'spam' })
+    expect(validateContact({ ...gecerli, website: 'x' }, NOW)).toEqual({
+      ok: false,
+      reason: 'spam',
+    })
+    expect(validateContact({ ...gecerli, t: String(NOW - 1000) }, NOW)).toEqual({
+      ok: false,
+      reason: 'spam',
+    })
   })
   it('JS yoksa (t yok) ya da alan eksikse invalid', () => {
     expect(validateContact({ ...gecerli, t: '' }, NOW)).toEqual({ ok: false, reason: 'invalid' })
-    expect(validateContact({ ...gecerli, eposta: 'yok' }, NOW)).toEqual({ ok: false, reason: 'invalid' })
+    expect(validateContact({ ...gecerli, eposta: 'yok' }, NOW)).toEqual({
+      ok: false,
+      reason: 'invalid',
+    })
     expect(validateContact({ ...gecerli, onay: '' }, NOW)).toEqual({ ok: false, reason: 'invalid' })
-    expect(validateContact({ ...gecerli, mesaj: '   ' }, NOW)).toEqual({ ok: false, reason: 'invalid' })
+    expect(validateContact({ ...gecerli, mesaj: '   ' }, NOW)).toEqual({
+      ok: false,
+      reason: 'invalid',
+    })
     expect(validateContact({ ...gecerli, konu: '' }, NOW)).toEqual({ ok: false, reason: 'invalid' })
   })
   it('FormData da kabul eder', () => {
@@ -45,7 +57,9 @@ describe('validateContact', () => {
 describe('slugify', () => {
   it('Türkçe harfleri ve kesme işaretlerini çevirir', () => {
     expect(slugify("Rik'a'ya başlarken")).toBe('rikaya-baslarken')
-    expect(slugify('Hat dersleri ve yazılım: sabır üzerine')).toBe('hat-dersleri-ve-yazilim-sabir-uzerine')
+    expect(slugify('Hat dersleri ve yazılım: sabır üzerine')).toBe(
+      'hat-dersleri-ve-yazilim-sabir-uzerine',
+    )
     expect(slugify('  İĞÜŞÖÇ  ')).toBe('igusoc')
     expect(slugify('Lâ gâlibe illallah')).toBe('la-galibe-illallah')
   })
@@ -53,7 +67,15 @@ describe('slugify', () => {
 
 describe('okuma süresi', () => {
   const doc = (n: number) => ({
-    root: { type: 'root', children: [{ type: 'paragraph', children: [{ type: 'text', text: Array(n).fill('kelime').join(' ') }] }] },
+    root: {
+      type: 'root',
+      children: [
+        {
+          type: 'paragraph',
+          children: [{ type: 'text', text: Array(n).fill('kelime').join(' ') }],
+        },
+      ],
+    },
   })
   it('dakikada 200 kelime, en az 1', () => {
     expect(wordCount(doc(450))).toBe(450)
@@ -74,7 +96,7 @@ describe('biçimler', () => {
 })
 
 describe('README temizliği', () => {
-  it('rozetleri, HTML\'i, emojiyi ve ilk başlığı atar; kod bloklarına dokunmaz', () => {
+  it("rozetleri, HTML'i, emojiyi ve ilk başlığı atar; kod bloklarına dokunmaz", () => {
     const md = [
       '---',
       'title: "x"',

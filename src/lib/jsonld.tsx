@@ -6,10 +6,20 @@ import { siteUrl } from '@/lib/site'
 /** schema.org yapılandırılmış verisi; arama motorlarının sayfayı anlaması için. */
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
   // `<` kaçırılır ki metin içindeki "</script>" etiketi kapatamasın.
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
+    />
+  )
 }
 
-const yazar = () => ({ '@type': 'Person', '@id': `${siteUrl()}/#kisi`, name: SITE_NAME, url: siteUrl() })
+const yazar = () => ({
+  '@type': 'Person',
+  '@id': `${siteUrl()}/#kisi`,
+  name: SITE_NAME,
+  url: siteUrl(),
+})
 
 /** Mustafa Genç'i tanımlayan Person; ana sayfada. */
 export function kisi(opts: {
@@ -29,7 +39,18 @@ export function kisi(opts: {
     ...(opts.aciklama ? { description: opts.aciklama } : {}),
     ...(opts.portre ? { image: mutlak(kanonikGorselYolu(opts.portre)) } : {}),
     worksFor: { '@type': 'Organization', name: 'ENKA İnşaat ve Sanayi A.Ş.' },
-    knowsAbout: ['.NET', 'C#', 'TypeScript', 'Next.js', 'React', 'Rust', 'Hüsn-i Hat', "Rik'a", 'Sülüs', 'Islamic Calligraphy'],
+    knowsAbout: [
+      '.NET',
+      'C#',
+      'TypeScript',
+      'Next.js',
+      'React',
+      'Rust',
+      'Hüsn-i Hat',
+      "Rik'a",
+      'Sülüs',
+      'Islamic Calligraphy',
+    ],
     sameAs: opts.sosyal,
   }
 }
@@ -136,7 +157,12 @@ export function koleksiyon(opts: {
     ...(opts.aciklama ? { description: opts.aciklama } : {}),
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: opts.ogeler.map((o, i) => ({ '@type': 'ListItem', position: i + 1, url: o.url, name: o.ad })),
+      itemListElement: opts.ogeler.map((o, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: o.url,
+        name: o.ad,
+      })),
     },
   }
 }

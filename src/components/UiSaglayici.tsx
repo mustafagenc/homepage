@@ -4,7 +4,12 @@ import { createContext, useContext, type ReactNode } from 'react'
 
 import type { Locale } from '@/i18n/config'
 
-type Deger = { locale: Locale; bulunamadiBaslik: string; bulunamadiMetin: string; anaSayfayaDon: string }
+type Deger = {
+  locale: Locale
+  bulunamadiBaslik: string
+  bulunamadiMetin: string
+  anaSayfayaDon: string
+}
 
 const Baglam = createContext<Deger | null>(null)
 

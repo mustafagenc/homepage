@@ -5,7 +5,11 @@
  */
 export type Yonlendirme = { source: string; destination: string; permanent: true }
 
-const r = (source: string, destination: string): Yonlendirme => ({ source, destination, permanent: true })
+const r = (source: string, destination: string): Yonlendirme => ({
+  source,
+  destination,
+  permanent: true,
+})
 
 export const ESKI_YONLENDIRMELER: Yonlendirme[] = [
   r('/tr', '/'),

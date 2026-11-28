@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { YaziListesi, type YaziSatiri } from '@/components/YaziListesi'
 import { isLocale, localizedPath, yaziPath } from '@/i18n/config'
-import { getUi, getYazilar } from '@/lib/data'
+import { getUi, getYaziVar, getYazilar } from '@/lib/data'
 import { fill, kisaTarih, yil } from '@/lib/format'
 import { JsonLd, koleksiyon } from '@/lib/jsonld'
 import { sayfaMeta } from '@/lib/seo'
@@ -16,14 +16,21 @@ type Props = { params: Promise<{ locale: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  if (!isLocale(locale)) return {}
+  if (!isLocale(locale) || !(await getYaziVar())) return {}
   const ui = uiMetinleri(await getUi(locale))
-  return sayfaMeta({ locale, yol: (l) => localizedPath('yazilar', l), baslik: ui.yazilarBaslik, aciklama: ui.yazilarAciklama })
+  return sayfaMeta({
+    locale,
+    yol: (l) => localizedPath('yazilar', l),
+    baslik: ui.yazilarBaslik,
+    aciklama: ui.yazilarAciklama,
+  })
 }
 
 export default async function YazilarPage({ params }: Props) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
+  // İçerik gelene kadar bölüm gizli: yayında yazı yoksa 404.
+  if (!(await getYaziVar())) notFound()
   const [uiDoc, yazilar] = await Promise.all([getUi(locale), getYazilar(locale)])
   const ui = uiMetinleri(uiDoc)
 
@@ -61,7 +68,12 @@ export default async function YazilarPage({ params }: Props) {
         <h1>{ui.yazilarBaslik}</h1>
         {ui.yazilarAciklama && <p>{ui.yazilarAciklama}</p>}
       </div>
-      <YaziListesi satirlar={satirlar} suzgecler={suzgecler} araYer={ui.yazilarAra} bos={ui.yazilarBos} />
+      <YaziListesi
+        satirlar={satirlar}
+        suzgecler={suzgecler}
+        araYer={ui.yazilarAra}
+        bos={ui.yazilarBos}
+      />
     </div>
   )
 }

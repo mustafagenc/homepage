@@ -42,7 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     cevrilmis: cevrilmis.includes(slug),
     baslik: proje.ad,
     aciklama: proje.kisaAciklama,
-    gorsel: kapakUrl ? { url: kapakUrl, width: kapak?.width, height: kapak?.height, alt: kapak?.alt || proje.ad } : null,
+    gorsel: kapakUrl
+      ? { url: kapakUrl, width: kapak?.width, height: kapak?.height, alt: kapak?.alt || proje.ad }
+      : null,
   })
 }
 
@@ -50,7 +52,11 @@ export default async function ProjePage({ params }: Props) {
   const { locale, slug } = await params
   if (!isLocale(locale)) notFound()
   if (!(await getProjeSluglari()).includes(slug)) notFound()
-  const [proje, uiDoc, hepsi] = await Promise.all([getProje(slug, locale), getUi(locale), getProjeler(locale)])
+  const [proje, uiDoc, hepsi] = await Promise.all([
+    getProje(slug, locale),
+    getUi(locale),
+    getProjeler(locale),
+  ])
   if (!proje) notFound()
   const ui = uiMetinleri(uiDoc)
 
@@ -62,12 +68,23 @@ export default async function ProjePage({ params }: Props) {
   const kapakUrl = mediaUrl(kapak)
   const ekranlar = (proje.ekranGoruntuleri ?? [])
     .filter((m): m is Media => typeof m === 'object' && m !== null)
-    .map((m) => ({ src: mediaUrl(m)!, alt: m.alt ?? '', width: m.width, height: m.height, baslik: proje.ad }))
+    .map((m) => ({
+      src: mediaUrl(m)!,
+      alt: m.alt ?? '',
+      width: m.width,
+      height: m.height,
+      baslik: proje.ad,
+    }))
     .filter((m) => m.src)
   const ilgili = (proje.ilgiliYazilar ?? []).filter(
-    (y): y is Yazilar => typeof y === 'object' && y !== null && Boolean(y.yayinda) && Boolean(y.slug),
+    (y): y is Yazilar =>
+      typeof y === 'object' && y !== null && Boolean(y.yayinda) && Boolean(y.slug),
   )
-  const durum = { gelistiriliyor: ui.durumGelistiriliyor, tamamlandi: ui.durumTamamlandi, arsiv: ui.durumArsiv }[proje.durum]
+  const durum = {
+    gelistiriliyor: ui.durumGelistiriliyor,
+    tamamlandi: ui.durumTamamlandi,
+    arsiv: ui.durumArsiv,
+  }[proje.durum]
 
   return (
     <div className="wrap">
@@ -94,7 +111,12 @@ export default async function ProjePage({ params }: Props) {
         {(proje.siteUrl || proje.githubUrl) && (
           <div className="dt-dugmeler">
             {proje.siteUrl && (
-              <a href={proje.siteUrl} className="dugme dolu" target="_blank" rel="noopener noreferrer">
+              <a
+                href={proje.siteUrl}
+                className="dugme dolu"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {ui.siteyiAc} ↗
               </a>
             )}
@@ -131,7 +153,14 @@ export default async function ProjePage({ params }: Props) {
 
       {kapakUrl && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img className="buyuk-ekran" {...duyarli(kapakUrl, '(max-width: 1080px) 100vw, 1032px', 1920)} alt={kapak?.alt ?? ''} width={kapak?.width ?? undefined} height={kapak?.height ?? undefined} fetchPriority="high" />
+        <img
+          className="buyuk-ekran"
+          {...duyarli(kapakUrl, '(max-width: 1080px) 100vw, 1032px', 1920)}
+          alt={kapak?.alt ?? ''}
+          width={kapak?.width ?? undefined}
+          height={kapak?.height ?? undefined}
+          fetchPriority="high"
+        />
       )}
 
       <div className={ekranlar.length || ilgili.length ? 'dt-govde' : 'dt-govde tek'}>
@@ -143,7 +172,12 @@ export default async function ProjePage({ params }: Props) {
             {ekranlar.length > 0 && (
               <div>
                 <div className="yan-bas">{ui.ekranGoruntuleri}</div>
-                <EkranGoruntuleri ogeler={ekranlar} kapat={ui.kapat} onceki={ui.onceki} sonraki={ui.sonraki} />
+                <EkranGoruntuleri
+                  ogeler={ekranlar}
+                  kapat={ui.kapat}
+                  onceki={ui.onceki}
+                  sonraki={ui.sonraki}
+                />
               </div>
             )}
             {ilgili.length > 0 && (

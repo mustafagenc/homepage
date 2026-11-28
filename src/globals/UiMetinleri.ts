@@ -76,5 +76,10 @@ export const UiMetinleri: GlobalConfig = {
   label: 'Arayüz metinleri',
   access: { read: adminRead.read, update: adminWrite.update },
   hooks: { afterChange: [hooks.afterChange] },
-  fields: UI_KEYS.map((k) => ({ name: k, label: LABELS[k], type: 'text' as const, localized: true })),
+  fields: UI_KEYS.map((k) => ({
+    name: k,
+    label: LABELS[k],
+    type: 'text' as const,
+    localized: true,
+  })),
 }

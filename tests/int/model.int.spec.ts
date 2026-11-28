@@ -6,12 +6,20 @@ import { findFotograflar, findProje, findProjeler, findYazi, findYazilar } from 
 import config from '@/payload.config'
 import { seed } from '@/seed'
 
-const dbName = () => new URL(process.env.DATABASE_URL ?? 'postgres://x/none').pathname.replace(/^\//, '')
+const dbName = () =>
+  new URL(process.env.DATABASE_URL ?? 'postgres://x/none').pathname.replace(/^\//, '')
 const ctx = { disableRevalidate: true }
 let payload: Payload
 
 async function wipe() {
-  for (const collection of ['yazilar', 'projeler', 'fotograflar', 'fotograf-etiketleri', 'media', 'users'] as const) {
+  for (const collection of [
+    'yazilar',
+    'projeler',
+    'fotograflar',
+    'fotograf-etiketleri',
+    'media',
+    'users',
+  ] as const) {
     await payload.delete({ collection, where: { id: { exists: true } }, context: ctx })
   }
 }
@@ -24,14 +32,25 @@ const govde = (t: string) => ({
     format: '' as const,
     indent: 0,
     children: [
-      { type: 'paragraph', version: 1, direction: 'ltr', format: '', indent: 0, textFormat: 0, children: [{ type: 'text', version: 1, text: t, format: 0, detail: 0, mode: 'normal', style: '' }] },
+      {
+        type: 'paragraph',
+        version: 1,
+        direction: 'ltr',
+        format: '',
+        indent: 0,
+        textFormat: 0,
+        children: [
+          { type: 'text', version: 1, text: t, format: 0, detail: 0, mode: 'normal', style: '' },
+        ],
+      },
     ],
   },
 })
 
 describe('içerik modeli (test veritabanı)', () => {
   beforeAll(async () => {
-    if (!dbName().endsWith('_test')) throw new Error(`"${dbName()}" üzerinde çalışmayı reddediyorum (_test ile bitmeli)`)
+    if (!dbName().endsWith('_test'))
+      throw new Error(`"${dbName()}" üzerinde çalışmayı reddediyorum (_test ile bitmeli)`)
     payload = await getPayload({ config })
     await wipe()
     await seed(payload)
@@ -42,22 +61,26 @@ describe('içerik modeli (test veritabanı)', () => {
     if (dbName().endsWith('_test') && payload) await wipe()
   }, 60_000)
 
-  it('seed: 10 proje, tek öne çıkan (nitrokit), 3 fotoğraf etiketi, 1 yönetici', async () => {
+  it('seed: 3 proje (öne çıkan yok), 3 fotoğraf etiketi, 1 yönetici', async () => {
     const projeler = await findProjeler(payload, 'tr')
-    expect(projeler).toHaveLength(10)
-    expect(projeler.filter((p) => p.oneCikan).map((p) => p.slug)).toEqual(['nitrokit'])
+    expect(projeler.map((p) => p.slug).sort()).toEqual([
+      'kurlar',
+      'sozlerkosku-web-ui',
+      'zelzeleharitasi',
+    ])
+    expect(projeler.filter((p) => p.oneCikan)).toHaveLength(0)
     expect((await payload.count({ collection: 'fotograf-etiketleri' })).totalDocs).toBe(3)
     expect((await payload.count({ collection: 'users' })).totalDocs).toBe(1)
     expect((await payload.count({ collection: 'media' })).totalDocs).toBe(3)
   })
 
   it('İngilizce çevirisi olmayan proje Türkçe yereldeki metne düşer', async () => {
-    const tr = await findProje(payload, 'nitroterm', 'tr')
-    const en = await findProje(payload, 'nitroterm', 'en')
+    const tr = await findProje(payload, 'kurlar', 'tr')
+    const en = await findProje(payload, 'kurlar', 'en')
     expect(en?.ad).toBe(tr?.ad)
     expect(en?.kisaAciklama).toBe(tr?.kisaAciklama)
-    expect(en?.tur).toBe('Open source · Terminal app')
-    expect(tr?.metinDili).toBe('en')
+    expect(en?.tur).toBe('Open source · Library')
+    expect(tr?.metinDili).toBe('tr')
     expect(tr?.govde?.root.children.length).toBeGreaterThan(0)
   })
 
@@ -66,19 +89,38 @@ describe('içerik modeli (test veritabanı)', () => {
       collection: 'yazilar',
       locale: 'tr',
       context: ctx,
-      data: { baslik: "Rik'a'ya başlarken", ozet: 'ö', govde: govde('bir iki üç') as never, kategori: 'hat', tarih: '2026-09-22', yayinda: true },
+      data: {
+        baslik: "Rik'a'ya başlarken",
+        ozet: 'ö',
+        govde: govde('bir iki üç') as never,
+        kategori: 'hat',
+        tarih: '2026-09-22',
+        yayinda: true,
+      },
     })
     const b = await payload.create({
       collection: 'yazilar',
       locale: 'tr',
       context: ctx,
-      data: { baslik: "Rik'a'ya başlarken", ozet: 'ö', kategori: 'hat', tarih: '2026-09-23', yayinda: false },
+      data: {
+        baslik: "Rik'a'ya başlarken",
+        ozet: 'ö',
+        kategori: 'hat',
+        tarih: '2026-09-23',
+        yayinda: false,
+      },
     })
     expect(a.slug).toBe('rikaya-baslarken')
     expect(b.slug).toBe('rikaya-baslarken-2')
     expect(a.okumaSuresi).toBe(1)
     // İngilizce başlık girilince slug değişmez.
-    const en = await payload.update({ collection: 'yazilar', id: a.id, locale: 'en', context: ctx, data: { baslik: 'Starting Riq’a' } })
+    const en = await payload.update({
+      collection: 'yazilar',
+      id: a.id,
+      locale: 'en',
+      context: ctx,
+      data: { baslik: 'Starting Riq’a' },
+    })
     expect(en.slug).toBe('rikaya-baslarken')
   })
 
@@ -93,30 +135,65 @@ describe('içerik modeli (test veritabanı)', () => {
 
   it('Türkçe başlık zorunlu, İngilizce değil', async () => {
     await expect(
-      payload.create({ collection: 'yazilar', locale: 'tr', context: ctx, data: { baslik: '', ozet: 'x', kategori: 'yazilim', tarih: '2026-01-01' } }),
+      payload.create({
+        collection: 'yazilar',
+        locale: 'tr',
+        context: ctx,
+        data: { baslik: '', ozet: 'x', kategori: 'yazilim', tarih: '2026-01-01' },
+      }),
     ).rejects.toThrow()
   })
 
   it('yayındaki yazının Türkçe gövdesi boş olamaz', async () => {
     await expect(
-      payload.create({ collection: 'yazilar', locale: 'tr', context: ctx, data: { baslik: 'Boş', ozet: 'x', kategori: 'yazilim', tarih: '2026-01-01', yayinda: true } }),
+      payload.create({
+        collection: 'yazilar',
+        locale: 'tr',
+        context: ctx,
+        data: { baslik: 'Boş', ozet: 'x', kategori: 'yazilim', tarih: '2026-01-01', yayinda: true },
+      }),
     ).rejects.toThrow()
   })
 
   it('fotoğrafın görselinin alt metni zorunlu', async () => {
     const m = (await payload.find({ collection: 'media', limit: 1 })).docs[0]
-    await payload.update({ collection: 'media', id: m.id, locale: 'tr', context: ctx, data: { alt: '' } })
+    await payload.update({
+      collection: 'media',
+      id: m.id,
+      locale: 'tr',
+      context: ctx,
+      data: { alt: '' },
+    })
     await expect(
-      payload.create({ collection: 'fotograflar', locale: 'tr', context: ctx, data: { gorsel: m.id, baslik: 'Besmele', tarih: '2026-11-26', yayinda: true } }),
+      payload.create({
+        collection: 'fotograflar',
+        locale: 'tr',
+        context: ctx,
+        data: { gorsel: m.id, baslik: 'Besmele', tarih: '2026-11-26', yayinda: true },
+      }),
     ).rejects.toThrow()
-    await payload.update({ collection: 'media', id: m.id, locale: 'tr', context: ctx, data: { alt: 'Besmele' } })
-    const f = await payload.create({ collection: 'fotograflar', locale: 'tr', context: ctx, data: { gorsel: m.id, baslik: 'Besmele', tarih: '2026-11-26', yayinda: true } })
+    await payload.update({
+      collection: 'media',
+      id: m.id,
+      locale: 'tr',
+      context: ctx,
+      data: { alt: 'Besmele' },
+    })
+    const f = await payload.create({
+      collection: 'fotograflar',
+      locale: 'tr',
+      context: ctx,
+      data: { gorsel: m.id, baslik: 'Besmele', tarih: '2026-11-26', yayinda: true },
+    })
     expect(f.slug).toBe('besmele')
     expect((await findFotograflar(payload, 'en'))[0]?.baslik).toBe('Besmele')
   })
 
   it('site ayarlarındaki "yer imlerini yenile" kutusu kaydedilince kendiliğinden kalkar', async () => {
-    const s = await payload.updateGlobal({ slug: 'site-ayarlari', data: { yerImleriniYenile: true } })
+    const s = await payload.updateGlobal({
+      slug: 'site-ayarlari',
+      data: { yerImleriniYenile: true },
+    })
     expect(s.yerImleriniYenile).toBe(false)
   })
 })

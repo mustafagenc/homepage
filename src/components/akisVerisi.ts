@@ -52,7 +52,12 @@ export function akisOgeleri(
       tarih: y.tarih,
       href: yaziPath(y.slug ?? '', locale),
       ustSol: ui.turYazi,
-      ustSag: [gunAy(y.tarih, locale), y.okumaSuresi ? fill(ui.okumaKisa, { n: y.okumaSuresi }) : ''].filter(Boolean).join(' · '),
+      ustSag: [
+        gunAy(y.tarih, locale),
+        y.okumaSuresi ? fill(ui.okumaKisa, { n: y.okumaSuresi }) : '',
+      ]
+        .filter(Boolean)
+        .join(' · '),
       baslik: y.baslik,
       metin: y.ozet,
       lang: y.metinDili && y.metinDili !== locale ? y.metinDili : undefined,
@@ -68,10 +73,14 @@ export function akisOgeleri(
       metin: p.kisaAciklama,
       lang: p.metinDili && p.metinDili !== locale ? p.metinDili : undefined,
       gorsel: gorselOf(p.kapak),
-      baglar: [p.siteUrl ? `↗ ${alanAdi(p.siteUrl)}` : '', p.githubUrl ? 'GitHub' : ''].filter(Boolean),
+      baglar: [p.siteUrl ? `↗ ${alanAdi(p.siteUrl)}` : '', p.githubUrl ? 'GitHub' : ''].filter(
+        Boolean,
+      ),
     })),
     ...fotograflar.map((f) => {
-      const etiketler = (f.etiketler ?? []).filter((e): e is FotografEtiketleri => typeof e === 'object')
+      const etiketler = (f.etiketler ?? []).filter(
+        (e): e is FotografEtiketleri => typeof e === 'object',
+      )
       const hat = etiketler.some((e) => e.hatMi)
       return {
         id: `f${f.id}`,

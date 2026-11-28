@@ -17,8 +17,14 @@ export const SiteAyarlari: GlobalConfig = {
         if (data.yerImleriniYenile) {
           context.yerImleriniYenile = true
           data.yerImleriniYenile = false
-          const ayni = (k: string) => JSON.stringify(data[k] ?? null) === JSON.stringify(originalDoc?.[k] ?? null)
-          context.yalnizcaYerImleri = ['sosyal', 'formHedefEposta', 'calLink', 'raindropKoleksiyon'].every(ayni)
+          const ayni = (k: string) =>
+            JSON.stringify(data[k] ?? null) === JSON.stringify(originalDoc?.[k] ?? null)
+          context.yalnizcaYerImleri = [
+            'sosyal',
+            'formHedefEposta',
+            'calLink',
+            'raindropKoleksiyon',
+          ].every(ayni)
         }
         return data
       },
@@ -67,7 +73,9 @@ export const SiteAyarlari: GlobalConfig = {
       label: 'Kaydedince yer imlerini şimdi yenile',
       type: 'checkbox',
       defaultValue: false,
-      admin: { description: 'Yer imleri 6 saatte bir kendiliğinden yenilenir; bu kutu beklemeden yeniler.' },
+      admin: {
+        description: 'Yer imleri 6 saatte bir kendiliğinden yenilenir; bu kutu beklemeden yeniler.',
+      },
     },
   ],
 }

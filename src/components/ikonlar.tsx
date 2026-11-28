@@ -1,15 +1,21 @@
 /** Alt bilgi ikonları ve süslemeler. Karakterler her işletim sisteminde farklı çizildiği için SVG. */
 
-/** Lal ❁: sekiz yapraklı gül (alt bilginin üstü). */
+/**
+ * Lal ❁ (U+2741): merkezde birleşen sekiz konturlu damla yaprak, eksenlerden 22,5° dönük.
+ * Karakter her işletim sisteminde farklı çizildiği için SVG.
+ */
 export function Gul() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <g fill="currentColor">
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
-          <path key={a} d="M12 11.2C10.2 9.4 10 6.4 12 1.6c2 4.8 1.8 7.8 0 9.6Z" transform={`rotate(${a} 12 12)`} />
+      <g fill="none" stroke="currentColor" strokeWidth="0.85" strokeLinejoin="round">
+        {[22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map((a) => (
+          <path
+            key={a}
+            d="M12 12 9.9 4.5A2.15 2.15 0 1 1 14.1 4.5Z"
+            transform={`rotate(${a} 12 12)`}
+          />
         ))}
       </g>
-      <circle cx="12" cy="12" r="2.1" fill="none" stroke="currentColor" strokeWidth="1.1" />
     </svg>
   )
 }
@@ -32,7 +38,14 @@ export function LinkedIn() {
 
 export function Instagram() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" focusable="false">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden="true"
+      focusable="false"
+    >
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4" />
       <circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none" />
@@ -42,7 +55,14 @@ export function Instagram() {
 
 export function Ara() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+      focusable="false"
+    >
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.5-3.5" />
     </svg>

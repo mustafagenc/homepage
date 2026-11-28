@@ -63,37 +63,9 @@ type Ek = {
 
 /**
  * Projelerin sitede görünen bilgileri (taslaktaki adlar, ana dil etiketleri). Açıklamalar README'nin
- * dilinde kalır: nitrokit, nitroterm, multisms ve homepage İngilizce. Durumlar benim tahminim; panelden düzeltilir.
+ * dilinde kalır. Durumlar tahmin; panelden düzeltilir. Diğer projeler panelden eklenir.
  */
 const EK: Record<string, Ek> = {
-  nitrokit: {
-    ad: 'Nitrokit',
-    anaDil: 'TypeScript',
-    suzgec: 'typescript',
-    durum: 'gelistiriliyor',
-    metinDili: 'en',
-    tur: { tr: 'Açık kaynak · Başlangıç kiti', en: 'Open source · Starter kit' },
-    teknolojiler: ['Next.js', 'TypeScript', 'Prisma', 'Auth.js', 'next-intl', 'Tailwind'],
-  },
-  nitroterm: {
-    ad: 'Nitroterm',
-    anaDil: 'Rust',
-    suzgec: 'rust',
-    durum: 'gelistiriliyor',
-    metinDili: 'en',
-    tur: { tr: 'Açık kaynak · Terminal uygulaması', en: 'Open source · Terminal app' },
-    teknolojiler: ['Rust', 'Git', 'Cargo'],
-  },
-  namazvakti: {
-    ad: 'Namaz Vakti API',
-    anaDil: 'API',
-    suzgec: 'typescript',
-    durum: 'tamamlandi',
-    metinDili: 'tr',
-    tur: { tr: 'Açık kaynak · API', en: 'Open source · API' },
-    kisaAciklama: "Dünya'daki bütün şehirler için namaz vakitlerini hesaplayan bir API.",
-    teknolojiler: ['TypeScript', 'Node.js'],
-  },
   zelzeleharitasi: {
     ad: 'Zelzele Haritası',
     anaDil: 'TypeScript',
@@ -102,16 +74,6 @@ const EK: Record<string, Ek> = {
     metinDili: 'tr',
     tur: { tr: 'Açık kaynak · Harita uygulaması', en: 'Open source · Map app' },
     teknolojiler: ['Next.js', 'TypeScript', 'Leaflet'],
-  },
-  'jenkins-agent': {
-    ad: 'Jenkins Agent',
-    anaDil: 'C# · WPF',
-    suzgec: 'csharp',
-    durum: 'tamamlandi',
-    metinDili: 'tr',
-    tur: { tr: 'Açık kaynak · Masaüstü uygulaması', en: 'Open source · Desktop app' },
-    kisaAciklama: 'Jenkins sunucularını izlemek ve yönetmek için geliştirilmiş, kullanıcı dostu bir WPF uygulaması.',
-    teknolojiler: ['C#', 'WPF', '.NET'],
   },
   kurlar: {
     ad: 'Kurlar',
@@ -122,25 +84,6 @@ const EK: Record<string, Ek> = {
     tur: { tr: 'Açık kaynak · Kütüphane', en: 'Open source · Library' },
     teknolojiler: ['TypeScript', 'Node.js'],
   },
-  multisms: {
-    ad: 'MultiSMS',
-    anaDil: 'C# · .NET',
-    suzgec: 'csharp',
-    durum: 'arsiv',
-    metinDili: 'en',
-    tur: { tr: 'Açık kaynak · Kütüphane', en: 'Open source · Library' },
-    kisaAciklama: 'Multiple SMS providers behind a single interface for .NET.',
-    teknolojiler: ['C#', '.NET'],
-  },
-  aprs: {
-    ad: 'APRS',
-    anaDil: 'Node.js',
-    suzgec: 'typescript',
-    durum: 'tamamlandi',
-    metinDili: 'tr',
-    tur: { tr: 'Açık kaynak · Uygulama', en: 'Open source · App' },
-    teknolojiler: ['Node.js', 'APRS-IS'],
-  },
   'sozlerkosku-web-ui': {
     ad: 'Sözler Köşkü',
     anaDil: 'TypeScript',
@@ -150,17 +93,6 @@ const EK: Record<string, Ek> = {
     tur: { tr: 'Web sitesi', en: 'Website' },
     kisaAciklama: "Sözler Köşkü İlim ve Kültür Derneği'nin web sitesi.",
     teknolojiler: ['Next.js', 'TypeScript'],
-  },
-  homepage: {
-    ad: 'mustafagenc.info',
-    anaDil: 'TypeScript',
-    suzgec: 'typescript',
-    durum: 'gelistiriliyor',
-    metinDili: 'en',
-    tur: { tr: 'Açık kaynak · Kişisel site', en: 'Open source · Personal website' },
-    kisaAciklama: 'Source code of my personal website, built with Next.js and Payload CMS.',
-    teknolojiler: ['Next.js', 'Payload CMS', 'PostgreSQL', 'TypeScript'],
-    siteUrl: 'https://www.mustafagenc.info',
   },
 }
 
@@ -193,24 +125,43 @@ export async function seedProjeler(payload: Payload): Promise<number> {
       durum: ek.durum,
       siteUrl: ek.siteUrl ?? (fm.homepage || null),
       githubUrl: github || null,
-      oneCikan: slug === 'nitrokit',
       tarih: fm.created_at || new Date().toISOString(),
       metinDili: ek.metinDili,
       yayinda: true,
     }
-    const var_ = await payload.find({ collection: 'projeler', where: { slug: { equals: slug } }, limit: 1, depth: 0 })
+    const var_ = await payload.find({
+      collection: 'projeler',
+      where: { slug: { equals: slug } },
+      limit: 1,
+      depth: 0,
+    })
     const ctx = { disableRevalidate: true }
     let doc
     try {
       doc = var_.docs[0]
-        ? await payload.update({ collection: 'projeler', id: var_.docs[0].id, data: veri, locale: 'tr', context: ctx })
+        ? await payload.update({
+            collection: 'projeler',
+            id: var_.docs[0].id,
+            data: veri,
+            locale: 'tr',
+            context: ctx,
+          })
         : await payload.create({ collection: 'projeler', data: veri, locale: 'tr', context: ctx })
     } catch (e) {
-      console.error(`proje kaydedilemedi: ${slug}`, JSON.stringify((e as { data?: unknown }).data, null, 1))
+      console.error(
+        `proje kaydedilemedi: ${slug}`,
+        JSON.stringify((e as { data?: unknown }).data, null, 1),
+      )
       throw e
     }
     // Gerçek İngilizce çeviri yok: yalnızca "Tür" künyesi arayüz metni gibi iki dilde.
-    await payload.update({ collection: 'projeler', id: doc.id, data: { tur: ek.tur.en }, locale: 'en', context: ctx })
+    await payload.update({
+      collection: 'projeler',
+      id: doc.id,
+      data: { tur: ek.tur.en },
+      locale: 'en',
+      context: ctx,
+    })
     n++
   }
   return n

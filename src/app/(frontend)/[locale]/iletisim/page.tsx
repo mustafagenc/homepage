@@ -16,7 +16,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const iletisim = await getIletisim(locale)
-  return sayfaMeta({ locale, yol: (l) => localizedPath('iletisim', l), baslik: iletisim.baslik, aciklama: iletisim.aciklama })
+  return sayfaMeta({
+    locale,
+    yol: (l) => localizedPath('iletisim', l),
+    baslik: iletisim.baslik,
+    aciklama: iletisim.aciklama,
+  })
 }
 
 export default async function IletisimPage({ params }: Props) {
@@ -33,7 +38,12 @@ export default async function IletisimPage({ params }: Props) {
         {iletisim.aciklama && <p>{iletisim.aciklama}</p>}
       </div>
       <div className="il-izgara">
-        <ContactForm m={m} locale={locale} konular={konular} aydinlatmaHref={localizedPath('aydinlatma', locale)} />
+        <ContactForm
+          m={m}
+          locale={locale}
+          konular={konular}
+          aydinlatmaHref={localizedPath('aydinlatma', locale)}
+        />
         {ayarlar.calLink && (
           <aside className="kart gorusme">
             <div className="form-bas">

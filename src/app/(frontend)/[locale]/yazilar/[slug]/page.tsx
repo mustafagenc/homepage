@@ -37,7 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     cevrilmis: cevrilmis.includes(slug),
     baslik: yazi.baslik,
     aciklama: yazi.ozet,
-    gorsel: kapakUrl ? { url: kapakUrl, width: kapak?.width, height: kapak?.height, alt: yazi.baslik } : null,
+    gorsel: kapakUrl
+      ? { url: kapakUrl, width: kapak?.width, height: kapak?.height, alt: yazi.baslik }
+      : null,
     makale: { yayin: yazi.tarih, guncelleme: yazi.updatedAt },
   })
 }
@@ -47,7 +49,11 @@ export default async function YaziPage({ params }: Props) {
   if (!isLocale(locale)) notFound()
   // Bilinmeyen ya da yayından kalkmış adres: başka veriye dokunmadan 404.
   if (!(await getYaziSluglari()).includes(slug)) notFound()
-  const [yazi, uiDoc, hepsi] = await Promise.all([getYazi(slug, locale), getUi(locale), getYazilar(locale)])
+  const [yazi, uiDoc, hepsi] = await Promise.all([
+    getYazi(slug, locale),
+    getUi(locale),
+    getYazilar(locale),
+  ])
   if (!yazi) notFound()
   const ui = uiMetinleri(uiDoc)
 
@@ -101,7 +107,13 @@ export default async function YaziPage({ params }: Props) {
               ) : (
                 <span />
               )}
-              <Paylas url={url} baslik={yazi.baslik} etiket={ui.paylas} kopyala={ui.baglantiyiKopyala} kopyalandi={ui.kopyalandi} />
+              <Paylas
+                url={url}
+                baslik={yazi.baslik}
+                etiket={ui.paylas}
+                kopyala={ui.baglantiyiKopyala}
+                kopyalandi={ui.kopyalandi}
+              />
             </div>
           </div>
           <Icindekiler baslik={ui.buYazida} basliklar={headings(yazi.govde)} />

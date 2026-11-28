@@ -43,7 +43,12 @@ export function ProjeListesi({
         {suzgecler.length > 2 ? (
           <div className="suzgec">
             {suzgecler.map((s) => (
-              <button key={s.key} type="button" aria-pressed={secili === s.key} onClick={() => setSecili(s.key)}>
+              <button
+                key={s.key}
+                type="button"
+                aria-pressed={secili === s.key}
+                onClick={() => setSecili(s.key)}
+              >
                 {s.label}
               </button>
             ))}
@@ -58,7 +63,13 @@ export function ProjeListesi({
         <Link href={oneCikan.href} className={`kart pr-one${uyar(oneCikan) ? '' : ' gizli'}`}>
           {oneCikan.kapak && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img className="pr-kapak" {...duyarli(oneCikan.kapak.src, '(max-width: 860px) 100vw, 560px', 1200)} alt={oneCikan.kapak.alt} width={oneCikan.kapak.width ?? undefined} height={oneCikan.kapak.height ?? undefined} />
+            <img
+              className="pr-kapak"
+              {...duyarli(oneCikan.kapak.src, '(max-width: 860px) 100vw, 560px', 1200)}
+              alt={oneCikan.kapak.alt}
+              width={oneCikan.kapak.width ?? undefined}
+              height={oneCikan.kapak.height ?? undefined}
+            />
           )}
           <div className="pr-bilgi" lang={oneCikan.lang}>
             <div className="etiket">{oneCikanEtiket}</div>
@@ -87,7 +98,14 @@ export function ProjeListesi({
           <Link key={p.id} href={p.href} className={`kart pr${uyar(p) ? '' : ' gizli'}`}>
             {p.kapak && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img className="pr-kapak" {...duyarli(p.kapak.src, '(max-width: 860px) 100vw, 340px', 828)} alt={p.kapak.alt} width={p.kapak.width ?? undefined} height={p.kapak.height ?? undefined} loading="lazy" />
+              <img
+                className="pr-kapak"
+                {...duyarli(p.kapak.src, '(max-width: 860px) 100vw, 340px', 828)}
+                alt={p.kapak.alt}
+                width={p.kapak.width ?? undefined}
+                height={p.kapak.height ?? undefined}
+                loading="lazy"
+              />
             )}
             <div className={p.kapak ? 'pr-ic' : 'pr-ic yalin'} lang={p.lang}>
               <div className="ust-satir">

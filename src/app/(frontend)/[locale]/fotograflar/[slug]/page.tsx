@@ -80,11 +80,21 @@ export default async function FotografPage({ params }: Props) {
       </Link>
       <figure className="ft-sayfa">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img {...duyarli(src, '(max-width: 1080px) 100vw, 1000px', 1920)} alt={m?.alt ?? f.baslik} width={m?.width ?? undefined} height={m?.height ?? undefined} fetchPriority="high" />
+        <img
+          {...duyarli(src, '(max-width: 1080px) 100vw, 1000px', 1920)}
+          alt={m?.alt ?? f.baslik}
+          width={m?.width ?? undefined}
+          height={m?.height ?? undefined}
+          fetchPriority="high"
+        />
         <figcaption className="lb-bilgi">
           <div>
             <h1 className="lb-baslik">{f.baslik}</h1>
-            <span className="lb-alt">{[etiketler.map((e) => e.ad).join(' · '), uzunTarih(f.tarih, locale)].filter(Boolean).join(' · ')}</span>
+            <span className="lb-alt">
+              {[etiketler.map((e) => e.ad).join(' · '), uzunTarih(f.tarih, locale)]
+                .filter(Boolean)
+                .join(' · ')}
+            </span>
           </div>
         </figcaption>
         {f.not && <p className="ft-not">{f.not}</p>}
