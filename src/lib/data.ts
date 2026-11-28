@@ -13,11 +13,11 @@ const opts = (locale: Locale) => ({ locale, fallbackLocale: 'tr' as const, depth
 const plain = <T>(v: T): T => JSON.parse(JSON.stringify(v))
 
 /**
- * Önbellek anahtarına deploy'un commit'i eklenir: Vercel veri önbelleği deploy'lar arasında korunur ve
- * migration'lar veriyi panel kancaları olmadan değiştirebilir. Her deploy taze veriyle başlar; panelden
- * kayıtlar ise etiketlerle (revalidateTag) anında yansır.
+ * Önbellek anahtarına derleme sürümü eklenir (next.config.ts: Vercel'de commit, yerelde derleme anı): veri
+ * önbelleği derlemeler arasında korunur ve migration/seed veriyi panel kancaları olmadan değiştirebilir.
+ * Her derleme taze veriyle başlar; panelden kayıtlar ise etiketlerle (revalidateTag) anında yansır.
  */
-const SURUM = process.env.VERCEL_GIT_COMMIT_SHA || process.env.VERCEL_DEPLOYMENT_ID || 'yerel'
+const SURUM = process.env.DERLEME_SURUMU || 'yerel'
 
 /** Cached by tags only; no time-based revalidation. */
 const cached = <A extends unknown[], R>(

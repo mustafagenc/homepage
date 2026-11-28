@@ -14,7 +14,16 @@ function blobHedefi(): string | null {
   return m ? `https://${m[1].toLowerCase()}.public.blob.vercel-storage.com` : null
 }
 
+/**
+ * Veri önbelleği anahtarına eklenen derleme sürümü (src/lib/data.ts). Vercel'de commit; yerelde her derleme
+ * yeni bir değer alır: `.next/cache` derlemeler arasında korunduğu için sabit bir anahtar, panel kancası
+ * olmadan değişen veriyi (seed, elle silme, migration) eski hâliyle göstermeye devam ederdi.
+ */
+const DERLEME_SURUMU =
+  process.env.VERCEL_GIT_COMMIT_SHA || process.env.VERCEL_DEPLOYMENT_ID || `yerel-${Date.now()}`
+
 const nextConfig: NextConfig = {
+  env: { DERLEME_SURUMU },
   trailingSlash: false,
   images: {
     // /_next/image ile küçültülecek kaynaklar: yerel medya ve Vercel Blob.
