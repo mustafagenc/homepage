@@ -144,7 +144,7 @@ async function yonetici(payload: Payload) {
 
 export async function seedAnasayfa(payload: Payload) {
   const img = (f: string) => path.resolve(process.cwd(), 'public/images', f)
-  const portre = await gorsel(payload, img('mustafa-genc.webp'), {
+  const portre = await gorsel(payload, img('mustafa-genc-portre.webp'), {
     tr: 'Mustafa Genç',
     en: 'Mustafa Genç',
   })
