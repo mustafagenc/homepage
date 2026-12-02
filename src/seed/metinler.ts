@@ -152,6 +152,11 @@ export const ANASAYFA = {
         link('https://sitkicoban.com', 'Sıtkı Çoban', true) as never,
         text("'dan Rik'a ve Sülüs dersleri alıyorum."),
       ),
+      p(
+        text("Derslerden aldığım ilhamla, metinleri Rik'a hattıyla yazan "),
+        link('https://rikapp.tr', "Rik'a Hat Atölyesi", true) as never,
+        text("'ni geliştirdim."),
+      ),
     ),
     meta: {
       baslik: '',
@@ -186,6 +191,11 @@ export const ANASAYFA = {
         ),
         link('https://sitkicoban.com', 'Sıtkı Çoban', true) as never,
         text('.'),
+      ),
+      p(
+        text('Inspired by these lessons, I built '),
+        link('https://rikapp.tr', "Rik'a Hat Atölyesi", true) as never,
+        text(", a web app that writes text in Riq'a script."),
       ),
     ),
     meta: {
