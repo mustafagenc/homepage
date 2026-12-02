@@ -1,27 +1,74 @@
 ---
 title: "rika"
-description: "Türkçe ve Arapça metinleri Rik'a hattıyla tarayıcıda vektörel olarak şekillendiren, kamış kalem yazılış animasyonu sunan ve baskı kalitesinde hat levhası üreten web uygulaması."
+description: "Türkçe ve Arapça metinleri çevrimdışı Osmanlı Türkçesi imlâ motoru, HarfBuzz WASM vektör teknolojisi, 20 gerçek ebru dokusu ve kamış kalem animasyonuyla hat levhasına dönüştüren web uygulaması."
 clone_url: ""
 language: "TypeScript"
-homepage: "https://rika.mustafagenc.com"
+homepage: "https://rikapp.tr"
 topics:
 created_at: "2026-11-28T17:12:03Z"
 ---
 
 # Rik'a Hat Atölyesi
 
-Türkçe (Latin veya Osmanlıca) ve Arapça metinleri Rik'a hattıyla tarayıcı üzerinde vektörel olarak şekillendiren, kamış kalem yazılış animasyonu sunan ve baskı kalitesinde hat levhası üreten açık kaynaklı web uygulaması.
+Geleneksel sanatlarımızdan **hüsn-i hat**, **ebru** ve **tezhip**, yüzyıllar boyunca kamış kalemin aharlı kağıt üzerindeki sabırlı yolculuğuyla şekillendi. Özellikle Osmanlı'da hem günlük yazışmalarda hem de veciz levhalarda en çok tercih edilen yazı türü olan **Rik'a (Ruq'ah / رقعة)** hattı; yalınlığı, akıcı istifi ve kendine has harf birleşimleriyle ayrı bir yere sahiptir.
 
-## Öne çıkanlar
+Geliştirdiğim **[Rik'a Hat Atölyesi](https://rikapp.tr)**, herhangi bir kurulum, üyelik veya sunucu bağlantısı gerektirmeden; Türkçe ya da Arapça yazdığınız bir cümleyi saniyeler içinde geleneksel imlâ kurallarına uygun, kamış kalemle canlı çizilen ve baskı kalitesinde indirilebilen **gerçek vektörel bir Rik'a hat levhasına** dönüştüren ücretsiz bir web uygulamasıdır.
 
-- Çevrimdışı Türkçe → Osmanlı Türkçesi imlâ motoru: Arapça/Farsça alıntı sözlüğü, asli Türkçe kökler ve kalıplaşmış ekler; API anahtarı gerektirmez
-- HarfBuzz (WebAssembly) ile Aref Ruqaa yazı tipinden gerçek SVG eğrileri
-- Dualar, klasik levhalar, âyet ve hadisler, tasavvuf ve divan şiirinden 31 hazır ibare
-- Mobil uyumlu sanal Osmanlıca ve Arapça klavye; hareke ve bitişme kesici tuşları
-- Hattat kalem sırasına uygun kamış kalem yazılış animasyonu ve meşk izi kılavuzu
-- Aharlı kâğıt ve ebru dokuları, geleneksel mürekkep renkleri, tezhip cetveli ve istif ayarları
-- 3x HD PNG, gerçek vektör SVG ve baskıya hazır PDF çıktısı
+## Çevrimdışı Türkçe → Osmanlı Türkçesi İmlâ Motoru ve "İmlâ Rehberi"
 
-## Altyapı
+Latin harfli Türkçe bir metni Osmanlı Türkçesi alfabesine aktarmak, basit bir harf eşleştirmesinden çok daha fazlasını gerektirir. Kelimenin asli Türkçe mi yoksa Arapça/Farsça alıntı mı olduğu, kalınlık-incelik uyumu, ünsüz yumuşaması ve kalıplaşmış eklerin yazılışı doğrudan imlâyı belirler.
 
-React 19, TypeScript, Tailwind CSS ve Vite; tamamen istemci taraflı çalışır. Dışa aktarma Canvas 2D, SVG yol geometrisi ve jsPDF ile yapılır.
+Rik'a Hat Atölyesi'nin kalbinde yer alan **çevrimdışı imlâ motoru**, dışarıdan hiçbir yapay zekâ servisine veya API anahtarına ihtiyaç duymadan tarayıcı içinde anında dönüşüm yapar:
+
+- **Kapsamlı Sözlük ve Kök Analizi:** Arapça ve Farsça alıntı kelimeler, klasik dua/salavat ibareleri ve asli Türkçe kökler (`ط، ص، ق، غ`) ile **Sağır Kef (`ڭ`)** kullanımlarını doğru biçimde ayırt eder.
+- **Ünsüz Yumuşaması ve Kalıplaşmış Ekler:** *Kitabı → كتابى*, *kalbi → قلبى*, *gönülden → گوڭلدن* gibi örneklerde ünsüz yumuşamasını geriye doğru çözümler; `-lar/-ler (لر)`, `-da/-de (ده)`, `-dan/-den (دن)`, `-mak/-mek (مق/مك)` gibi klasik Osmanlıca çekim ve yapım eklerini kurallarına uygun birleştirir.
+- **"Neden Böyle Yazıldı?" (İmlâ Rehberi):** Yalnızca sonucu göstermekle kalmaz; metindeki her bir kelimenin üzerine tıkladığınızda kökünü, ekini ve hangi Osmanlıca imlâ kuralıyla o şekilde yazıldığını adım adım açıklar. Böylece uygulama aynı zamanda etkileşimli bir **Osmanlı Türkçesi öğrenim aracına** dönüşür.
+- **Türkçe Alt Yazı & Okunuş Desteği:** İsteğe bağlı olarak levhanın alt kısmına Türkçe metni veya Arapça ibarelerin okunuşunu zarif bir tipografiyle ekleyebilirsiniz.
+
+## HarfBuzz WebAssembly Vektör Motoru ve Doğal Kamış Kalem Fiziği
+
+Web tarayıcılarında standart yazı tipi (`font-family`) kullanımı, özellikle Osmanlıca ve Arapça harf birleşimlerinde işletim sistemine göre farklı kırılmalara yol açabilir ve tasarım yazılımlarında düzenlenebilir vektör çıktısı vermez.
+
+Bu sorunu kökten çözmek için uygulamada **HarfBuzz** tipografi motoru **WebAssembly (WASM)** üzerinde doğrudan tarayıcıda çalıştırılıyor:
+
+- **Kayıpsız Gerçek Vektör (`<path>`):** Osmanlıca harfleri (`پ، چ، ژ، گ، ڭ، ی، ۀ`) tam destekleyen *Aref Ruqaa* yazı tipinin *İnce* ve *Kalın* ağırlıkları HarfBuzz ile şekillendirilerek doğrudan kayan nokta hassasiyetinde **SVG Bézier eğrilerine** dönüştürülür.
+- **Doğal Kamış Kalem Fiziği:** *Yazılış Animasyonu* başlatıldığında kamış kalem tıpkı bir hattatın el hareketi gibi sağdan sola önce harf gövdesini çizer, ardından harfin noktalarını ve harekelerini koymak üzere kağıttan havalanır. Kalem havalandığında gölgesi genişleyip silikleşir, kağıda değdiğinde ise `-38°` kalem ağzı eğimiyle netleşir.
+- **Islak Mürekkep ve Meşk İzi:** Kalemin yeni geçtiği harflerde kısa süreli **ıslak mürekkep parlaması** oluşur. Hat meşk etmek isteyenler için soluk **Meşk İzi** kılavuzu ve `0.5x`, `1x`, `2x` hız seçenekleri yer alır.
+- **Hassas İstif Ayarları:** `1.0 – 5.0 mm` kamış kalem ağzı ölçeği, satır yüksekliği, kelime aralığı ve 4 yönlü klasik hizalama (*Ortalı, Sağa, Sola, İki Yana*) ile levha istifi tamamen özelleştirilebilir.
+
+## 20 Gerçek Ebru & Klasik Kağıt Dokusu, 10 Tezhip Çerçevesi
+
+Bir hat yazısını gerçek bir levhaya dönüştüren en önemli unsur, yazıldığı kağıdın dokusu ve etrafını kuşatan cetvel/tezhip çerçevesidir.
+
+Atölyede geleneksel murakka ve dergâh levhalarından ilham alan zengin bir görsel katman bulunuyor:
+
+- **Klasik Kağıtlar & Gerçek Ebru Dokuları (20 Seçenek):** *Aharlı Kağıt*, *Nohûdî Âbâdî*, *Eskitme Âbâdî*, *Zerefşânlı Fildişi*, *Ham Keten*; üzerine yazı yazmaya uygun *Hafif Ebru*, *Battal*, *Şal & Gelgit*, *Taraklı*, *Gül Kurusu*, *Bülbülyuvası*, *Hatip*, *Somakî* ve *Neftli Battal Ebru* dokuları ile *Zümrüt & Zer*, *Lâcivert & Zer* ve *Lâl / Bordo & Zer* koyu levhalar. Hat okunabilirliğini korumak için doku yoğunluğu kaydırıcı ile hassasça ayarlanabilir.
+- **10 Klasik Tezhip Cetveli:** *Klasik Rûmî*, *Selçuklu Köşebent*, *Zencirek Örgü*, *Dendanlı Kemer*, *Kalın Pervaz*, *Halkârî İnci*, *Kubbe & Tığlı Kemer*, *Sekizgen Yıldız*, *Sade Kuzulu* ve *İnce Tek Cetvel* çerçeve stilleri.
+- **10 Geleneksel Mürekkep Rengi:** *İs Mürekkebi*, *Lâl / Surh*, *Aşı Boyası*, *Ceviz Kabuğu*, *Çivit Lâcivert*, *Fîrûze*, *Zümrüt Yeşili*, *Erguvân*, *Altın Varak (Zer)* ve *Beyaz Mürekkep* (veya özel renk seçici).
+- **Kendi Fotoğrafınız veya Şeffaf Zemin:** Cihazınızdan seçtiğiniz özel bir görselin üzerine hat yazabilir (görseliniz hiçbir sunucuya yüklenmez) ya da grafik tasarım projeleriniz için **Şeffaf Zemin** seçebilirsiniz.
+
+## 114 Seçkin Hazır Eser, Sanal Klavye, Sosyal Medya Boyutları ve MP4 Çıktı
+
+Hem hızlıca ilham almak isteyen kullanıcılar hem de profesyonel içerik üreticileri ve tasarımcılar için uçtan uca araçlar sunuldu:
+
+- **114 Seçkin İbare ve Beyit Kütüphanesi:** *Dualar & Salavatlar*, *Klasik Levhalar*, *Âyet & Hadisler*, *Tasavvuf & Divan* (Yunus Emre, Fuzûlî, Bâkî, Şeyh Gâlib, Hz. Mevlânâ) ve *Osmanlıca Edebi* kategorilerinde okunuşları ve Türkçe anlamlarıyla 114 hazır eser.
+- **Mobil Uyumlu Sanal Rik'a Klavyesi:** Doğrudan Rik'a harf görünümüne sahip masaüstü ve sekmeli mobil klavye ile harekeler ve bitişme kesici (`ZWNJ`) dahil harf bazında elle müdahale imkânı.
+- **8 Hazır Sosyal Medya ve Levha Boyutu:** *Klasik Esnek Levha*, *Instagram Kare (1:1)*, *Dikey Post (4:5)*, *Reels / TikTok / Story (9:16)*, *Pinterest Pin (2:3)*, *Facebook* ve *Geniş Ekran (16:9)* şablonları.
+- **Tarayıcı İçi MP4 Video, 3x HD PNG, Vektör SVG ve PDF:** Kamış kalem yazılış animasyonunu doğrudan tarayıcıda **H.264 MP4 video** olarak kaydedebilir; baskı ve tasarım programları (Illustrator, Figma, CorelDRAW) için **3x HD PNG**, **gerçek vektör SVG** veya **PDF** indirebilirsiniz.
+- **Düzenlenebilir Tasarım Bağlantısı:** Hazırladığınız levhanın metin, kağıt, mürekkep ve çerçeve ayarlarını tek bir bağlantı (URL) hâlinde kopyalayıp paylaşabilirsiniz.
+
+## Teknik Mimari Özeti
+
+- **Önyüz:** React 19, TypeScript, Tailwind CSS v4, Vite
+- **Tipografi & Vektör Motoru:** HarfBuzz (`harfbuzzjs` WebAssembly), Aref Ruqaa Ottoman (SIL OFL 1.1)
+- **Görüntü & Video İşleme:** HTML5 Canvas 2D API, SVG Path Geometry, WebCodecs API & `mp4-muxer`, `jsPDF`
+- **Çevrimdışı Çalışma & Gizlilik:** Tamamen istemci taraflı (sunucusuz) mimari ve PWA (Progressive Web App) Service Worker desteği sayesinde uygulama cihaza kurulabilir ve internet bağlantısı olmadan da çalışır. Yazdığınız metinler veya seçtiğiniz fotoğraflar tarayıcınızdan dışarı çıkmaz.
+
+## Hemen Deneyin
+
+Kendi hat levhanızı oluşturmak, hazır eserler galerisini incelemek veya kamış kalem animasyonunu deneyimlemek için uygulamayı ziyaret edebilirsiniz:
+
+- 🌐 **Web Uygulaması:** [https://rikapp.tr](https://rikapp.tr)
+- 🖼️ **Hazır Örnekler Galerisi:** [https://rikapp.tr/ornekler](https://rikapp.tr/ornekler)
+- 📸 **Instagram:** [@rikapp.tr](https://www.instagram.com/rikapp.tr)
+- 📌 **Pinterest:** [pinterest.com/rikaapptr](https://pinterest.com/rikaapptr/)

@@ -80,8 +80,8 @@ describe('içerik modeli (test veritabanı)', () => {
     expect((await payload.count({ collection: 'fotograf-etiketleri' })).totalDocs).toBe(6)
     expect((await payload.count({ collection: 'fotograflar' })).totalDocs).toBe(19)
     expect((await payload.count({ collection: 'users' })).totalDocs).toBe(1)
-    // portre + ENKA logosu + 7 projenin kapak ve ekran görüntüleri (31) + 19 fotoğraf
-    expect((await payload.count({ collection: 'media' })).totalDocs).toBe(52)
+    // portre + ENKA logosu + 7 projenin kapak ve ekran görüntüleri (35) + 19 fotoğraf
+    expect((await payload.count({ collection: 'media' })).totalDocs).toBe(56)
   })
 
   it('mobil uygulamalar çok süzgeçli, GitHub bağlantısız ve geliştiriliyor', async () => {

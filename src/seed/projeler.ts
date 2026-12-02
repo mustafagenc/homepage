@@ -187,17 +187,40 @@ const EK: Record<string, Ek> = {
     suzgec: ['typescript'],
     durum: 'gelistiriliyor',
     metinDili: 'tr',
-    tur: { tr: 'Açık kaynak · Hat uygulaması', en: 'Open source · Calligraphy app' },
+    tur: { tr: 'Web uygulaması · Hüsn-i hat', en: 'Web app · Islamic calligraphy' },
     kisaAciklama:
-      "Türkçe ve Arapça metinleri Rik'a hattıyla vektörel olarak şekillendiren, kamış kalem animasyonu sunan ve baskıya hazır hat levhası üreten web uygulaması.",
-    teknolojiler: ['React', 'TypeScript', 'Vite', 'HarfBuzz', 'Tailwind CSS'],
+      'Türkçe ve Arapça metinleri çevrimdışı Osmanlı Türkçesi imlâ motoru, HarfBuzz WASM vektör teknolojisi, 20 gerçek ebru dokusu ve kamış kalem animasyonuyla hat levhasına dönüştüren web uygulaması.',
+    teknolojiler: ['React', 'TypeScript', 'Vite', 'HarfBuzz WASM', 'Tailwind CSS', 'PWA'],
     oneCikan: true,
     kapak: ekran(
-      'rika-kapak.webp',
-      "Rik'a Hat Atölyesi: metin girişi, sanal klavye ve levha önizlemesi",
-      "Rik'a Hat Atölyesi: text input, virtual keyboard and panel preview",
+      'rika-hero.webp',
+      "Rik'a Hat Atölyesi: Türkçe ve Arapça vektörel hüsn-i hat uygulaması",
+      "Rik'a Hat Atölyesi: vector Islamic calligraphy app for Turkish and Arabic",
     ),
+    ekranlar: [
+      ekran(
+        'rika-imla-rehberi.webp',
+        'Çevrimdışı Osmanlı Türkçesi imlâ motoru ve imlâ rehberi',
+        'Offline Ottoman Turkish spelling engine and spelling guide',
+      ),
+      ekran(
+        'rika-kamis-kalem.webp',
+        'HarfBuzz ile vektörel hat çizimi ve kamış kalem animasyonu',
+        'Vector calligraphy with HarfBuzz and reed pen animation',
+      ),
+      ekran(
+        'rika-ebru-tezhip.webp',
+        'Ebru ve kâğıt dokuları ile tezhip çerçeveleri',
+        'Marbling and paper textures with illumination frames',
+      ),
+      ekran(
+        'rika-klavye-cikti.webp',
+        'Sosyal medya boyutları, sanal klavye ve çıktı seçenekleri',
+        'Social media sizes, virtual keyboard and export options',
+      ),
+    ],
   },
+
   orbitwake: {
     ad: 'Orbitwake',
     anaDil: 'Swift · Kotlin',
