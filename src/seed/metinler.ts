@@ -153,7 +153,9 @@ export const ANASAYFA = {
         text("'dan Rik'a ve Sülüs dersleri alıyorum."),
       ),
       p(
-        text("Derslerden aldığım ilhamla, metinleri Rik'a hattıyla yazan "),
+        text(
+          "Rik'a derslerinde Osmanlı Türkçesini okuyup yazma pratiğimi pekiştirmek için kendime bir öğrenme aracı olarak ",
+        ),
         link('https://rikapp.tr', "Rik'a Hat Atölyesi", true) as never,
         text("'ni geliştirdim."),
       ),
@@ -193,9 +195,11 @@ export const ANASAYFA = {
         text('.'),
       ),
       p(
-        text('Inspired by these lessons, I built '),
+        text("During my Riq'a lessons, I built "),
         link('https://rikapp.tr', "Rik'a Hat Atölyesi", true) as never,
-        text(", a web app that writes text in Riq'a script."),
+        text(
+          ' as a personal learning tool to strengthen my Ottoman Turkish reading and writing practice.',
+        ),
       ),
     ),
     meta: {
