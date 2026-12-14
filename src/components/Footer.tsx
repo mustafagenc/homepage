@@ -83,44 +83,14 @@ export function Footer({
             </Fragment>
           ))}
         </div>
-        {(sosyal.github || sosyal.linkedin || sosyal.instagram) && (
-          <div className="sosyal">
-            {sosyal.github && (
-              <a
-                href={sosyal.github}
-                target="_blank"
-                rel="noopener noreferrer me"
-                aria-label="GitHub"
-                title="GitHub"
-              >
-                <GitHub />
-              </a>
-            )}
-            {sosyal.linkedin && (
-              <a
-                href={sosyal.linkedin}
-                target="_blank"
-                rel="noopener noreferrer me"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-              >
-                <LinkedIn />
-              </a>
-            )}
-            {sosyal.instagram && (
-              <a
-                href={sosyal.instagram}
-                target="_blank"
-                rel="noopener noreferrer me"
-                aria-label="Instagram"
-                title="Instagram"
-              >
-                <Instagram />
-              </a>
-            )}
-          </div>
-        )}
-      </div>
-    </footer>
-  )
-}
+        <div className="sosyal">
+          {sosyal.github && (
+            <a
+              href={sosyal.github}
+              target="_blank"
+              rel="noopener noreferrer me"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <GitHub />
+            </a>
