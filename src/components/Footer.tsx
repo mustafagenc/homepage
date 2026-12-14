@@ -94,3 +94,8 @@ export function Footer({
             >
               <GitHub />
             </a>
+        </div>
+      </div>
+    </footer>
+  )
+}
