@@ -77,6 +77,8 @@ export default async function HomePage({ params }: Props) {
     ayarlar.sosyal?.github,
     ayarlar.sosyal?.linkedin,
     ayarlar.sosyal?.instagram,
+    'https://apps.apple.com/us/developer/mustafa-genc/id1745509919',
+    'https://play.google.com/store/apps/dev?id=5076256850617798638',
   ].filter((x): x is string => Boolean(x))
 
   return (
