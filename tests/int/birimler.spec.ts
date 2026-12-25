@@ -4,7 +4,7 @@ import { MIN_FILL_MS, validateContact } from '@/lib/contact'
 import { alanAdi, fill, kisaTarih, uzunTarih, yil } from '@/lib/format'
 import { readingTime, wordCount } from '@/lib/readingTime'
 import { slugify } from '@/lib/slug'
-import { emojisiz, temizMarkdown } from '@/seed/markdown'
+import { emojisiz, temizMarkdown, type GovdeGorseli } from '@/seed/markdown'
 
 const NOW = 1_800_000_000_000
 const gecerli = {
@@ -120,5 +120,22 @@ describe('README temizliği', () => {
     expect(out).toContain('### Alt')
     expect(out).toContain('```shell\necho "🚀 <b>"\n```')
     expect(emojisiz(':currency_exchange: Kurlar 💱')).toBe('Kurlar')
+  })
+
+  it('haritada kayıtlı gorseller/*.webp görsellerini yer tutucuya çevirir, diğerlerini atar', () => {
+    const kayitliGorseller: GovdeGorseli[] = []
+    const gorseller = new Map([['rika-imla-rehberi-v2.webp', 42]])
+    const md = [
+      '# Başlık',
+      '## Bölüm',
+      '![İmlâ rehberi ✨](gorseller/rika-imla-rehberi-v2.webp)',
+      '![Yabancı](gorseller/yok.webp)',
+    ].join('\n')
+    const out = temizMarkdown(md, { gorseller, kayitliGorseller })
+    expect(out).toContain('GORSELYERTUTUCU0SON')
+    expect(out).not.toContain('yok.webp')
+    expect(kayitliGorseller).toEqual([
+      { dosya: 'rika-imla-rehberi-v2.webp', mediaId: 42, aciklama: 'İmlâ rehberi' },
+    ])
   })
 })

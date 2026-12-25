@@ -61,10 +61,11 @@ describe('içerik modeli (test veritabanı)', () => {
     if (dbName().endsWith('_test') && payload) await wipe()
   }, 60_000)
 
-  it('seed: 8 proje (öne çıkan rika), 19 fotoğraf, 6 fotoğraf etiketi, 1 yönetici', async () => {
+  it('seed: 9 proje (öne çıkan rika), 19 fotoğraf, 6 fotoğraf etiketi, 1 yönetici', async () => {
     const projeler = await findProjeler(payload, 'tr')
     expect(projeler.map((p) => p.slug).sort()).toEqual([
       'kurlar',
+      'mansurney',
       'namazvakti',
       'orbitwake',
       'rika',
@@ -74,14 +75,15 @@ describe('içerik modeli (test veritabanı)', () => {
       'zelzeleharitasi',
     ])
     expect(projeler.filter((p) => p.oneCikan).map((p) => p.slug)).toEqual(['rika'])
+    expect(projeler.find((p) => p.slug === 'mansurney')?.githubUrl).toBeFalsy()
     expect(projeler.find((p) => p.slug === 'sitkicoban')?.githubUrl).toBeFalsy()
     expect(projeler.find((p) => p.slug === 'sureyyaalper')?.githubUrl).toBeFalsy()
     expect(projeler.find((p) => p.slug === 'rika')?.githubUrl).toBeFalsy()
     expect((await payload.count({ collection: 'fotograf-etiketleri' })).totalDocs).toBe(6)
     expect((await payload.count({ collection: 'fotograflar' })).totalDocs).toBe(19)
     expect((await payload.count({ collection: 'users' })).totalDocs).toBe(1)
-    // portre + ENKA logosu + 7 projenin kapak ve ekran görüntüleri (35) + 19 fotoğraf
-    expect((await payload.count({ collection: 'media' })).totalDocs).toBe(56)
+    // portre + ENKA logosu + 8 projenin kapak ve ekran görüntüleri (51) + 19 fotoğraf
+    expect((await payload.count({ collection: 'media' })).totalDocs).toBe(72)
   })
 
   it('mobil uygulamalar çok süzgeçli, GitHub bağlantısız ve geliştiriliyor', async () => {
@@ -91,6 +93,13 @@ describe('içerik modeli (test veritabanı)', () => {
     expect(nv?.durum).toBe('gelistiriliyor')
     expect(nv?.ekranGoruntuleri).toHaveLength(8)
     expect(nv?.kapak).toBeTruthy()
+
+    const rika = await findProje(payload, 'rika', 'tr')
+    expect(rika?.suzgec).toEqual(['typescript', 'swift', 'kotlin'])
+    expect(rika?.ekranGoruntuleri).toHaveLength(16)
+    const inlineUploads =
+      rika?.govde?.root.children.filter((n) => (n as { type?: string }).type === 'upload') ?? []
+    expect(inlineUploads.length).toBeGreaterThanOrEqual(7)
   })
 
   it('İngilizce çevirisi olmayan proje Türkçe yereldeki metne düşer', async () => {

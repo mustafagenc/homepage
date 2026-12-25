@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { convertMarkdownToLexical, editorConfigFactory } from '@payloadcms/richtext-lexical'
 import type { CollectionSlug, Payload, RichTextField } from 'payload'
 
@@ -54,11 +55,32 @@ const DIL: Record<string, string> = {
   env: 'ini',
 }
 
+export type GovdeGorseli = {
+  dosya: string
+  mediaId: number
+  aciklama: string
+}
+
+const YER_TUTUCU_RE = /^GORSELYERTUTUCU(\d+)SON$/
+
 /**
  * GitHub README Markdown'ını sitenin gövde editörüne uygun hâle getirir: HTML blokları, rozetler ve
- * göreli görseller atılır, emojiler temizlenir, ilk H1 (sayfa başlığı zaten var) kalkar, H1 → H2, H4+ → H3.
+ * eşleşmeyen göreli görseller atılır, emojiler temizlenir, ilk H1 (sayfa başlığı zaten var) kalkar,
+ * H1 → H2, H4+ → H3. `gorseller` haritasında bulunan satır başı `![açıklama](gorseller/ad.webp)`
+ * görselleri ise Lexical `upload` düğümüne dönüştürülmek üzere korunur.
  */
-export function temizMarkdown(md: string, { ilkBasligiAt = true } = {}): string {
+export function temizMarkdown(
+  md: string,
+  {
+    ilkBasligiAt = true,
+    gorseller,
+    kayitliGorseller,
+  }: {
+    ilkBasligiAt?: boolean
+    gorseller?: ReadonlyMap<string, number>
+    kayitliGorseller?: GovdeGorseli[]
+  } = {},
+): string {
   let s = md.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/\r\n/g, '\n')
   // Kod bloklarını koru: içlerine dokunulmasın.
   const kodlar: string[] = []
@@ -72,6 +94,18 @@ export function temizMarkdown(md: string, { ilkBasligiAt = true } = {}): string 
     .replace(/<(div|p|picture|table|details|summary|center|h\d)[^>]*>[\s\S]*?<\/\1>/gi, '')
     .replace(/<\/?[a-z][^>]*>/gi, '')
     .replace(/\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)/g, '') // bağlantılı rozet
+  if (gorseller && kayitliGorseller) {
+    s = s.replace(
+      /^[ \t]*!\[([^\]]*)\]\((?:(?:\.\/)?gorseller\/)?([a-z0-9._-]+\.webp)\)[ \t]*$/gim,
+      (tam, alt: string, dosya: string) => {
+        const mediaId = gorseller.get(dosya)
+        if (mediaId === undefined) return tam
+        const idx = kayitliGorseller.length
+        kayitliGorseller.push({ dosya, mediaId, aciklama: emojisiz(alt) })
+        return `\nGORSELYERTUTUCU${idx}SON\n`
+      },
+    )
+  }
   s = s.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
   s = s
     .split('\n')
@@ -91,11 +125,41 @@ export function temizMarkdown(md: string, { ilkBasligiAt = true } = {}): string 
 }
 
 /** Bir koleksiyonun `govde` alanının editör ayarıyla Markdown → Lexical. */
-export function markdowndanLexical(payload: Payload, collection: CollectionSlug, markdown: string) {
+export function markdowndanLexical(
+  payload: Payload,
+  collection: CollectionSlug,
+  markdown: string,
+  govdeGorselleri?: { slug: string; liste: readonly GovdeGorseli[] },
+) {
   const field = payload.collections[collection].config.fields.find(
     (f): f is RichTextField => 'name' in f && f.name === 'govde' && f.type === 'richText',
   )
   if (!field) throw new Error(`${collection}.govde bulunamadı`)
   const editorConfig = editorConfigFactory.fromField({ field })
-  return convertMarkdownToLexical({ editorConfig, markdown })
+  const state = convertMarkdownToLexical({ editorConfig, markdown })
+  if (govdeGorselleri?.liste.length && state?.root?.children) {
+    state.root.children = state.root.children.map((node) => {
+      if (node.type !== 'paragraph') return node
+      const children = (node as { children?: { type?: string; text?: string }[] }).children ?? []
+      if (children.length !== 1 || children[0]?.type !== 'text') return node
+      const m = YER_TUTUCU_RE.exec((children[0].text ?? '').trim())
+      if (!m) return node
+      const g = govdeGorselleri.liste[Number(m[1])]
+      if (!g) return node
+      const id = createHash('md5')
+        .update(`${govdeGorselleri.slug}:${g.dosya}:${m[1]}`)
+        .digest('hex')
+        .slice(0, 24)
+      return {
+        type: 'upload',
+        version: 3,
+        format: '',
+        id,
+        relationTo: 'media',
+        value: g.mediaId,
+        fields: { aciklama: g.aciklama },
+      }
+    })
+  }
+  return state
 }

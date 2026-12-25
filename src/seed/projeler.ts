@@ -4,7 +4,7 @@ import type { Payload } from 'payload'
 
 import type { Projeler } from '@/payload-types'
 
-import { emojisiz, markdowndanLexical, temizMarkdown } from './markdown'
+import { emojisiz, markdowndanLexical, temizMarkdown, type GovdeGorseli } from './markdown'
 
 /** `src/seed/projeler/<repo>_README.mdx` frontmatter'ı (eski sitenin GitHub eylemi üretmişti). */
 type Frontmatter = {
@@ -157,6 +157,21 @@ const EK: Record<string, Ek> = {
       ekran('sureyyaalper-hayati.webp', 'Hakkında sayfası', 'About page'),
     ],
   },
+  mansurney: {
+    ad: 'Mansur Ney',
+    anaDil: 'TypeScript',
+    suzgec: ['typescript'],
+    durum: 'tamamlandi',
+    metinDili: 'tr',
+    tur: { tr: 'Web sitesi · Ney atölyesi', en: 'Website · Ney workshop' },
+    teknolojiler: ['Next.js', 'Payload CMS', 'PostgreSQL', 'Vercel Blob', 'Resend'],
+    kapak: ekran('mansurney-kapak.webp', 'mansurney.com ana sayfası', 'mansurney.com home page'),
+    ekranlar: [
+      ekran('mansurney-akortlar.webp', 'Akortlar sayfası', 'Tunings page'),
+      ekran('mansurney-rehber.webp', 'Ney Rehberi sayfası', 'Ney Guide page'),
+      ekran('mansurney-basin.webp', 'Basında Biz sayfası', 'Press page'),
+    ],
+  },
   namazvakti: {
     ad: 'Namaz Vakti',
     anaDil: 'Swift · Kotlin',
@@ -183,40 +198,111 @@ const EK: Record<string, Ek> = {
   },
   rika: {
     ad: "Rik'a Hat Atölyesi",
-    anaDil: 'TypeScript',
-    suzgec: ['typescript'],
+    anaDil: 'TypeScript · Swift · Kotlin',
+    suzgec: ['typescript', 'swift', 'kotlin'],
     durum: 'gelistiriliyor',
     metinDili: 'tr',
-    tur: { tr: 'Web uygulaması · Hüsn-i hat', en: 'Web app · Islamic calligraphy' },
+    tur: {
+      tr: 'Web, iOS & Android · Hüsn-i hat',
+      en: 'Web, iOS & Android · Islamic calligraphy',
+    },
     kisaAciklama:
-      'Türkçe ve Arapça metinleri çevrimdışı Osmanlı Türkçesi imlâ motoru, HarfBuzz WASM vektör teknolojisi, 20 gerçek ebru dokusu ve kamış kalem animasyonuyla hat levhasına dönüştüren web uygulaması.',
-    teknolojiler: ['React', 'TypeScript', 'Vite', 'HarfBuzz WASM', 'Tailwind CSS', 'PWA'],
+      "Türkçe ve Arapça metinleri 4.700+ kelimelik çevrimdışı Osmanlı Türkçesi imlâ motoru, HarfBuzz ve CoreText vektör teknolojisi, İstif 2.0, Hicrî tarihli Ketebe, 27 derslik Rik'a meşkleri ve 20 gerçek ebru dokusuyla hat levhasına dönüştüren Web, iOS ve Android uygulaması.",
+    teknolojiler: [
+      'React',
+      'TypeScript',
+      'SwiftUI',
+      'CoreText',
+      'Kotlin · Compose',
+      'HarfBuzz WASM',
+      'PWA',
+    ],
     oneCikan: true,
     kapak: ekran(
-      'rika-hero.webp',
-      "Rik'a Hat Atölyesi: Türkçe ve Arapça vektörel hüsn-i hat uygulaması",
-      "Rik'a Hat Atölyesi: vector Islamic calligraphy app for Turkish and Arabic",
+      'rika-hero-v2.webp',
+      "Rik'a Hat Atölyesi: Web, iOS ve Android'de vektörel hüsn-i hat ve Osmanlıca ekosistemi",
+      "Rik'a Hat Atölyesi: vector Islamic calligraphy ecosystem on Web, iOS and Android",
     ),
     ekranlar: [
       ekran(
-        'rika-imla-rehberi.webp',
-        'Çevrimdışı Osmanlı Türkçesi imlâ motoru ve imlâ rehberi',
-        'Offline Ottoman Turkish spelling engine and spelling guide',
+        'rika-ios-android.webp',
+        "iPhone, iPad ve Android'de çevrimdışı Rik'a Hat Atölyesi",
+        "Offline Rik'a Hat Atölyesi on iPhone, iPad and Android",
       ),
       ekran(
-        'rika-kamis-kalem.webp',
-        'HarfBuzz ile vektörel hat çizimi ve kamış kalem animasyonu',
-        'Vector calligraphy with HarfBuzz and reed pen animation',
+        'rika-imla-rehberi-v2.webp',
+        '4.700+ kelimelik çevrimdışı Osmanlı Türkçesi imlâ motoru, Kâmûs hattı ve gönüllü sözlük',
+        'Offline Ottoman Turkish spelling engine with 4,700+ entries and community verification',
       ),
       ekran(
-        'rika-ebru-tezhip.webp',
-        'Ebru ve kâğıt dokuları ile tezhip çerçeveleri',
-        'Marbling and paper textures with illumination frames',
+        'rika-kamis-kalem-v2.webp',
+        'İstif 2.0, Hicrî tarihli Ketebe imzası ve 3 gerçekçi kalem ucu',
+        'Layout 2.0, Hijri-dated Ketebe signature and 3 realistic calligraphy nibs',
       ),
       ekran(
-        'rika-klavye-cikti.webp',
-        'Sosyal medya boyutları, sanal klavye ve çıktı seçenekleri',
-        'Social media sizes, virtual keyboard and export options',
+        'rika-mesk-okuma-ebced.webp',
+        "27 derslik Rik'a Meşkleri (Yatay A4 PDF), Okuma Modu ve İsim & Ebced",
+        "27-lesson Riq'a curriculum (A4 PDF), Reading Mode and Name & Abjad calculator",
+      ),
+      ekran(
+        'rika-ebru-tezhip-v2.webp',
+        '20 gerçek ebru ve kâğıt dokusu ile 10 klasik tezhip cetveli',
+        '20 authentic marbling and paper textures with 10 illumination frames',
+      ),
+      ekran(
+        'rika-klavye-cikti-v2.webp',
+        '467 seçkin hazır eser, 42 duvar kâğıdı, sanal klavye ve sesli MP4/vektör çıktı',
+        '467 curated works, 42 phone wallpapers, virtual keyboard and audio MP4/vector export',
+      ),
+      ekran(
+        'rika-web-ketebe.webp',
+        'Web v2.5: Hicrî tarihli Ketebe (hattat imzası) ve kelime mürekkebi',
+        'Web v2.5: Hijri-dated Ketebe signature and per-word traditional inks',
+      ),
+      ekran(
+        'rika-web-meskler.webp',
+        "27 derslik Rik'a Meşkleri müfredatı ve yatay A4 çalışma kâğıdı",
+        "27-lesson Riq'a practice curriculum and printable landscape A4 worksheet",
+      ),
+      ekran(
+        'rika-web-okuma-modu.webp',
+        'Etkileşimli Osmanlıca Okuma Modu ve kelime kelime ipucu kartları',
+        'Interactive Ottoman Turkish Reading Mode with word-by-word hint cards',
+      ),
+      ekran(
+        'rika-web-isim-ebced.webp',
+        'İsim & Ebced hesaplayıcı ve indirilebilir Gece & Altın isim kartı',
+        'Name & Abjad calculator with downloadable Night & Gold name card',
+      ),
+      ekran(
+        'rika-web-isim-mustafa.webp',
+        'Mustafa isminin doğrulanmış Osmanlıca yazılışı ve harf harf Ebced tablosu',
+        'Verified Ottoman Turkish spelling and letter-by-letter Abjad table for Mustafa',
+      ),
+      ekran(
+        'rika-web-ornekler.webp',
+        '12 kategoride şair, kitap ve etiket filtreli 467 seçkin eser',
+        '467 curated works across 12 categories with poet, book and tag filters',
+      ),
+      ekran(
+        'rika-web-duvar-kagitlari.webp',
+        '42 levhalık yüksek çözünürlüklü telefon duvar kâğıtları galerisi',
+        'High-resolution phone wallpapers gallery with 42 calligraphy plates',
+      ),
+      ekran(
+        'rika-ipad-atolye.webp',
+        'iPadOS çift sütun atölye görünümü (SwiftUI & CoreText)',
+        'iPadOS two-column studio view (SwiftUI & CoreText)',
+      ),
+      ekran(
+        'rika-iphone-istif.webp',
+        'iPhone İstif editörü ve kelime bazlı geleneksel mürekkep seçimi',
+        'iPhone Layout editor with per-word traditional ink selection',
+      ),
+      ekran(
+        'rika-android-istif.webp',
+        'Android Material 3 İstif editörü (Jetpack Compose)',
+        'Android Material 3 Layout editor (Jetpack Compose)',
       ),
     ],
   },
@@ -268,12 +354,23 @@ export async function seedProjeler(
       console.warn(`proje atlandı (EK tablosunda yok): ${slug}`)
       continue
     }
-    const govde = markdowndanLexical(payload, 'projeler', temizMarkdown(md))
     const github = fm.clone_url.replace(/\.git$/, '')
     const g = (d: string, alt: Alt) => gorsel(path.join(KLASOR, 'gorseller', d), alt)
+    const gorselHaritasi = new Map<string, number>()
     const kapak = ek.kapak ? await g(ek.kapak.dosya, ek.kapak.alt) : null
+    if (ek.kapak && kapak !== null) gorselHaritasi.set(ek.kapak.dosya, kapak)
     const ekranGoruntuleri: number[] = []
-    for (const e of ek.ekranlar ?? []) ekranGoruntuleri.push(await g(e.dosya, e.alt))
+    for (const e of ek.ekranlar ?? []) {
+      const id = await g(e.dosya, e.alt)
+      ekranGoruntuleri.push(id)
+      gorselHaritasi.set(e.dosya, id)
+    }
+    const kayitliGorseller: GovdeGorseli[] = []
+    const temiz = temizMarkdown(md, { gorseller: gorselHaritasi, kayitliGorseller })
+    const govde = markdowndanLexical(payload, 'projeler', temiz, {
+      slug,
+      liste: kayitliGorseller,
+    })
     const veri = {
       ad: ek.ad,
       slug,

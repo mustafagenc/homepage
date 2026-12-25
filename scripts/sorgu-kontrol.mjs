@@ -67,7 +67,13 @@ function hata(mesaj) {
   throw new Error(mesaj)
 }
 
-for (const [ad, deger] of Object.entries({ SITE_URL: BASE, SORGU_LOG, SUNUCU_LOG, SEED_ADMIN_EMAIL: EMAIL, SEED_ADMIN_PASSWORD: PASSWORD })) {
+for (const [ad, deger] of Object.entries({
+  SITE_URL: BASE,
+  SORGU_LOG,
+  SUNUCU_LOG,
+  SEED_ADMIN_EMAIL: EMAIL,
+  SEED_ADMIN_PASSWORD: PASSWORD,
+})) {
   if (!deger) {
     console.error(`HATA: ${ad} ayarlı değil`)
     process.exit(1)
@@ -132,7 +138,13 @@ async function yenileSatiri(ofs, enFazlaMs = 15000) {
           okuFrom(SUNUCU_LOG, ofs)
             .split('\n')
             .filter((s) => s.includes('[yenile]'))
-            .flatMap((s) => s.slice(s.indexOf('[yenile]') + 8).trim().split(',').filter(Boolean)),
+            .flatMap((s) =>
+              s
+                .slice(s.indexOf('[yenile]') + 8)
+                .trim()
+                .split(',')
+                .filter(Boolean),
+            ),
         ),
       ]
     }
@@ -174,7 +186,10 @@ async function kaydetVeBekle(fn) {
 function ayniKume(gercek, beklenen, ad) {
   const fazla = gercek.filter((y) => !beklenen.includes(y))
   const eksik = beklenen.filter((y) => !gercek.includes(y))
-  if (fazla.length || eksik.length) hata(`${ad}: yenilenen yollar beklenenden farklı\n  fazla: ${fazla.join(', ')}\n  eksik: ${eksik.join(', ')}`)
+  if (fazla.length || eksik.length)
+    hata(
+      `${ad}: yenilenen yollar beklenenden farklı\n  fazla: ${fazla.join(', ')}\n  eksik: ${eksik.join(', ')}`,
+    )
 }
 
 async function sorgusuzZiyaret(yollar, metin) {
@@ -222,7 +237,10 @@ async function formuGonder() {
   if (res.status !== 200) hata(`form gönderimi → HTTP ${res.status}`)
   const yeni = sorgular(ofs)
   if (yeni.length) hata(`form gönderimi ${yeni.length} sorgu gönderdi:\n${yeni.join('\n')}`)
-  if (!metin.includes('"status":"unavailable"')) hata(`form "unavailable" dönmedi (sunucu RESEND_API_KEY= ile mi başlatıldı?): ${metin.slice(0, 300)}`)
+  if (!metin.includes('"status":"unavailable"'))
+    hata(
+      `form "unavailable" dönmedi (sunucu RESEND_API_KEY= ile mi başlatıldı?): ${metin.slice(0, 300)}`,
+    )
   console.log('✓ form gönderimi: unavailable, 0 sorgu')
 }
 
@@ -248,7 +266,9 @@ function raindropSahte() {
     )
   })
   return new Promise((resolve) =>
-    sunucu.listen(RAINDROP_PORT, '127.0.0.1', () => resolve({ sayi: () => sayac, kapat: () => sunucu.close() })),
+    sunucu.listen(RAINDROP_PORT, '127.0.0.1', () =>
+      resolve({ sayi: () => sayac, kapat: () => sunucu.close() }),
+    ),
   )
 }
 
@@ -259,7 +279,19 @@ const LEX = (t) => ({
     direction: 'ltr',
     format: '',
     indent: 0,
-    children: [{ type: 'paragraph', version: 1, direction: 'ltr', format: '', indent: 0, textFormat: 0, children: [{ type: 'text', version: 1, text: t, format: 0, detail: 0, mode: 'normal', style: '' }] }],
+    children: [
+      {
+        type: 'paragraph',
+        version: 1,
+        direction: 'ltr',
+        format: '',
+        indent: 0,
+        textFormat: 0,
+        children: [
+          { type: 'text', version: 1, text: t, format: 0, detail: 0, mode: 'normal', style: '' },
+        ],
+      },
+    ],
   },
 })
 
@@ -270,36 +302,67 @@ async function main() {
 
   try {
     // Hazırlık: yayında yazı ve fotoğraf yoksa geçici kayıt (gezinti için). Kayıtlar ısıtmayı tetikler.
-    let yazi = (await istek(token, 'GET', '/api/yazilar?where[yayinda][equals]=true&limit=1&depth=0')).docs?.[0]
+    let yazi = (
+      await istek(token, 'GET', '/api/yazilar?where[yayinda][equals]=true&limit=1&depth=0')
+    ).docs?.[0]
     if (!yazi) {
-      yazi = (await kaydetVeBekle(() =>
-        istek(token, 'POST', '/api/yazilar?locale=tr', {
-          baslik: 'Sorgu kontrol yazısı',
-          ozet: 'Geçici',
-          govde: LEX('Geçici kabul kontrolü yazısı.'),
-          kategori: 'yazilim',
-          tarih: '2020-01-01',
-          yayinda: true,
-        }),
-      )).sonuc.doc
+      yazi = (
+        await kaydetVeBekle(() =>
+          istek(token, 'POST', '/api/yazilar?locale=tr', {
+            baslik: 'Sorgu kontrol yazısı',
+            ozet: 'Geçici',
+            govde: LEX('Geçici kabul kontrolü yazısı.'),
+            kategori: 'yazilim',
+            tarih: '2020-01-01',
+            yayinda: true,
+          }),
+        )
+      ).sonuc.doc
       temizlik.push(['yazilar', yazi.id])
     }
-    let foto = (await istek(token, 'GET', '/api/fotograflar?where[yayinda][equals]=true&limit=1&depth=0')).docs?.[0]
+    let foto = (
+      await istek(token, 'GET', '/api/fotograflar?where[yayinda][equals]=true&limit=1&depth=0')
+    ).docs?.[0]
     if (!foto) {
       const m = (await istek(token, 'GET', '/api/media?limit=1&depth=0&locale=tr')).docs?.[0]
       if (!m) hata('media boş: önce pnpm seed')
-      foto = (await kaydetVeBekle(() =>
-        istek(token, 'POST', '/api/fotograflar?locale=tr', { gorsel: m.id, baslik: 'Sorgu kontrol fotoğrafı', tarih: '2020-01-01', yayinda: true }),
-      )).sonuc.doc
+      foto = (
+        await kaydetVeBekle(() =>
+          istek(token, 'POST', '/api/fotograflar?locale=tr', {
+            gorsel: m.id,
+            baslik: 'Sorgu kontrol fotoğrafı',
+            tarih: '2020-01-01',
+            yayinda: true,
+          }),
+        )
+      ).sonuc.doc
       temizlik.push(['fotograflar', foto.id])
     }
-    const projeler = (await istek(token, 'GET', '/api/projeler?where[yayinda][equals]=true&sort=-tarih&limit=1000&depth=0&locale=tr')).docs
+    const projeler = (
+      await istek(
+        token,
+        'GET',
+        '/api/projeler?where[yayinda][equals]=true&sort=-tarih&limit=1000&depth=0&locale=tr',
+      )
+    ).docs
     if (projeler.length < 3) hata('en az 3 proje gerekli: önce pnpm seed')
-    const fotolar = (await istek(token, 'GET', '/api/fotograflar?where[yayinda][equals]=true&sort=-tarih&limit=1000&depth=0&locale=tr')).docs
+    const fotolar = (
+      await istek(
+        token,
+        'GET',
+        '/api/fotograflar?where[yayinda][equals]=true&sort=-tarih&limit=1000&depth=0&locale=tr',
+      )
+    ).docs
     await sessizlikBekle()
 
     // Ziyaretçi gezintisinde bir kez üretilmemiş sayfalar olabilir (ör. geçici kayıt): önce bir tur ısıt.
-    const gezilen = [...SAYFALAR, ...detay('yazi', yazi.slug), ...detay('proje', projeler[1].slug), ...detay('fotograf', foto.slug), ...DURAGAN]
+    const gezilen = [
+      ...SAYFALAR,
+      ...detay('yazi', yazi.slug),
+      ...detay('proje', projeler[1].slug),
+      ...detay('fotograf', foto.slug),
+      ...DURAGAN,
+    ]
     for (const p of gezilen) await getHtml(p)
     await sessizlikBekle()
 
@@ -313,8 +376,10 @@ async function main() {
     // 6) Eski adresler.
     for (const [eski, yeni] of Object.entries(ESKI_ADRESLER)) {
       const res = await fetch(url(eski), { redirect: 'manual', headers: BASLIK })
-      const hedef = res.headers.get('location') && new URL(res.headers.get('location'), BASE).pathname
-      if (res.status !== 308 || hedef !== yeni) hata(`${eski} → ${res.status} ${hedef} (beklenen 308 ${yeni})`)
+      const hedef =
+        res.headers.get('location') && new URL(res.headers.get('location'), BASE).pathname
+      if (res.status !== 308 || hedef !== yeni)
+        hata(`${eski} → ${res.status} ${hedef} (beklenen 308 ${yeni})`)
     }
     console.log(`✓ eski adresler: ${Object.keys(ESKI_ADRESLER).length} yönlendirme 308`)
 
@@ -326,49 +391,78 @@ async function main() {
     const proje = projeler[i]
     const komsular = [projeler[i - 1], projeler[i + 1]].filter(Boolean).map((p) => p.slug)
     const beklenen = [
-      '/projeler', '/en/projects', '/', '/en', '/sitemap.xml',
+      '/projeler',
+      '/en/projects',
+      '/',
+      '/en',
+      '/sitemap.xml',
       ...[proje.slug, ...komsular].flatMap((s) => detay('proje', s)),
     ]
     const yeniAd = `${proje.ad} (test)`
     try {
-      const { yollar } = await kaydetVeBekle(() => istek(token, 'PATCH', `/api/projeler/${proje.id}?locale=tr`, { ad: yeniAd }))
+      const { yollar } = await kaydetVeBekle(() =>
+        istek(token, 'PATCH', `/api/projeler/${proje.id}?locale=tr`, { ad: yeniAd }),
+      )
       ayniKume(yollar, beklenen, 'proje kaydı')
-      if (yollar.some((y) => y.startsWith('/yazilar') || y.startsWith('/en/writings'))) hata('Yazılar yeniden üretildi')
+      if (yollar.some((y) => y.startsWith('/yazilar') || y.startsWith('/en/writings')))
+        hata('Yazılar yeniden üretildi')
       await sorgusuzZiyaret(['/projeler', '/', ...detay('proje', proje.slug)], yeniAd)
       await sorgusuzZiyaret([...detay('proje', komsular[0])])
       console.log(`✓ proje kaydı yeniledi: ${yollar.join(', ')}`)
     } finally {
-      await kaydetVeBekle(() => istek(token, 'PATCH', `/api/projeler/${proje.id}?locale=tr`, { ad: proje.ad }))
+      await kaydetVeBekle(() =>
+        istek(token, 'PATCH', `/api/projeler/${proje.id}?locale=tr`, { ad: proje.ad }),
+      )
       console.log(`  geri yüklendi: "${proje.ad}"`)
     }
 
     // 3) Bir fotoğrafın notunu değiştir.
     const fi = fotolar.findIndex((f) => f.id === foto.id)
     const fKomsu = [fotolar[fi - 1], fotolar[fi + 1]].filter(Boolean).map((f) => f.slug)
-    const fBeklenen = ['/fotograflar', '/en/photos', '/', '/en', '/sitemap.xml', ...[foto.slug, ...fKomsu].flatMap((s) => detay('fotograf', s))]
+    const fBeklenen = [
+      '/fotograflar',
+      '/en/photos',
+      '/',
+      '/en',
+      '/sitemap.xml',
+      ...[foto.slug, ...fKomsu].flatMap((s) => detay('fotograf', s)),
+    ]
     const eskiNot = foto.not ?? null
     try {
-      const { yollar } = await kaydetVeBekle(() => istek(token, 'PATCH', `/api/fotograflar/${foto.id}?locale=tr`, { not: 'sorgu-kontrol notu' }))
+      const { yollar } = await kaydetVeBekle(() =>
+        istek(token, 'PATCH', `/api/fotograflar/${foto.id}?locale=tr`, {
+          not: 'sorgu-kontrol notu',
+        }),
+      )
       // Yayında tek fotoğraf varsa "Fotoğraflar" menüsünün varlığı da yeniden doğrulanır: bütün sayfalar.
       if (fotolar.length > 1) ayniKume(yollar, fBeklenen, 'fotoğraf kaydı')
-      else for (const y of fBeklenen) if (!yollar.includes(y)) hata(`fotoğraf kaydı ${y} yolunu ısıtmadı`)
+      else
+        for (const y of fBeklenen)
+          if (!yollar.includes(y)) hata(`fotoğraf kaydı ${y} yolunu ısıtmadı`)
       await sorgusuzZiyaret(detay('fotograf', foto.slug), 'sorgu-kontrol notu')
       console.log(`✓ fotoğraf kaydı yeniledi: ${yollar.length} yol`)
     } finally {
-      await kaydetVeBekle(() => istek(token, 'PATCH', `/api/fotograflar/${foto.id}?locale=tr`, { not: eskiNot }))
+      await kaydetVeBekle(() =>
+        istek(token, 'PATCH', `/api/fotograflar/${foto.id}?locale=tr`, { not: eskiNot }),
+      )
     }
 
     // 5) Yer imleri: yalnızca `yerimleri` etiketi; ana sayfa Raindrop isteğiyle, sorgusuz üretilir.
     {
       const once = raindrop.sayi()
-      const { yollar } = await kaydetVeBekle(() => istek(token, 'POST', '/api/globals/site-ayarlari', { yerImleriniYenile: true }))
+      const { yollar } = await kaydetVeBekle(() =>
+        istek(token, 'POST', '/api/globals/site-ayarlari', { yerImleriniYenile: true }),
+      )
       // Kaydın kendisi (panel isteği) sorgu yapar; ısıtma bittikten sonra ölçülür.
       ayniKume(yollar, ['/', '/en'], 'yer imi yenilemesi')
       writeFileSync(SORGU_LOG, '')
       const html = await getHtml('/')
       await getHtml('/en')
       const yeni = sorgular(0)
-      if (raindrop.sayi() <= once) hata('yer imleri yenilenirken Raindrop isteği görülmedi (sunucu RAINDROP_TOKEN/RAINDROP_API_URL ile mi başlatıldı?)')
+      if (raindrop.sayi() <= once)
+        hata(
+          'yer imleri yenilenirken Raindrop isteği görülmedi (sunucu RAINDROP_TOKEN/RAINDROP_API_URL ile mi başlatıldı?)',
+        )
       if (!html.includes('Sahte yer imi')) hata('ana sayfa sahte yer imini içermiyor')
       if (yeni.length) hata(`yer imi yenilemesi ${yeni.length} sorgu gönderdi:\n${yeni.join('\n')}`)
       console.log(`✓ yer imleri: ${raindrop.sayi() - once} Raindrop isteği, 0 sorgu`)

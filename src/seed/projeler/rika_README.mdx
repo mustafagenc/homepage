@@ -1,8 +1,8 @@
 ---
 title: "rika"
-description: "Türkçe ve Arapça metinleri çevrimdışı Osmanlı Türkçesi imlâ motoru, HarfBuzz WASM vektör teknolojisi, 20 gerçek ebru dokusu ve kamış kalem animasyonuyla hat levhasına dönüştüren web uygulaması."
+description: "Türkçe ve Arapça metinleri 4.700+ kelimelik çevrimdışı Osmanlı Türkçesi imlâ motoru, HarfBuzz ve CoreText vektör teknolojisi, İstif 2.0, Hicrî tarihli Ketebe, 27 derslik Rik'a meşkleri ve 20 gerçek ebru dokusuyla hat levhasına dönüştüren Web, iOS ve Android uygulaması."
 clone_url: ""
-language: "TypeScript"
+language: "TypeScript · Swift · Kotlin"
 homepage: "https://rikapp.tr"
 topics:
 created_at: "2026-11-28T17:12:03Z"
@@ -10,65 +10,104 @@ created_at: "2026-11-28T17:12:03Z"
 
 # Rik'a Hat Atölyesi
 
-Geleneksel sanatlarımızdan **hüsn-i hat**, **ebru** ve **tezhip**, yüzyıllar boyunca kamış kalemin aharlı kağıt üzerindeki sabırlı yolculuğuyla şekillendi. Özellikle Osmanlı'da hem günlük yazışmalarda hem de veciz levhalarda en çok tercih edilen yazı türü olan **Rik'a (Ruq'ah / رقعة)** hattı; yalınlığı, akıcı istifi ve kendine has harf birleşimleriyle ayrı bir yere sahiptir.
+Geleneksel sanatlarımızdan **hüsn-i hat**, **ebru** ve **tezhip**, yüzyıllar boyunca kamış kalemin aharlı kâğıt üzerindeki sabırlı yolculuğuyla şekillendi. Özellikle Osmanlı'da hem resmî ve günlük yazışmalarda hem de veciz levhalarda en çok tercih edilen yazı çeşidi olan **Rik'a (Ruq'ah / رقعة)** hattı; yalınlığı, kıvrak kalem hareketleri, akıcı istifi ve kendine has harf birleşimleriyle ayrı bir yere sahiptir.
 
-Geliştirdiğim **[Rik'a Hat Atölyesi](https://rikapp.tr)**, herhangi bir kurulum, üyelik veya sunucu bağlantısı gerektirmeden; Türkçe ya da Arapça yazdığınız bir cümleyi saniyeler içinde geleneksel imlâ kurallarına uygun, kamış kalemle canlı çizilen ve baskı kalitesinde indirilebilen **gerçek vektörel bir Rik'a hat levhasına** dönüştüren ücretsiz bir web uygulamasıdır.
+Aldığım Rik'a hat dersleri sürecinde Osmanlı Türkçesi okuma ve yazma pratiğimi pekiştirmek amacıyla kişisel bir çalışma aracı olarak doğan **[Rik'a Hat Atölyesi](https://rikapp.tr)**, zaman içinde aynı merakı ve sevgiyi paylaşan herkesin faydalanabileceği çok platformlu bir kültür ve tasarım ekosistemine dönüştü. İlk yayınlandığında tarayıcı içi bir levha üreticisi olan atölye; bugün **Web**, **iPhone**, **iPad** ve **Android** cihazlarda yerel olarak çalışan, **4.700'ü aşkın doğrulanmış kelimelik çevrimdışı imlâ motoruna**, **İstif 2.0** ve **Hicrî tarihli Ketebe (imza)** araçlarına, **27 derslik basılabilir Rik'a meşk müfredatına**, **etkileşimli Okuma Modu'na**, **İsim & Ebced ansiklopedisine** ve **467 seçkin eserlik** bir kütüphaneye ev sahipliği yapıyor — üstelik tamamen **ücretsiz, reklamsız ve gizlilik öncelikli** olarak.
 
-## Çevrimdışı Türkçe → Osmanlı Türkçesi İmlâ Motoru ve "İmlâ Rehberi"
+## Tarayıcıdan Cebe ve Tablete: Yerel iOS (iPhone & iPad) ve Android Uygulamaları
 
-Latin harfli Türkçe bir metni Osmanlı Türkçesi alfabesine aktarmak, basit bir harf eşleştirmesinden çok daha fazlasını gerektirir. Kelimenin asli Türkçe mi yoksa Arapça/Farsça alıntı mı olduğu, kalınlık-incelik uyumu, ünsüz yumuşaması ve kalıplaşmış eklerin yazılışı doğrudan imlâyı belirler.
+Atölyeyi yalnızca masaüstü tarayıcıda kullanılan bir araç olmaktan çıkarıp her an cepte ve tablette internet bağlantısı gerektirmeden çalışabilen gerçek bir meşk ve tasarım arkadaşına dönüştürmek için **iOS** ve **Android** uygulamalarını sıfırdan yerel teknolojilerle geliştirdim.
 
-Rik'a Hat Atölyesi'nin kalbinde yer alan **çevrimdışı imlâ motoru**, dışarıdan hiçbir yapay zekâ servisine veya API anahtarına ihtiyaç duymadan tarayıcı içinde anında dönüşüm yapar:
+![iPhone, iPad ve Android'de çevrimdışı Rik'a Hat Atölyesi: SwiftUI, CoreText, Jetpack Compose ve Material 3](gorseller/rika-ios-android.webp)
 
-- **Kapsamlı Sözlük ve Kök Analizi:** Arapça ve Farsça alıntı kelimeler, klasik dua/salavat ibareleri ve asli Türkçe kökler (`ط، ص، ق، غ`) ile **Sağır Kef (`ڭ`)** kullanımlarını doğru biçimde ayırt eder.
-- **Ünsüz Yumuşaması ve Kalıplaşmış Ekler:** *Kitabı → كتابى*, *kalbi → قلبى*, *gönülden → گوڭلدن* gibi örneklerde ünsüz yumuşamasını geriye doğru çözümler; `-lar/-ler (لر)`, `-da/-de (ده)`, `-dan/-den (دن)`, `-mak/-mek (مق/مك)` gibi klasik Osmanlıca çekim ve yapım eklerini kurallarına uygun birleştirir.
-- **"Neden Böyle Yazıldı?" (İmlâ Rehberi):** Yalnızca sonucu göstermekle kalmaz; metindeki her bir kelimenin üzerine tıkladığınızda kökünü, ekini ve hangi Osmanlıca imlâ kuralıyla o şekilde yazıldığını adım adım açıklar. Böylece uygulama aynı zamanda etkileşimli bir **Osmanlı Türkçesi öğrenim aracına** dönüşür.
-- **Türkçe Alt Yazı & Okunuş Desteği:** İsteğe bağlı olarak levhanın alt kısmına Türkçe metni veya Arapça ibarelerin okunuşunu zarif bir tipografiyle ekleyebilirsiniz.
+Her iki mobil uygulama da sözlüğü, dönüşüm kurallarını, yazı tiplerini, 20 ebru ve kâğıt dokusunu, hazır meşkleri ve kamış kalem sesini doğrudan uygulama paketinde taşır; böylece uçak modunda dahi eksiksiz çalışır:
 
-## HarfBuzz WebAssembly Vektör Motoru ve Doğal Kamış Kalem Fiziği
+- **iPhone ve iPad Uygulaması (Swift, SwiftUI & CoreText):** iOS 17 ve üzeri için tamamen SwiftUI ile inşa edildi. Vektörel hat şekillendirme ve harf konumlandırma işlemleri Apple'ın **CoreText** motoru üzerinden kayıpsız Bézier yollarıyla yürütülür. iPad'de geniş ekran avantajını kullanan çift sütunlu atölye düzeni sunulurken, iPhone'u yan çevirdiğinizde araç çubukları çekilerek levha **yatay tam ekran istif moduna** geçer.
+- **Android Telefon ve Tablet Uygulaması (Kotlin, Jetpack Compose & Material 3):** Modern **Material 3** tasarım diliyle telefonlarda alt gezinme çubuklu tek sütun, `840 dp` ve üzerindeki tabletlerde ise düzenleyici ile canlı önizlemeyi yan yana getiren çift sütun düzeninde çalışır. Harf birleşimlerinde tam eğri tutarlılığını korumak adına HarfBuzz WASM motoru, ağ erişimi tamamen kapatılmış yalıtık bir yerel katman üzerinde koşturulur.
+- **Sürüm Korumalı iCloud ve Google Drive Eşzamanlaması:** İsteğe bağlı olarak iOS'ta **iCloud**, Android'de ise **Google Drive (`drive.appdata`)** eşzamanlamasını açtığınızda; üzerinde çalıştığınız açık taslak, levha geçmişiniz ve kullandığınız özel zemin görselleri aynı hesaba bağlı cihazlarınız arasında otomatik taşınır. Eski sürüm yüklü bir cihazda aynı taslak düzenlense dahi, yeni sürümün tanıdığı kelime boyutları, kilitler ve ketebe imzası akıllı birleştirme katmanıyla kaybolmadan korunur.
+- **Çapraz Platform Tasarım Bağlantıları (Universal Links & App Links):** Web'de, iOS'ta veya Android'de hazırladığınız bir levhanın paylaşım bağlantısı ya da içine tasarım verisi gömülmüş dışa aktarma dosyası, diğer platformlarda tıklandığında doğrudan ilgili uygulamada tüm kelime konumları, mürekkepleri, kilitleri ve ketebesiyle birlikte düzenlenebilir hâlde açılır.
 
-Web tarayıcılarında standart yazı tipi (`font-family`) kullanımı, özellikle Osmanlıca ve Arapça harf birleşimlerinde işletim sistemine göre farklı kırılmalara yol açabilir ve tasarım yazılımlarında düzenlenebilir vektör çıktısı vermez.
+## Çevrimdışı Osmanlı Türkçesi İmlâ Motoru, Kâmûs Hattı ve Gönüllü Sözlük Doğrulaması
 
-Bu sorunu kökten çözmek için uygulamada **HarfBuzz** tipografi motoru **WebAssembly (WASM)** üzerinde doğrudan tarayıcıda çalıştırılıyor:
+Latin harfli Türkçe bir metni Osmanlı Türkçesi alfabesine aktarmak, basit bir harf eşleştirmesinden çok daha fazlasını gerektirir. Kelimenin asli Türkçe mi yoksa Arapça/Farsça alıntı mı olduğu, kalınlık-incelik uyumu, ünsüz yumuşaması, Farsça izâfet terkipleri ve kalıplaşmış eklerin yazılışı doğrudan imlâyı belirler.
 
-- **Kayıpsız Gerçek Vektör (`<path>`):** Osmanlıca harfleri (`پ، چ، ژ، گ، ڭ، ی، ۀ`) tam destekleyen *Aref Ruqaa* yazı tipinin *İnce* ve *Kalın* ağırlıkları HarfBuzz ile şekillendirilerek doğrudan kayan nokta hassasiyetinde **SVG Bézier eğrilerine** dönüştürülür.
-- **Doğal Kamış Kalem Fiziği:** *Yazılış Animasyonu* başlatıldığında kamış kalem tıpkı bir hattatın el hareketi gibi sağdan sola önce harf gövdesini çizer, ardından harfin noktalarını ve harekelerini koymak üzere kağıttan havalanır. Kalem havalandığında gölgesi genişleyip silikleşir, kağıda değdiğinde ise `-38°` kalem ağzı eğimiyle netleşir.
-- **Islak Mürekkep ve Meşk İzi:** Kalemin yeni geçtiği harflerde kısa süreli **ıslak mürekkep parlaması** oluşur. Hat meşk etmek isteyenler için soluk **Meşk İzi** kılavuzu ve `0.5x`, `1x`, `2x` hız seçenekleri yer alır.
-- **Hassas İstif Ayarları:** `1.0 – 5.0 mm` kamış kalem ağzı ölçeği, satır yüksekliği, kelime aralığı ve 4 yönlü klasik hizalama (*Ortalı, Sağa, Sola, İki Yana*) ile levha istifi tamamen özelleştirilebilir.
+![4.700+ kelimelik çevrimdışı Osmanlı Türkçesi imlâ motoru, Kâmûs-ı Türkî hattı ve gönüllü sözlük doğrulaması](gorseller/rika-imla-rehberi-v2.webp)
 
-## 20 Gerçek Ebru & Klasik Kağıt Dokusu, 10 Tezhip Çerçevesi
+Rik'a Hat Atölyesi'nin kalbinde yer alan **çevrimdışı imlâ motoru**, dışarıdan hiçbir yapay zekâ servisine veya API anahtarına ihtiyaç duymadan cihaz içinde anında dönüşüm yapar:
 
-Bir hat yazısını gerçek bir levhaya dönüştüren en önemli unsur, yazıldığı kağıdın dokusu ve etrafını kuşatan cetvel/tezhip çerçevesidir.
+- **4.700+ Kök, Alıntı ve Klasik Lügat Hattı:** Asli Türkçe kök sözlüğü (`ط، ص، ق، غ` ve **Sağır Kef `ڭ`** ayrımları), klasik dua/salavat ibareleri, *Vikisözlük* alıntı kelimeleri, *Osmanlıca İmlâ Lügati* ve *Kâmûs-ı Türkî* çıkarım hatlarından süzülen binlerce doğrulanmış madde başıyla tahminî yazımlar en aza indirildi.
+- **Morfolojik Çözümleyici, Ünsüz Yumuşaması ve Farsça İzâfet:** *Kitabı → كتابى*, *kalbi → قلبى*, *gönülden → گوڭلدن* örneklerinde ünsüz yumuşamasını geriye doğru çözümler; *dârü'ş-şifâ*, *âb-ı hayât* gibi Farsça/Arapça terkipleri, elif-i maksûre ek kurallarını ve `-lar/-ler (لر)`, `-da/-de (ده)`, `-dan/-den (دن)`, `-mak/-mek (مق/مك)` gibi kalıplaşmış Osmanlıca çekim/yapım eklerini kurallarına uygun birleştirir.
+- **"Neden Böyle Yazıldı?" (Etkileşimli İmlâ Rehberi):** Yalnızca sonucu göstermekle kalmaz; metindeki her bir kelimenin üzerine tıkladığınızda kökünü, ekini ve hangi Osmanlıca imlâ kuralıyla o şekilde yazıldığını ayrı kartlarda adım adım açıklar. Sözlükte bulunmayıp ses kurallarıyla türetilen kelimeleri şeffaf biçimde *"tahminî"* etiketiyle işaretler.
+- **Topluluk Destekli Doğrulama ve Gizlilik Korumalı "Hata Bildir":** [Katkıda Bulun](https://rikapp.tr/katkida-bulun) sayfasından başvuran gönüllü araştırmacı, hattat, öğretmen ve öğrenciler sözlükteki yazımları tek tek doğrulayabilir ve açık *Katkıda Bulunanlar* listesinde yer alabilir. Onaylanan yeni yazımlar uzaktan sözlük paketiyle istemcilere ulaşır. Ayrıca uygulama içindeki *Hata Bildir* aracı, levha metninizin tamamını sunucuya göndermeden yalnızca seçtiğiniz tek kelimeyi ileterek gizliliğinizi korur.
 
-Atölyede geleneksel murakka ve dergâh levhalarından ilham alan zengin bir görsel katman bulunuyor:
+## İstif 2.0, Hicrî Tarihli Ketebe (Hattat İmzası) ve 3 Gerçekçi Kalem Fiziği
 
-- **Klasik Kağıtlar & Gerçek Ebru Dokuları (20 Seçenek):** *Aharlı Kağıt*, *Nohûdî Âbâdî*, *Eskitme Âbâdî*, *Zerefşânlı Fildişi*, *Ham Keten*; üzerine yazı yazmaya uygun *Hafif Ebru*, *Battal*, *Şal & Gelgit*, *Taraklı*, *Gül Kurusu*, *Bülbülyuvası*, *Hatip*, *Somakî* ve *Neftli Battal Ebru* dokuları ile *Zümrüt & Zer*, *Lâcivert & Zer* ve *Lâl / Bordo & Zer* koyu levhalar. Hat okunabilirliğini korumak için doku yoğunluğu kaydırıcı ile hassasça ayarlanabilir.
-- **10 Klasik Tezhip Cetveli:** *Klasik Rûmî*, *Selçuklu Köşebent*, *Zencirek Örgü*, *Dendanlı Kemer*, *Kalın Pervaz*, *Halkârî İnci*, *Kubbe & Tığlı Kemer*, *Sekizgen Yıldız*, *Sade Kuzulu* ve *İnce Tek Cetvel* çerçeve stilleri.
-- **10 Geleneksel Mürekkep Rengi:** *İs Mürekkebi*, *Lâl / Surh*, *Aşı Boyası*, *Ceviz Kabuğu*, *Çivit Lâcivert*, *Fîrûze*, *Zümrüt Yeşili*, *Erguvân*, *Altın Varak (Zer)* ve *Beyaz Mürekkep* (veya özel renk seçici).
-- **Kendi Fotoğrafınız veya Şeffaf Zemin:** Cihazınızdan seçtiğiniz özel bir görselin üzerine hat yazabilir (görseliniz hiçbir sunucuya yüklenmez) ya da grafik tasarım projeleriniz için **Şeffaf Zemin** seçebilirsiniz.
+Web tarayıcılarında standart yazı tipi kullanımı yerine **HarfBuzz** tipografi motoru WebAssembly üzerinde (iOS'ta ise **CoreText** ile eşlenik formüllerle) çalıştırılarak *Aref Ruqaa Ottoman* yazı tipinin İnce ve Kalın ağırlıkları (`پ، چ، ژ، گ، ڭ، ی، ۀ` tam destekli) doğrudan kayıpsız **SVG Bézier (`<path>`) eğrilerine** dönüştürülür.
 
-## 114 Seçkin Hazır Eser, Sanal Klavye, Sosyal Medya Boyutları ve MP4 Çıktı
+![İstif 2.0: mıknatıslı hizalama kılavuzları, kelime bazlı mürekkep ve kilit, Hicrî tarihli Ketebe ve 3 gerçekçi kalem ucu](gorseller/rika-kamis-kalem-v2.webp)
 
-Hem hızlıca ilham almak isteyen kullanıcılar hem de profesyonel içerik üreticileri ve tasarımcılar için uçtan uca araçlar sunuldu:
+Bu vektör altyapısının üzerine kapsamlı bir **İstif Editörü** ve klasik **Ketebe** sistemi inşa edildi:
 
-- **114 Seçkin İbare ve Beyit Kütüphanesi:** *Dualar & Salavatlar*, *Klasik Levhalar*, *Âyet & Hadisler*, *Tasavvuf & Divan* (Yunus Emre, Fuzûlî, Bâkî, Şeyh Gâlib, Hz. Mevlânâ) ve *Osmanlıca Edebi* kategorilerinde okunuşları ve Türkçe anlamlarıyla 114 hazır eser.
-- **Mobil Uyumlu Sanal Rik'a Klavyesi:** Doğrudan Rik'a harf görünümüne sahip masaüstü ve sekmeli mobil klavye ile harekeler ve bitişme kesici (`ZWNJ`) dahil harf bazında elle müdahale imkânı.
-- **8 Hazır Sosyal Medya ve Levha Boyutu:** *Klasik Esnek Levha*, *Instagram Kare (1:1)*, *Dikey Post (4:5)*, *Reels / TikTok / Story (9:16)*, *Pinterest Pin (2:3)*, *Facebook* ve *Geniş Ekran (16:9)* şablonları.
-- **Tarayıcı İçi MP4 Video, 3x HD PNG, Vektör SVG ve PDF:** Kamış kalem yazılış animasyonunu doğrudan tarayıcıda **H.264 MP4 video** olarak kaydedebilir; baskı ve tasarım programları (Illustrator, Figma, CorelDRAW) için **3x HD PNG**, **gerçek vektör SVG** veya **PDF** indirebilirsiniz.
-- **Düzenlenebilir Tasarım Bağlantısı:** Hazırladığınız levhanın metin, kağıt, mürekkep ve çerçeve ayarlarını tek bir bağlantı (URL) hâlinde kopyalayıp paylaşabilirsiniz.
+- **Kelime ve Satır Boyutlandırma (%25 – %400):** Levhadaki herhangi bir kelimeyi veya tüm satırı seçip köşelerinden sürükleyerek, dokunmatik ekranda iki parmakla ya da boyut çubuğuyla `%25` ile `%400` arasında orantılı olarak büyütüp küçültebilirsiniz.
+- **Akıllı Hizalama Kılavuzları ve Mıknatıslama:** Kelimeleri veya satırları sürüklerken beliren mavi kılavuz çizgileri, levhanın merkezini ve komşu kelimelerin kenar ile merkez hizalarını canlı olarak gösterir; *Mıknatıslama* açıkken kelimeler yakın hizaya otomatik oturur.
+- **Kelimeye Özel Mürekkep ve Kelime Kilidi:** Levhadaki bir kelimeye sağ tıklayarak veya dokunarak 10 geleneksel mürekkepten birini (*Lâl / Surh*, *Altın Varak*, *Çivit Lâcivert*, *Zümrüt Yeşili* vb.) ya da özel bir rengi yalnızca o kelimeye uygulayabilir; kelimeyi **kilitleyerek** satır kaydırmalarında konumunu, boyutunu ve rengini koruyabilirsiniz.
+- **Hicrî Tarihli Ketebe (Hattat İmzası):** Özel **Ketebe** sekmesinden klasik imza kalıplarından (*Sadece isim*, *Ketebehû — كتبه*, *Harrerehû — حرره*, *El-Fakîr — كتبه الفقير* veya *Özel metin*) birini seçebilir, tek dokunuşla günün **Hicrî tarihini** Arap rakamlarıyla ekleyebilirsiniz. *"Ketebemi hatırla"* seçeneği imzanızı buluta göndermeden yalnızca cihazınızda saklar.
+- **3 Kalem Çeşidi ve Sesli MP4 Kaydı:** Yazılış animasyonunda **Bambu Kalem**, **Osmiroid Kalem** ve **Metal Uç** seçenekleri yer alır. Kalem bitişik harflerde kâğıttan kalkmaz, dönüşlerde yavaşlar, `-38°` eğimle dinamik gölgesini düşürür ve dilerseniz ketebeyi en son yazar. Animasyon **gerçekçi kalem hışırtısı sesi ve müzik** eşliğinde **H.264 MP4 video** olarak dışa aktarılabilir.
+
+![Web v2.5 canlı atölye ekranı: Hicrî tarihli Ketebe sekmesi ve kelime bazlı geleneksel mürekkepler](gorseller/rika-web-ketebe.webp)
+
+## Eğitim ve Kültür Araçları: 27 Derslik Rik'a Meşkleri, Okuma Modu ve İsim & Ebced
+
+Rik'a Hat Atölyesi yalnızca levha üreten bir grafik uygulaması değil; Rik'a yazısını ve Osmanlı Türkçesi imlâsını adım adım öğreten etkileşimli bir eğitim ortamıdır.
+
+![27 derslik Rik'a Meşkleri müfredatı, etkileşimli Okuma Modu ve İsim & Ebced ansiklopedisi](gorseller/rika-mesk-okuma-ebced.webp)
+
+### 27 Derslik Rik'a Meşkleri ve Yatay A4 Çalışma Kâğıtları
+
+**[Rik'a Meşkleri](https://rikapp.tr/meskler)** bölümünde harflerden (dişli/düz *Sin*, iki farklı *Kef*, noktalı/kuyruklu *Nun* biçimleri) iki ve üç harfli birleşimlere, noktalara, rakamlara ve *Temmet*'e uzanan **27 derslik** bir müfredat yer alır. Tüm derslerde kalem ağzı `2 mm` olarak sabitlenmiştir; bir örneğe veya okunuşuna dokunduğunuzda ikisi birlikte vurgulanır. Her dersin **yatay A4 PDF çalışma kâğıdında** ilk satırda örnek meşk, altındaki boş kılavuz çizgilerde ise kamış kalemle tekrar alanı bulunur. Ayrıca XIX. yüzyılda Mehmed İzzet Efendi'nin kurduğu klasik mektep Rik'ası çizgisini dijitalde yaşatmak üzere kendi özgün meşk yazı tipimizi geliştirme çalışmalarımız da başlamıştır.
+
+### Etkileşimli Osmanlıca Okuma Modu
+
+Web, iOS ve Android uygulamalarının tamamında yer alan **[Okuma Modu](https://rikapp.tr/okuma-modu)**, **Günün Okuma Meşki** ile her gün yeni bir ibare çözme veya **Serbest Alıştırma** ile dil (*Osmanlı Türkçesi* / *Klasik Arapça*), konu ve kelime sayısına (*1–4*, *5–9*, *10+*) göre süzerek pratik yapma imkânı sunar. Sağdan sola kelime kartlarına ilk dokunuşta baş harf ipucu, ikinci dokunuşta tam okunuş açılır.
+
+### İsim & Ebced Hesaplayıcı ve Doğrulanmış İsimler Dizini
+
+**[İsim & Ebced](https://rikapp.tr/isim-ebced)** aracı, yazdığınız ismin klasik *Ebced-i Kebîr (Hisâb-ı Cümel)* değerlerini harf harf hesaplar; şedde ve *te-i merbûta (`ة`)* sayım tercihleriyle birlikte kare veya hikâye boyutunda isim kartı üretir. **[İsimler Dizini](https://rikapp.tr/isimler)** ise Türkiye'de en çok kullanılan isimlerin uzman kontrolünden geçmiş Osmanlıca yazılışlarını, mühür görünümünü ve kardeş ebced değerlerini kalıcı sayfalarda bir araya getirir.
+
+![Mustafa isminin doğrulanmış Osmanlıca Rik'a yazılışı ve harf harf Ebced-i Kebîr dökümü](gorseller/rika-web-isim-mustafa.webp)
+
+## 20 Gerçek Ebru & Kâğıt, 10 Tezhip Cetveli, 467 Seçkin Eser ve 42 Telefon Duvar Kâğıdı
+
+Murakka ve dergâh levhalarından ilham alan görsel katman ve içerik kütüphanesi dört katından fazla genişletildi:
+
+![20 gerçek ebru ve kâğıt dokusu ile 10 klasik tezhip cetveli](gorseller/rika-ebru-tezhip-v2.webp)
+
+- **20 Kâğıt & Gerçek Ebru Dokusu, 10 Tezhip Cetveli, 10 Mürekkep:** *Aharlı Kâğıt*, *Nohûdî Âbâdî*, *Zerefşânlı Fildişi*, *Hatip*, *Bülbülyuvası*, *Taraklı*, *Şal & Gelgit*, *Battal*, *Somakî*, *Neftli Ebru* ile *Zümrüt & Zer*, *Lâcivert & Zer* ve *Lâl / Bordo & Zer* levhalar; 10 tezhip cetveli, 10 geleneksel mürekkep ve 4 arayüz teması (*Çini, Yaprak, Surh, Gece*).
+- **12 Kategoride 467 Seçkin Eser:** Tam **99 Esmâ-i Hüsnâ**, **114 Risale-i Nur** vecizesi, **82 Divan Şiiri**, **37 Halk & Tekke Şiiri**, **38 Modern Şiir**, *Besmele*, *Âyet*, *Hadis*, *Dua & Salavat*, *Hikmet & Atasözü* ve *Tebrik* kategorilerinde şair, kitap ve etiket filtreli 467 hazır eser.
+- **42 Telefon Duvar Kâğıdı ve 12 Hazır Boyut:** Beş renk temasında `1440×3120` WebP olarak indirilebilen **[42 hazır telefon duvar kâğıdı](https://rikapp.tr/duvar-kagitlari)** ile *Telefon Duvar Kâğıdı* (mobilde cihaz ekran çözünürlüğüne otomatik uyumlu), *WhatsApp Mesaj/Durum*, *Instagram*, *Reels/Shorts*, *Pinterest*, *Facebook* ve *Geniş Ekran* olmak üzere 12 hazır boyut; **3x HD PNG**, **JPG**, **gerçek vektör SVG** ve **PDF** çıktıları.
+- **Günün Meşki Bildirimleri:** Web Push ve [Telegram kanalı](https://t.me/rikapptr) üzerinden her sabah günün seçilmiş hat levhası görseliyle birlikte iletilir.
+
+![467 seçkin hazır eser, 42 telefon duvar kâğıdı, sanal Rik'a klavyesi ve çoklu çıktı ekosistemi](gorseller/rika-klavye-cikti-v2.webp)
 
 ## Teknik Mimari Özeti
 
-- **Önyüz:** React 19, TypeScript, Tailwind CSS v4, Vite
-- **Tipografi & Vektör Motoru:** HarfBuzz (`harfbuzzjs` WebAssembly), Aref Ruqaa Ottoman (SIL OFL 1.1)
-- **Görüntü & Video İşleme:** HTML5 Canvas 2D API, SVG Path Geometry, WebCodecs API & `mp4-muxer`, `jsPDF`
-- **Çevrimdışı Çalışma & Gizlilik:** Tamamen istemci taraflı (sunucusuz) mimari ve PWA (Progressive Web App) Service Worker desteği sayesinde uygulama cihaza kurulabilir ve internet bağlantısı olmadan da çalışır. Yazdığınız metinler veya seçtiğiniz fotoğraflar tarayıcınızdan dışarı çıkmaz.
+- **Web Önyüz & PWA:** React 19, TypeScript, Tailwind CSS v4, Vite, çevrimdışı Service Worker mimarisi
+- **iOS & iPadOS Uygulaması:** Swift, SwiftUI, CoreText vektör dizgi motoru, iCloud senkronizasyonu, Universal Links (iOS 17+)
+- **Android & Tablet Uygulaması:** Kotlin, Jetpack Compose, Material 3 uyarlanabilir çift sütun arayüz, ağa kapalı gömülü HarfBuzz paketi, Google Drive (`drive.appdata`) senkronizasyonu, Android App Links
+- **Tipografi & Dil Çekirdeği:** HarfBuzz (`harfbuzzjs` WebAssembly), *Aref Ruqaa Ottoman* (SIL OFL 1.1), 4.700+ maddelik çevrimdışı Osmanlı Türkçesi morfolojik imlâ motoru ve uzaktan sözlük güncellemesi
+- **Görüntü, Ses & Vektör Çıktı:** HTML5 Canvas 2D, SVG Bézier Path Geometry, WebCodecs API & `mp4-muxer`, `jsPDF`
+- **Topluluk & Dağıtım:** Vercel Serverless & Cron, Supabase (gönüllü doğrulama ve iletişim yönetimi), Upstash Redis (VAPID Web Push)
 
-## Hemen Deneyin
+## Hemen Deneyin ve İndirin
 
-Kendi hat levhanızı oluşturmak, hazır eserler galerisini incelemek veya kamış kalem animasyonunu deneyimlemek için uygulamayı ziyaret edebilirsiniz:
+Kendi hat levhanızı oluşturmak, 27 derslik Rik'a meşklerini çalışmak, Osmanlıca okuma alıştırması yapmak veya mobil uygulamaları cihazınıza indirmek için:
 
-- 🌐 **Web Uygulaması:** [https://rikapp.tr](https://rikapp.tr)
-- 🖼️ **Hazır Örnekler Galerisi:** [https://rikapp.tr/ornekler](https://rikapp.tr/ornekler)
-- 📸 **Instagram:** [@rikapp.tr](https://www.instagram.com/rikapp.tr)
-- 📌 **Pinterest:** [pinterest.com/rikaapptr](https://pinterest.com/rikaapptr/)
+- **Web Uygulaması:** [https://rikapp.tr](https://rikapp.tr)
+- **App Store (iPhone & iPad):** [apps.apple.com/tr/app/id6843794630](https://apps.apple.com/tr/app/id6843794630)
+- **Google Play (Android & Tablet):** [play.google.com/store/apps/details?id=dev.orbitus.rika](https://play.google.com/store/apps/details?id=dev.orbitus.rika)
+- **27 Derslik Rik'a Meşkleri:** [https://rikapp.tr/meskler](https://rikapp.tr/meskler)
+- **Osmanlıca Okuma Modu:** [https://rikapp.tr/okuma-modu](https://rikapp.tr/okuma-modu)
+- **İsim & Ebced Hesaplayıcı:** [https://rikapp.tr/isim-ebced](https://rikapp.tr/isim-ebced) · **İsimler Dizini:** [https://rikapp.tr/isimler](https://rikapp.tr/isimler)
+- **467 Hazır Eser Galerisi:** [https://rikapp.tr/ornekler](https://rikapp.tr/ornekler) · **Telefon Duvar Kâğıtları:** [https://rikapp.tr/duvar-kagitlari](https://rikapp.tr/duvar-kagitlari)
+- **Sözlüğe Katkıda Bulun:** [https://rikapp.tr/katkida-bulun](https://rikapp.tr/katkida-bulun)
+- **Telegram:** [t.me/rikapptr](https://t.me/rikapptr) · **Instagram:** [@rikapp.tr](https://www.instagram.com/rikapp.tr) · **Pinterest:** [pinterest.com/rikaapptr](https://pinterest.com/rikaapptr/)
