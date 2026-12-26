@@ -31,11 +31,11 @@
     "@payloadcms/translations": "3.94.2",
     "@payloadcms/ui": "3.94.2",
     "@vercel/analytics": "^2.0.1",
-    "@vercel/blob": "2.9.0",
+    "@vercel/blob": "3.0.1",
     "@vercel/speed-insights": "2.1.1",
     "cross-env": "^10.1.0",
     "dotenv": "18.0.10",
-    "graphql": "^16.8.1",
+    "graphql": "^17.1.0",
     "next": "16.4.6",
     "payload": "3.94.2",
     "react": "19.3.1",
@@ -45,7 +45,7 @@
     "sugar-high": "^2.7.0"
   },
   "devDependencies": {
-    "@types/node": "22.20.7",
+    "@types/node": "26.6.12",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
@@ -54,7 +54,7 @@
     "jsdom": "31.0.1",
     "prettier": "^3.4.2",
     "tsx": "4.23.15",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "vite": "8.4.1",
     "vitest": "5.1.2"
   },
